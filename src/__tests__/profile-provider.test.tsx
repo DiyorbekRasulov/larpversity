@@ -1,5 +1,4 @@
-import { act, render, screen } from '@testing-library/react-native';
-import { Text } from 'react-native';
+import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { ProfileProvider, useProfile } from '@/lib/profile';
 
@@ -13,24 +12,13 @@ jest.mock('@/lib/supabase', () => ({
   supabase: { from: () => ({ select: () => ({ eq: () => ({ single: () => mockSingle() }) }) }) },
 }));
 
-let latest: ReturnType<typeof useProfile>;
-
-function Probe() {
-  latest = useProfile();
-  return <Text>{latest.profile?.display_name ?? 'none'}</Text>;
-}
-
 test('a failed refresh keeps the last good profile', async () => {
   mockSingle.mockResolvedValueOnce({ data: { display_name: 'Ada', onboarded_at: 'x' }, error: null });
-  await render(
-    <ProfileProvider>
-      <Probe />
-    </ProfileProvider>,
-  );
-  expect(await screen.findByText('Ada')).toBeTruthy();
+  const { result } = await renderHook(() => useProfile(), { wrapper: ProfileProvider });
+  await waitFor(() => expect(result.current.profile?.display_name).toBe('Ada'));
 
   mockSingle.mockResolvedValueOnce({ data: null, error: { message: 'Network down' } });
-  await act(() => latest.refresh());
-  expect(screen.getByText('Ada')).toBeTruthy();
-  expect(latest.error).toBe('Network down');
+  await act(() => result.current.refresh());
+  expect(result.current.profile?.display_name).toBe('Ada');
+  expect(result.current.error).toBe('Network down');
 });
