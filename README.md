@@ -15,11 +15,33 @@ Runs on the web, iOS and Android from one TypeScript codebase.
 
 You need Node.js 22 or newer.
 
-```bash
-npm install
-npm run web      # open in the browser
-npm start        # scan the QR code with Expo Go on your phone
-```
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a free project at [supabase.com](https://supabase.com). In the SQL Editor, run each file in `supabase/migrations/` in order.
+
+3. Copy `.env.example` to `.env.local` and fill in your project URL and publishable key from Project Settings > API Keys.
+
+4. Start the app:
+
+   ```bash
+   npm run web      # open in the browser
+   npm start        # scan the QR code with Expo Go on your phone
+   ```
+
+## Database
+
+All tables use Postgres row level security. Learners can read and edit only their own profile and answer history, and the question bank is readable by everyone. XP and streak columns cannot be written from the client.
+
+| Table | Purpose |
+| --- | --- |
+| `profiles` | One row per user: display name, skill level, XP, streak |
+| `tracks` | Subject areas such as Systems and Memory |
+| `questions` | The question bank, tagged by track, difficulty, format and interview style |
+| `attempts` | Every answer a learner submits |
 
 ## Scripts
 
