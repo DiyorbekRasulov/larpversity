@@ -1,0 +1,216 @@
+{
+  "name": "Databases and SQL",
+  "description": "SQL, indexes, transactions, normalization and SQL vs NoSQL.",
+  "sortOrder": 7,
+  "questions": [
+    {
+      "id": "db-primary-key",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is a primary key?",
+      "choices": [
+        "A column, or set of columns, that uniquely identifies each row",
+        "The first column in every table",
+        "A password for the database",
+        "The largest value in a table"
+      ],
+      "answer": "A column, or set of columns, that uniquely identifies each row",
+      "explanation": "A primary key must be unique and not null. Other tables refer to it with foreign keys.",
+      "tags": [
+        "sql",
+        "keys"
+      ]
+    },
+    {
+      "id": "db-select-where",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "In SQL, the ____ clause filters rows, as in SELECT * FROM users ____ age > 18.",
+      "answer": "WHERE",
+      "explanation": "WHERE filters individual rows before grouping. HAVING filters groups after GROUP BY.",
+      "tags": [
+        "sql"
+      ]
+    },
+    {
+      "id": "db-inner-join",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does an INNER JOIN return?",
+      "choices": [
+        "Only rows that have a match in both tables",
+        "Every row from both tables",
+        "Only rows from the left table",
+        "Rows that do not match"
+      ],
+      "answer": "Only rows that have a match in both tables",
+      "explanation": "INNER JOIN keeps matching pairs only. LEFT JOIN keeps every row from the left table and fills in NULL when there is no match on the right.",
+      "tags": [
+        "sql",
+        "joins"
+      ]
+    },
+    {
+      "id": "db-sql-vs-nosql",
+      "difficulty": "beginner",
+      "kind": "true_false",
+      "prompt": "NoSQL databases such as MongoDB typically have a flexible schema, while relational databases enforce a fixed schema.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Relational databases define tables and columns up front and enforce them. Document stores let each record have different fields, which trades guarantees for flexibility.",
+      "tags": [
+        "nosql"
+      ]
+    },
+    {
+      "id": "db-index",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is the main trade-off of adding an index to a table?",
+      "choices": [
+        "Faster reads, but slower writes and extra storage",
+        "Faster writes, but slower reads",
+        "It deletes duplicate rows",
+        "There is no downside"
+      ],
+      "answer": "Faster reads, but slower writes and extra storage",
+      "explanation": "An index, usually a B-tree, lets the database find rows without scanning the whole table. Every insert, update and delete must also update the index.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "indexes",
+        "performance"
+      ]
+    },
+    {
+      "id": "db-acid",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "In ACID, what does the A stand for?",
+      "choices": [
+        "Atomicity",
+        "Availability",
+        "Authorization",
+        "Accuracy"
+      ],
+      "answer": "Atomicity",
+      "explanation": "Atomicity means a transaction happens completely or not at all. The others are Consistency, Isolation and Durability.",
+      "tags": [
+        "transactions"
+      ]
+    },
+    {
+      "id": "db-group-by",
+      "difficulty": "intermediate",
+      "kind": "code_output",
+      "prompt": "Given orders(customer, amount) with rows (ann, 10), (bob, 5), (ann, 20), what does this query return for ann?",
+      "code": "SELECT customer, SUM(amount)\nFROM orders\nGROUP BY customer;",
+      "choices": [
+        "10",
+        "20",
+        "30",
+        "2"
+      ],
+      "answer": "30",
+      "explanation": "GROUP BY collapses rows with the same customer, and SUM adds their amounts: 10 + 20 = 30.",
+      "tags": [
+        "sql",
+        "aggregation"
+      ]
+    },
+    {
+      "id": "db-sql-injection",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is the standard defense against SQL injection?",
+      "choices": [
+        "Parameterized queries, also called prepared statements",
+        "Hiding the database password",
+        "Using uppercase SQL keywords",
+        "Adding more indexes"
+      ],
+      "answer": "Parameterized queries, also called prepared statements",
+      "explanation": "Parameters send user input separately from the SQL text, so the database never runs it as code. Building SQL with string concatenation is what makes injection possible.",
+      "tags": [
+        "security",
+        "sql"
+      ]
+    },
+    {
+      "id": "db-normalization",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "What is the main goal of database normalization?",
+      "choices": [
+        "To reduce duplicated data and the update anomalies it causes",
+        "To make every query faster",
+        "To encrypt the data",
+        "To merge all tables into one"
+      ],
+      "answer": "To reduce duplicated data and the update anomalies it causes",
+      "explanation": "Normalizing splits data so each fact is stored once. Denormalizing on purpose can speed up reads at the cost of keeping copies in sync.",
+      "tags": [
+        "schema-design"
+      ]
+    },
+    {
+      "id": "db-n-plus-one",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Code loads 100 posts, then runs a separate query to load the author of each post. What is this problem called?",
+      "choices": [
+        "The N+1 query problem",
+        "A deadlock",
+        "A phantom read",
+        "Index bloat"
+      ],
+      "answer": "The N+1 query problem",
+      "explanation": "One query for the list plus N queries for related rows. The fix is a JOIN, or a single batched query such as WHERE author_id IN (...).",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "performance",
+        "orm"
+      ]
+    },
+    {
+      "id": "db-isolation-phantom",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Which isolation level prevents phantom reads in the SQL standard?",
+      "choices": [
+        "Serializable",
+        "Read Uncommitted",
+        "Read Committed",
+        "Repeatable Read"
+      ],
+      "answer": "Serializable",
+      "explanation": "In the SQL standard, Repeatable Read still allows phantoms, meaning new rows matching your query can appear. Serializable makes transactions behave as if they ran one at a time. Some databases, like PostgreSQL, also prevent phantoms at Repeatable Read.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "transactions",
+        "isolation"
+      ]
+    },
+    {
+      "id": "db-mvcc",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "How does MVCC (multi-version concurrency control) let readers avoid blocking writers?",
+      "choices": [
+        "Each transaction reads a consistent snapshot of older row versions while writers create new versions",
+        "It locks the whole table for every read",
+        "It stores every table in memory",
+        "It disables transactions"
+      ],
+      "answer": "Each transaction reads a consistent snapshot of older row versions while writers create new versions",
+      "explanation": "PostgreSQL and MySQL InnoDB keep multiple versions of a row. A reader sees the version that was current when its snapshot started, so it never has to wait for a writer's lock. Old versions are cleaned up later, by VACUUM in PostgreSQL.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "transactions",
+        "internals"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "name": "Algorithms",
+  "description": "Big-O, sorting, searching, recursion, dynamic programming and graph algorithms.",
+  "sortOrder": 3,
+  "questions": [
+    {
+      "id": "algo-binary-search",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is the time complexity of binary search on a sorted array?",
+      "choices": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": "O(log n)",
+      "explanation": "Each step halves the remaining range, so it takes about log2(n) steps. A million elements need only about 20 comparisons.",
+      "tags": [
+        "searching",
+        "big-o"
+      ]
+    },
+    {
+      "id": "algo-big-o-meaning",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does Big-O notation describe?",
+      "choices": [
+        "How an algorithm's running time or memory grows as input size grows",
+        "The exact number of seconds a program takes",
+        "How many lines of code an algorithm has",
+        "The amount of memory a computer has"
+      ],
+      "answer": "How an algorithm's running time or memory grows as input size grows",
+      "explanation": "Big-O gives an upper bound on growth rate and ignores constants. O(n) means doubling the input roughly doubles the work.",
+      "tags": [
+        "big-o"
+      ]
+    },
+    {
+      "id": "algo-nested-loops",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is the time complexity of this function?",
+      "code": "def pairs(items):\n    n = len(items)\n    for i in range(n):\n        for j in range(n):\n            print(items[i], items[j])",
+      "choices": [
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(2^n)"
+      ],
+      "answer": "O(n^2)",
+      "explanation": "For each of the n outer iterations, the inner loop runs n times, giving n * n operations.",
+      "tags": [
+        "big-o"
+      ]
+    },
+    {
+      "id": "algo-stable-sort",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "A sorting algorithm that keeps equal elements in their original relative order is called ____.",
+      "answer": "stable",
+      "explanation": "Merge sort and insertion sort are stable. Quicksort and heapsort usually are not. Stability matters when you sort by one key after another.",
+      "tags": [
+        "sorting"
+      ]
+    },
+    {
+      "id": "algo-merge-sort",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is merge sort's worst-case time complexity?",
+      "choices": [
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "answer": "O(n log n)",
+      "explanation": "Merge sort always splits in half (log n levels) and merges each level in O(n), so even the worst case is O(n log n). The trade-off is O(n) extra space.",
+      "tags": [
+        "sorting"
+      ]
+    },
+    {
+      "id": "algo-quicksort-worst",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "When does quicksort hit its O(n^2) worst case?",
+      "choices": [
+        "When the pivot is repeatedly the smallest or largest element",
+        "When the array has an even length",
+        "When all elements are distinct",
+        "It never does"
+      ],
+      "answer": "When the pivot is repeatedly the smallest or largest element",
+      "explanation": "Bad pivots split the array into sizes 0 and n-1, giving n levels of O(n) work. Random pivots or median-of-three make this very unlikely.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "sorting"
+      ]
+    },
+    {
+      "id": "algo-fib-memo",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Naive recursive Fibonacci is exponential. What does memoization bring it down to?",
+      "choices": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "answer": "O(n)",
+      "explanation": "Memoization caches each fib(k) the first time it is computed, so each of the n subproblems is solved once.",
+      "tags": [
+        "dynamic-programming",
+        "recursion"
+      ]
+    },
+    {
+      "id": "algo-two-pointers",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Given a sorted array, which technique finds two numbers that add up to a target in O(n) time and O(1) space?",
+      "choices": [
+        "Two pointers moving inward from both ends",
+        "Checking every pair",
+        "Binary search for every element",
+        "Sorting the array again"
+      ],
+      "answer": "Two pointers moving inward from both ends",
+      "explanation": "If the sum is too small, move the left pointer right. If it is too large, move the right pointer left. A hash set also gives O(n) time, but uses O(n) space.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "two-pointers",
+        "arrays"
+      ]
+    },
+    {
+      "id": "algo-dijkstra-negative",
+      "difficulty": "advanced",
+      "kind": "true_false",
+      "prompt": "Dijkstra's algorithm gives correct shortest paths on graphs with negative edge weights.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "explanation": "Dijkstra assumes that once a node is finalized its distance cannot improve, which negative edges break. Use Bellman-Ford instead, which also detects negative cycles.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "graphs",
+        "shortest-path"
+      ]
+    },
+    {
+      "id": "algo-topological-sort",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Topological sort is only possible on which kind of graph?",
+      "choices": [
+        "A directed acyclic graph (DAG)",
+        "Any undirected graph",
+        "A complete graph",
+        "A graph with negative weights"
+      ],
+      "answer": "A directed acyclic graph (DAG)",
+      "explanation": "A cycle means no node in it can come first. Topological order is used for build systems, course prerequisites and task scheduling.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "graphs"
+      ]
+    },
+    {
+      "id": "algo-comparison-lower-bound",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "What is the lower bound on worst-case comparisons for any comparison-based sort?",
+      "choices": [
+        "Ω(n)",
+        "Ω(n log n)",
+        "Ω(n^2)",
+        "Ω(log n)"
+      ],
+      "answer": "Ω(n log n)",
+      "explanation": "A comparison sort must distinguish n! possible orderings, and a binary decision tree with n! leaves has height at least log2(n!), which is Θ(n log n). Counting and radix sort beat this by not comparing elements.",
+      "interviewStyle": "quant",
+      "tags": [
+        "sorting",
+        "theory"
+      ]
+    },
+    {
+      "id": "algo-master-theorem",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "Using the master theorem, what does T(n) = 2T(n/2) + O(n) solve to?",
+      "choices": [
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "answer": "O(n log n)",
+      "explanation": "Here a = 2, b = 2, and f(n) = n = n^(log_b a). That is the balanced case, so T(n) = Θ(n log n). It is the recurrence for merge sort.",
+      "interviewStyle": "quant",
+      "tags": [
+        "recurrences",
+        "theory"
+      ]
+    }
+  ]
+}

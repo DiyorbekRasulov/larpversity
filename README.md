@@ -21,7 +21,7 @@ You need Node.js 22 or newer.
    npm install
    ```
 
-2. Create a free project at [supabase.com](https://supabase.com). In the SQL Editor, run each file in `supabase/migrations/` in order.
+2. Create a free project at [supabase.com](https://supabase.com). In the SQL Editor, run each file in `supabase/migrations/` in order, then run `supabase/seed.sql` to load the question bank.
 
 3. Copy `.env.example` to `.env.local` and fill in your project URL and publishable key from Project Settings > API Keys.
 
@@ -43,6 +43,16 @@ All tables use Postgres row level security. Learners can read and edit only thei
 | `questions` | The question bank, tagged by track, difficulty, format and interview style |
 | `attempts` | Every answer a learner submits |
 
+## Question bank
+
+Questions live in `content/questions/`, one JSON file per track. Every question has a difficulty (beginner, intermediate, advanced, master), a format (multiple choice, true/false, fill in the blank, code output, flashcard), an explanation, and an optional interview style (big tech, quant, startup).
+
+To add or edit questions:
+
+1. Edit the JSON files. `npm test` checks that every question is well formed.
+2. Run `npm run seed` to regenerate `supabase/seed.sql`.
+3. Run `supabase/seed.sql` in the Supabase SQL Editor. It is safe to run again, because existing questions are updated in place.
+
 ## Scripts
 
 | Command | What it does |
@@ -53,3 +63,4 @@ All tables use Postgres row level security. Learners can read and edit only thei
 | `npm run typecheck` | Run the TypeScript compiler |
 | `npm test` | Run the tests |
 | `npm run build:web` | Export a static web build to `dist/` |
+| `npm run seed` | Regenerate `supabase/seed.sql` from `content/questions/` |

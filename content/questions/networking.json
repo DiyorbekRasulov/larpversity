@@ -1,0 +1,209 @@
+{
+  "name": "Networking and the Web",
+  "description": "TCP, UDP, HTTP, DNS, and what really happens when you type a URL.",
+  "sortOrder": 6,
+  "questions": [
+    {
+      "id": "net-tcp-vs-udp",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "Which protocol guarantees ordered, reliable delivery?",
+      "choices": [
+        "TCP",
+        "UDP",
+        "IP",
+        "Ethernet"
+      ],
+      "answer": "TCP",
+      "explanation": "TCP retransmits lost packets and reorders them. UDP is fire-and-forget, which makes it faster and better for video calls and games where late data is useless.",
+      "tags": [
+        "tcp",
+        "udp"
+      ]
+    },
+    {
+      "id": "net-dns",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does DNS do?",
+      "choices": [
+        "Translates domain names into IP addresses",
+        "Encrypts web traffic",
+        "Assigns IP addresses to devices",
+        "Speeds up downloads"
+      ],
+      "answer": "Translates domain names into IP addresses",
+      "explanation": "DNS is the internet's phone book. Your computer asks a resolver for the IP address of example.com, and it gets cached at several levels.",
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "net-http-404",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "The HTTP status code for \"Not Found\" is ____.",
+      "answer": "404",
+      "explanation": "4xx codes mean the client made an error (404 Not Found, 401 Unauthorized, 403 Forbidden). 5xx codes mean the server failed.",
+      "tags": [
+        "http"
+      ]
+    },
+    {
+      "id": "net-https",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does the S in HTTPS add?",
+      "choices": [
+        "Encryption and server authentication using TLS",
+        "Faster page loads",
+        "Search engine support",
+        "Support for images"
+      ],
+      "answer": "Encryption and server authentication using TLS",
+      "explanation": "TLS encrypts traffic so nobody in between can read or alter it, and certificates prove you are talking to the real site.",
+      "tags": [
+        "http",
+        "tls"
+      ]
+    },
+    {
+      "id": "net-tcp-handshake",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is the order of the TCP three-way handshake?",
+      "choices": [
+        "SYN, SYN-ACK, ACK",
+        "ACK, SYN, FIN",
+        "HELLO, ACK, DONE",
+        "SYN, ACK, FIN"
+      ],
+      "answer": "SYN, SYN-ACK, ACK",
+      "explanation": "The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK. Both sides then agree on starting sequence numbers.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "tcp"
+      ]
+    },
+    {
+      "id": "net-get-idempotent",
+      "difficulty": "intermediate",
+      "kind": "true_false",
+      "prompt": "HTTP PUT is meant to be idempotent, while POST is not.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Sending the same PUT twice leaves the resource in the same state. Sending POST twice may create two resources, which is why payment APIs use idempotency keys.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "http",
+        "apis"
+      ]
+    },
+    {
+      "id": "net-osi-layer",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Which OSI layer does IP operate at?",
+      "choices": [
+        "Layer 3, the network layer",
+        "Layer 2, the data link layer",
+        "Layer 4, the transport layer",
+        "Layer 7, the application layer"
+      ],
+      "answer": "Layer 3, the network layer",
+      "explanation": "Layer 3 (IP) handles routing between networks. Layer 4 (TCP and UDP) handles end-to-end transport, and layer 7 holds application protocols like HTTP.",
+      "tags": [
+        "osi"
+      ]
+    },
+    {
+      "id": "net-cors",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What does CORS control?",
+      "choices": [
+        "Which other origins a browser lets read responses from your server",
+        "How fast a server responds",
+        "The encryption algorithm used by HTTPS",
+        "How cookies are compressed"
+      ],
+      "answer": "Which other origins a browser lets read responses from your server",
+      "explanation": "Browsers block a page on one origin from reading responses from another origin unless the server allows it with headers like Access-Control-Allow-Origin.",
+      "tags": [
+        "http",
+        "security"
+      ]
+    },
+    {
+      "id": "net-head-of-line",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Why does HTTP/3 run on QUIC over UDP instead of TCP?",
+      "choices": [
+        "To avoid TCP head-of-line blocking, where one lost packet stalls every stream",
+        "UDP is encrypted by default",
+        "TCP does not work on mobile networks",
+        "To remove the need for TLS"
+      ],
+      "answer": "To avoid TCP head-of-line blocking, where one lost packet stalls every stream",
+      "explanation": "HTTP/2 multiplexes streams over one TCP connection, so a single lost packet holds up all of them. QUIC handles loss per stream and also combines the transport and TLS handshakes.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "http",
+        "quic"
+      ]
+    },
+    {
+      "id": "net-websocket",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "What is the best fit for a live chat app where the server pushes messages instantly?",
+      "choices": [
+        "WebSockets",
+        "Polling every 10 minutes",
+        "FTP",
+        "Email"
+      ],
+      "answer": "WebSockets",
+      "explanation": "A WebSocket keeps one full-duplex connection open, so either side can send at any time. Polling wastes requests, and plain HTTP responses only flow after a request.",
+      "tags": [
+        "websockets",
+        "real-time"
+      ]
+    },
+    {
+      "id": "net-tcp-time-wait",
+      "difficulty": "advanced",
+      "kind": "fill_blank",
+      "prompt": "After actively closing a TCP connection, the socket waits in the ____ state (two words, joined by an underscore) so delayed packets cannot confuse a new connection.",
+      "answer": "TIME_WAIT",
+      "explanation": "TIME_WAIT lasts twice the maximum segment lifetime. Busy servers that open many outbound connections can run out of ports because of it.",
+      "interviewStyle": "quant",
+      "tags": [
+        "tcp"
+      ]
+    },
+    {
+      "id": "net-kernel-bypass",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "Why do high-frequency trading firms use kernel-bypass networking such as DPDK?",
+      "choices": [
+        "To skip the kernel's network stack and cut latency to microseconds",
+        "To get free bandwidth",
+        "Because the kernel cannot handle TCP",
+        "To encrypt market data"
+      ],
+      "answer": "To skip the kernel's network stack and cut latency to microseconds",
+      "explanation": "Going through the kernel adds system calls, copies and interrupts. Kernel bypass lets the application poll the network card directly from user space.",
+      "interviewStyle": "quant",
+      "tags": [
+        "latency",
+        "hft"
+      ]
+    }
+  ]
+}

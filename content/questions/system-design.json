@@ -1,0 +1,214 @@
+{
+  "name": "System Design",
+  "description": "Scaling, caching, load balancing, queues and the trade-offs behind big systems.",
+  "sortOrder": 8,
+  "questions": [
+    {
+      "id": "sd-horizontal-scaling",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is horizontal scaling?",
+      "choices": [
+        "Adding more machines to share the load",
+        "Buying a faster CPU for one server",
+        "Making the website wider",
+        "Adding more columns to a table"
+      ],
+      "answer": "Adding more machines to share the load",
+      "explanation": "Vertical scaling means a bigger machine. Horizontal scaling means more machines, which has no hard ceiling but requires the app to work across servers.",
+      "tags": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "sd-load-balancer",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does a load balancer do?",
+      "choices": [
+        "Spreads incoming requests across multiple servers",
+        "Compresses images",
+        "Stores user passwords",
+        "Backs up the database"
+      ],
+      "answer": "Spreads incoming requests across multiple servers",
+      "explanation": "It improves throughput and availability. If one server dies, the load balancer stops sending it traffic.",
+      "tags": [
+        "load-balancing"
+      ]
+    },
+    {
+      "id": "sd-cache",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "Storing the results of expensive operations in fast memory, so repeated requests are quick, is called ____.",
+      "answer": "caching",
+      "explanation": "Caches such as Redis or a CDN trade freshness for speed. The hard part is knowing when to invalidate stale data.",
+      "tags": [
+        "caching"
+      ]
+    },
+    {
+      "id": "sd-cdn",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is the main benefit of a CDN?",
+      "choices": [
+        "Serving static files from servers close to the user",
+        "Running database queries faster",
+        "Writing code for you",
+        "Encrypting passwords"
+      ],
+      "answer": "Serving static files from servers close to the user",
+      "explanation": "A content delivery network copies images, scripts and videos to edge servers worldwide, which cuts latency and takes load off your origin server.",
+      "tags": [
+        "cdn"
+      ]
+    },
+    {
+      "id": "sd-cap",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "According to the CAP theorem, during a network partition a distributed system must choose between which two properties?",
+      "choices": [
+        "Consistency and availability",
+        "Speed and cost",
+        "Security and privacy",
+        "Latency and throughput"
+      ],
+      "answer": "Consistency and availability",
+      "explanation": "Partitions happen in real networks, so the real choice is between answering with possibly stale data (availability) or refusing until nodes agree (consistency).",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "distributed-systems"
+      ]
+    },
+    {
+      "id": "sd-message-queue",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Why put a message queue like Kafka or SQS between two services?",
+      "choices": [
+        "To decouple them and absorb traffic spikes",
+        "To make every request synchronous",
+        "To replace the database",
+        "To reduce code size"
+      ],
+      "answer": "To decouple them and absorb traffic spikes",
+      "explanation": "The producer can keep accepting work even if the consumer is slow or down, and the consumer processes at its own pace. It also makes retries easier.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "queues"
+      ]
+    },
+    {
+      "id": "sd-rate-limiting",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Which algorithm allows short bursts but enforces an average request rate over time?",
+      "choices": [
+        "Token bucket",
+        "Binary search",
+        "Round robin",
+        "Bubble sort"
+      ],
+      "answer": "Token bucket",
+      "explanation": "Tokens refill at a steady rate up to a maximum. Each request spends one, so a full bucket allows a burst, and an empty one forces callers to wait.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "rate-limiting"
+      ]
+    },
+    {
+      "id": "sd-sharding",
+      "difficulty": "intermediate",
+      "kind": "true_false",
+      "prompt": "Sharding means splitting one database's data across multiple machines.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Each shard holds a subset of the rows, for example by user ID. It scales writes, but makes cross-shard queries and transactions harder.",
+      "tags": [
+        "databases",
+        "scaling"
+      ]
+    },
+    {
+      "id": "sd-consistent-hashing",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Why use consistent hashing to assign keys to cache servers?",
+      "choices": [
+        "Adding or removing a server only moves a small fraction of keys",
+        "It encrypts keys",
+        "It guarantees no collisions",
+        "It sorts keys alphabetically"
+      ],
+      "answer": "Adding or removing a server only moves a small fraction of keys",
+      "explanation": "With hash(key) % N, changing N remaps almost every key and empties the cache. Consistent hashing places servers on a ring, so only the keys next to the changed server move.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "hashing",
+        "distributed-systems"
+      ]
+    },
+    {
+      "id": "sd-url-shortener",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "In a URL shortener, what is a common way to generate short codes?",
+      "choices": [
+        "Encode a unique numeric ID in base62",
+        "Use the full URL as the code",
+        "Pick random English words",
+        "Hash the URL with SHA-256 and keep all 64 characters"
+      ],
+      "answer": "Encode a unique numeric ID in base62",
+      "explanation": "A unique counter or ID converted to base62 (a-z, A-Z, 0-9) gives short, collision-free codes. Seven characters cover about 3.5 trillion URLs.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "design-problems"
+      ]
+    },
+    {
+      "id": "sd-idempotency-key",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "A client retries a payment request after a timeout. How do you make sure the customer is charged only once?",
+      "choices": [
+        "Have the client send an idempotency key that the server stores and checks",
+        "Never retry requests",
+        "Charge twice and refund once",
+        "Use UDP instead of TCP"
+      ],
+      "answer": "Have the client send an idempotency key that the server stores and checks",
+      "explanation": "The server records each key with its result. A retry with the same key returns the saved result instead of charging again. Stripe's API works this way.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "payments",
+        "reliability"
+      ]
+    },
+    {
+      "id": "sd-raft",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "In the Raft consensus algorithm, when is a log entry considered committed?",
+      "choices": [
+        "Once the leader has replicated it to a majority of servers",
+        "As soon as the leader writes it",
+        "Only when every server has it",
+        "When a client reads it"
+      ],
+      "answer": "Once the leader has replicated it to a majority of servers",
+      "explanation": "A majority means any future leader must have the entry, so it can never be lost. That is why a 5-node cluster survives 2 failures.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "consensus",
+        "distributed-systems"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "name": "Operating Systems and Concurrency",
+  "description": "Processes, threads, scheduling, locks, deadlocks and system calls.",
+  "sortOrder": 5,
+  "questions": [
+    {
+      "id": "os-process-vs-thread",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is the main difference between a process and a thread?",
+      "choices": [
+        "Threads in the same process share memory, while processes have separate address spaces",
+        "Processes are always faster than threads",
+        "A thread can contain many processes",
+        "There is no difference"
+      ],
+      "answer": "Threads in the same process share memory, while processes have separate address spaces",
+      "explanation": "A process owns its own memory, file handles and other resources. Threads are lighter units of execution inside one process that share its heap, so they communicate easily but need synchronization.",
+      "tags": [
+        "processes",
+        "threads"
+      ]
+    },
+    {
+      "id": "os-kernel",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "The core part of the operating system that manages the CPU, memory and devices is called the ____.",
+      "answer": "kernel",
+      "explanation": "The kernel runs in privileged mode. Programs ask it to do things, like open files or allocate memory, through system calls.",
+      "tags": [
+        "kernel"
+      ]
+    },
+    {
+      "id": "os-race-condition",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is a race condition?",
+      "choices": [
+        "A bug where the result depends on the unpredictable timing of threads",
+        "When one thread runs faster than another",
+        "A benchmark between two CPUs",
+        "A deadlock between two processes"
+      ],
+      "answer": "A bug where the result depends on the unpredictable timing of threads",
+      "explanation": "For example, two threads doing count++ at the same time can both read the old value, so one increment is lost. Locks or atomic operations prevent it.",
+      "tags": [
+        "concurrency"
+      ]
+    },
+    {
+      "id": "os-context-switch",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is a context switch?",
+      "choices": [
+        "The CPU saving one task's state and loading another's",
+        "Changing the active window on your screen",
+        "Switching from Wi-Fi to Ethernet",
+        "Rebooting the computer"
+      ],
+      "answer": "The CPU saving one task's state and loading another's",
+      "explanation": "The OS saves registers and the program counter of the running task and restores another task's. It is what makes multitasking possible, but each switch costs time.",
+      "tags": [
+        "scheduling"
+      ]
+    },
+    {
+      "id": "os-mutex-vs-semaphore",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "How does a counting semaphore differ from a mutex?",
+      "choices": [
+        "A semaphore can let up to N threads in at once, while a mutex allows only one",
+        "They are exactly the same",
+        "A mutex works across computers",
+        "A semaphore is only for processes, never threads"
+      ],
+      "answer": "A semaphore can let up to N threads in at once, while a mutex allows only one",
+      "explanation": "A mutex gives exclusive access and is released by the thread that locked it. A counting semaphore keeps a count, which is useful for limiting access to a pool of N resources such as database connections.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "synchronization"
+      ]
+    },
+    {
+      "id": "os-deadlock-conditions",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Which of these is NOT one of the four conditions required for deadlock?",
+      "choices": [
+        "Mutual exclusion",
+        "Hold and wait",
+        "Circular wait",
+        "Preemption"
+      ],
+      "answer": "Preemption",
+      "explanation": "Deadlock needs mutual exclusion, hold and wait, no preemption, and circular wait. If resources can be preempted, that breaks one of the conditions. Ordering lock acquisition consistently breaks circular wait.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "deadlock"
+      ]
+    },
+    {
+      "id": "os-system-call",
+      "difficulty": "intermediate",
+      "kind": "true_false",
+      "prompt": "A system call switches the CPU from user mode to kernel mode.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "System calls such as read, write and fork trap into the kernel, which runs the request with full privileges and then returns to user mode.",
+      "tags": [
+        "kernel",
+        "syscalls"
+      ]
+    },
+    {
+      "id": "os-fork-output",
+      "difficulty": "intermediate",
+      "kind": "code_output",
+      "prompt": "How many times does this C program print \"hi\"?",
+      "code": "#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    fork();\n    fork();\n    printf(\"hi\\n\");\n    return 0;\n}",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "4",
+      "explanation": "The first fork makes 2 processes. Each of them calls the second fork, making 4 processes, and every one prints once. n forks in a row produce 2^n processes.",
+      "interviewStyle": "quant",
+      "tags": [
+        "fork",
+        "processes"
+      ]
+    },
+    {
+      "id": "os-thrashing",
+      "difficulty": "advanced",
+      "kind": "fill_blank",
+      "prompt": "When a system spends more time swapping pages in and out of memory than doing useful work, it is called ____.",
+      "answer": "thrashing",
+      "explanation": "Thrashing happens when the combined working sets of running processes exceed physical RAM. The fix is to run fewer processes at once or add memory.",
+      "tags": [
+        "virtual-memory"
+      ]
+    },
+    {
+      "id": "os-priority-inversion",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "A high-priority task waits on a lock held by a low-priority task, which keeps getting preempted by a medium-priority task. What is this called?",
+      "choices": [
+        "Priority inversion",
+        "Starvation",
+        "Livelock",
+        "Thrashing"
+      ],
+      "answer": "Priority inversion",
+      "explanation": "This famously hit the Mars Pathfinder lander. Priority inheritance fixes it by temporarily raising the lock holder to the waiter's priority.",
+      "tags": [
+        "scheduling",
+        "synchronization"
+      ]
+    },
+    {
+      "id": "os-volatile",
+      "difficulty": "advanced",
+      "kind": "true_false",
+      "prompt": "In C and C++, marking a shared variable volatile is enough to make it thread-safe.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "explanation": "volatile only stops the compiler from caching the value in a register. It gives no atomicity or memory-ordering guarantees between threads. Use std::atomic or a mutex.",
+      "interviewStyle": "quant",
+      "tags": [
+        "c",
+        "cpp",
+        "concurrency"
+      ]
+    },
+    {
+      "id": "os-memory-order",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "In C++, which memory ordering pairs with memory_order_acquire to guarantee that writes before a store are visible after the matching load?",
+      "choices": [
+        "memory_order_release",
+        "memory_order_relaxed",
+        "memory_order_consume",
+        "No ordering is needed"
+      ],
+      "answer": "memory_order_release",
+      "explanation": "A release store followed by an acquire load that reads its value creates a happens-before relationship, so everything written before the release is visible after the acquire. It is the basis of most lock-free handoffs.",
+      "interviewStyle": "quant",
+      "tags": [
+        "cpp",
+        "atomics",
+        "lock-free"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "name": "Systems and Memory",
+  "description": "Pointers, the stack and heap, caches and the low-level questions quant firms love.",
+  "sortOrder": 4,
+  "questions": [
+    {
+      "id": "mem-pointer",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does a pointer store?",
+      "choices": [
+        "The memory address of another value",
+        "A copy of another variable",
+        "A function name",
+        "The size of a variable"
+      ],
+      "answer": "The memory address of another value",
+      "explanation": "A pointer holds an address. Dereferencing it with * reads or writes the value at that address.",
+      "interviewStyle": "quant",
+      "tags": [
+        "c",
+        "pointers"
+      ]
+    },
+    {
+      "id": "mem-stack-vs-heap",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "Where are local variables inside a C function usually stored?",
+      "choices": [
+        "On the stack",
+        "On the heap",
+        "On disk",
+        "In the CPU registers only"
+      ],
+      "answer": "On the stack",
+      "explanation": "Local variables live in the function's stack frame and disappear when it returns. Memory from malloc or new lives on the heap until you free it.",
+      "interviewStyle": "quant",
+      "tags": [
+        "stack",
+        "heap"
+      ]
+    },
+    {
+      "id": "mem-address-of",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "In C, the ____ operator (a single symbol) gives you the address of a variable.",
+      "answer": "&",
+      "explanation": "&x is the address of x. * goes the other way and gets the value at an address.",
+      "tags": [
+        "c",
+        "pointers"
+      ]
+    },
+    {
+      "id": "mem-memory-leak",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is a memory leak?",
+      "choices": [
+        "Heap memory that is allocated but never freed",
+        "Reading memory that belongs to another program",
+        "A variable going out of scope",
+        "Using too many local variables"
+      ],
+      "answer": "Heap memory that is allocated but never freed",
+      "explanation": "If you lose every pointer to a block from malloc without calling free, that memory stays reserved until the process exits. Long-running servers can slowly run out of memory this way.",
+      "tags": [
+        "heap",
+        "c"
+      ]
+    },
+    {
+      "id": "mem-sizeof-pointer",
+      "difficulty": "intermediate",
+      "kind": "code_output",
+      "prompt": "On a typical 64-bit system, what does this C code print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char *c;\n    double *d;\n    printf(\"%zu %zu\\n\", sizeof(c), sizeof(d));\n    return 0;\n}",
+      "choices": [
+        "1 8",
+        "8 8",
+        "4 4",
+        "1 4"
+      ],
+      "answer": "8 8",
+      "explanation": "Every data pointer is the same size on a given platform, 8 bytes on 64-bit systems, no matter what type it points to.",
+      "interviewStyle": "quant",
+      "tags": [
+        "c",
+        "pointers"
+      ]
+    },
+    {
+      "id": "mem-pointer-arithmetic",
+      "difficulty": "intermediate",
+      "kind": "code_output",
+      "prompt": "What does this C code print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int arr[] = {10, 20, 30, 40};\n    int *p = arr;\n    printf(\"%d\\n\", *(p + 2));\n    return 0;\n}",
+      "choices": [
+        "12",
+        "20",
+        "30",
+        "An address"
+      ],
+      "answer": "30",
+      "explanation": "p + 2 moves forward two ints, not two bytes, because pointer arithmetic scales by the size of the pointed-to type. *(p + 2) is the same as arr[2].",
+      "interviewStyle": "quant",
+      "tags": [
+        "c",
+        "pointers"
+      ]
+    },
+    {
+      "id": "mem-dangling-pointer",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is wrong with this function?",
+      "code": "int *make_number(void) {\n    int x = 42;\n    return &x;\n}",
+      "choices": [
+        "It returns the address of a local variable that no longer exists",
+        "Nothing, it is correct",
+        "It leaks memory",
+        "int cannot be returned through a pointer"
+      ],
+      "answer": "It returns the address of a local variable that no longer exists",
+      "explanation": "x lives in the function's stack frame, which is gone once the function returns. Using the returned pointer is undefined behavior. Allocate on the heap or return by value instead.",
+      "interviewStyle": "quant",
+      "tags": [
+        "c",
+        "pointers",
+        "stack"
+      ]
+    },
+    {
+      "id": "mem-cache-locality",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Why is iterating over a 2D C array row by row usually faster than column by column?",
+      "choices": [
+        "Rows are contiguous in memory, so row order uses each cache line fully",
+        "The compiler only optimizes row loops",
+        "Columns are stored on disk",
+        "There is no difference"
+      ],
+      "answer": "Rows are contiguous in memory, so row order uses each cache line fully",
+      "explanation": "C stores 2D arrays in row-major order. Walking a row reads neighboring addresses that are already in the cache line. Walking a column jumps a whole row each step and misses the cache far more often.",
+      "interviewStyle": "quant",
+      "tags": [
+        "cache",
+        "performance"
+      ]
+    },
+    {
+      "id": "mem-struct-padding",
+      "difficulty": "advanced",
+      "kind": "code_output",
+      "prompt": "On a typical 64-bit system, what does this C code print?",
+      "code": "#include <stdio.h>\n\nstruct S {\n    char a;\n    double b;\n    char c;\n};\n\nint main(void) {\n    printf(\"%zu\\n\", sizeof(struct S));\n    return 0;\n}",
+      "choices": [
+        "10",
+        "16",
+        "24",
+        "32"
+      ],
+      "answer": "24",
+      "explanation": "Each double must sit on an 8-byte boundary. a takes 1 byte plus 7 bytes of padding, b takes 8, and c takes 1 plus 7 bytes of trailing padding so arrays of the struct stay aligned. Reordering the fields as double, char, char brings it down to 16.",
+      "interviewStyle": "quant",
+      "tags": [
+        "c",
+        "alignment"
+      ]
+    },
+    {
+      "id": "mem-virtual-memory",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "What does virtual memory give each process?",
+      "choices": [
+        "Its own private address space, mapped to physical memory by the OS and MMU",
+        "Unlimited RAM",
+        "Direct access to other processes' memory",
+        "A faster CPU cache"
+      ],
+      "answer": "Its own private address space, mapped to physical memory by the OS and MMU",
+      "explanation": "Each process sees addresses starting from its own range. Page tables translate them to physical frames, which isolates processes and lets the OS swap pages to disk.",
+      "tags": [
+        "os",
+        "virtual-memory"
+      ]
+    },
+    {
+      "id": "mem-false-sharing",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Two threads each update their own counter, but both counters sit in the same cache line. What is this performance problem called?",
+      "choices": [
+        "False sharing",
+        "Deadlock",
+        "Priority inversion",
+        "Stack overflow"
+      ],
+      "answer": "False sharing",
+      "explanation": "The cores keep invalidating each other's copy of the shared cache line even though they never touch the same variable. The fix is to pad or align each counter to its own cache line, usually 64 bytes.",
+      "interviewStyle": "quant",
+      "tags": [
+        "cache",
+        "concurrency"
+      ]
+    },
+    {
+      "id": "mem-unique-ptr",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "In C++, why can't a std::unique_ptr be copied?",
+      "choices": [
+        "It has sole ownership, so copying would create two owners that both delete the object",
+        "Copying is allowed but slow",
+        "It only works with arrays",
+        "It is a raw pointer with a different name"
+      ],
+      "answer": "It has sole ownership, so copying would create two owners that both delete the object",
+      "explanation": "unique_ptr models exclusive ownership. Its copy constructor is deleted, but you can transfer ownership with std::move. Use shared_ptr when ownership really is shared.",
+      "interviewStyle": "quant",
+      "tags": [
+        "cpp",
+        "smart-pointers",
+        "raii"
+      ]
+    }
+  ]
+}

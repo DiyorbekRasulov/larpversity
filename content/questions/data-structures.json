@@ -1,0 +1,211 @@
+{
+  "name": "Data Structures",
+  "description": "Arrays, linked lists, hash maps, trees, heaps and graphs, and when to use each.",
+  "sortOrder": 2,
+  "questions": [
+    {
+      "id": "ds-array-access",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is the time complexity of reading an array element by index?",
+      "choices": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": "O(1)",
+      "explanation": "Arrays store elements in one contiguous block, so the address of element i is base + i * size. No searching is needed.",
+      "tags": [
+        "arrays",
+        "big-o"
+      ]
+    },
+    {
+      "id": "ds-stack-lifo",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "A stack follows ____ order: the last item pushed is the first one popped. (Give the 4-letter acronym.)",
+      "answer": "LIFO",
+      "explanation": "LIFO means last in, first out. Queues are the opposite: FIFO, first in, first out.",
+      "tags": [
+        "stacks"
+      ]
+    },
+    {
+      "id": "ds-queue-use",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "Which data structure is the natural fit for breadth-first search?",
+      "choices": [
+        "Queue",
+        "Stack",
+        "Hash set",
+        "Binary heap"
+      ],
+      "answer": "Queue",
+      "explanation": "BFS visits nodes level by level, so it needs FIFO order: process nodes in the order you discovered them. DFS uses a stack, or recursion.",
+      "tags": [
+        "queues",
+        "graphs"
+      ]
+    },
+    {
+      "id": "ds-hashmap-avg",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is the average time complexity of a lookup in a hash map?",
+      "choices": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "answer": "O(1)",
+      "explanation": "A good hash function spreads keys evenly across buckets, so a lookup checks only a constant number of entries on average. The worst case, when everything collides, is O(n).",
+      "tags": [
+        "hash-maps",
+        "big-o"
+      ]
+    },
+    {
+      "id": "ds-linked-list-insert",
+      "difficulty": "intermediate",
+      "kind": "true_false",
+      "prompt": "Inserting at the head of a singly linked list is O(1).",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "You create a node, point it at the current head, and update head. No elements shift, unlike inserting at the front of an array, which is O(n).",
+      "tags": [
+        "linked-lists"
+      ]
+    },
+    {
+      "id": "ds-bst-property",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "In a binary search tree, where are values smaller than a node stored?",
+      "choices": [
+        "In its left subtree",
+        "In its right subtree",
+        "In its parent",
+        "Anywhere, there is no rule"
+      ],
+      "answer": "In its left subtree",
+      "explanation": "Every value in the left subtree is smaller and every value in the right subtree is larger. That ordering is what makes search O(log n) when the tree is balanced.",
+      "tags": [
+        "trees",
+        "bst"
+      ]
+    },
+    {
+      "id": "ds-heap-top",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is the time complexity of removing the minimum from a binary min-heap with n elements?",
+      "choices": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": "O(log n)",
+      "explanation": "You take the root, move the last element to the root, then sift it down through at most log n levels. Just peeking at the minimum is O(1).",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "heaps"
+      ]
+    },
+    {
+      "id": "ds-collision",
+      "difficulty": "intermediate",
+      "kind": "fill_blank",
+      "prompt": "When two different keys hash to the same bucket, it is called a ____.",
+      "answer": "collision",
+      "explanation": "Collisions are handled with chaining (a list per bucket) or open addressing (probing for the next free slot).",
+      "tags": [
+        "hash-maps"
+      ]
+    },
+    {
+      "id": "ds-dynamic-array-amortized",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "A dynamic array (like Python's list or C++'s vector) doubles its capacity when full. What is the amortized cost of append?",
+      "choices": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "answer": "O(1)",
+      "explanation": "Most appends are O(1). An occasional resize copies n elements, but because capacity doubles, the total copying across n appends is about 2n, so each append averages O(1).",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "arrays",
+        "amortized"
+      ]
+    },
+    {
+      "id": "ds-trie",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Which data structure is best suited for fast prefix search, such as autocomplete?",
+      "choices": [
+        "Trie",
+        "Min-heap",
+        "Queue",
+        "Doubly linked list"
+      ],
+      "answer": "Trie",
+      "explanation": "A trie stores strings character by character along paths from the root, so finding every word with a given prefix takes time proportional to the prefix length plus the number of results.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "tries",
+        "strings"
+      ]
+    },
+    {
+      "id": "ds-lru-cache",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Which pair of data structures gives an LRU cache O(1) get and put?",
+      "choices": [
+        "A hash map plus a doubly linked list",
+        "Two stacks",
+        "A min-heap plus an array",
+        "A binary search tree alone"
+      ],
+      "answer": "A hash map plus a doubly linked list",
+      "explanation": "The hash map finds a node in O(1). The doubly linked list keeps usage order, and lets you move a node to the front or evict the tail in O(1).",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "design",
+        "hash-maps",
+        "linked-lists"
+      ]
+    },
+    {
+      "id": "ds-union-find",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "With both path compression and union by rank, what is the amortized cost per operation of a union-find (disjoint set) structure?",
+      "choices": [
+        "O(α(n)), the inverse Ackermann function",
+        "O(log n)",
+        "O(n)",
+        "O(1) in the worst case"
+      ],
+      "answer": "O(α(n)), the inverse Ackermann function",
+      "explanation": "The inverse Ackermann function grows so slowly that it is at most 4 for any realistic input, so union-find is effectively constant time per operation.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "union-find",
+        "graphs"
+      ]
+    }
+  ]
+}

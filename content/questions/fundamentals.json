@@ -1,0 +1,212 @@
+{
+  "name": "Programming Fundamentals",
+  "description": "Variables, types, control flow, functions and the words every engineer uses.",
+  "sortOrder": 1,
+  "questions": [
+    {
+      "id": "fund-variable",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is a variable?",
+      "choices": [
+        "A named reference to a value stored in memory",
+        "A function that never changes",
+        "A type of loop",
+        "A file on disk"
+      ],
+      "answer": "A named reference to a value stored in memory",
+      "explanation": "A variable gives a name to a value so your code can read or change it later.",
+      "tags": [
+        "variables"
+      ]
+    },
+    {
+      "id": "fund-compiled-vs-interpreted",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "Which statement best describes a compiled language?",
+      "choices": [
+        "Source code is translated to machine code before the program runs",
+        "Code is executed one line at a time with no translation",
+        "It can only run in a web browser",
+        "It never has type errors"
+      ],
+      "answer": "Source code is translated to machine code before the program runs",
+      "explanation": "Compilers such as those for C, C++, Rust and Go translate the whole program ahead of time. Interpreters execute code line by line at run time, and many languages, such as Java and Python, mix both with bytecode.",
+      "tags": [
+        "compilers",
+        "languages"
+      ]
+    },
+    {
+      "id": "fund-integer-division",
+      "difficulty": "beginner",
+      "kind": "code_output",
+      "prompt": "What does this Python code print?",
+      "code": "print(7 // 2)",
+      "choices": [
+        "3",
+        "3.5",
+        "4",
+        "Error"
+      ],
+      "answer": "3",
+      "explanation": "// is floor division in Python, so 7 // 2 is 3. Plain / would give 3.5.",
+      "tags": [
+        "python",
+        "operators"
+      ]
+    },
+    {
+      "id": "fund-boolean",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "A data type with only two values, true and false, is called a ____.",
+      "answer": "boolean",
+      "explanation": "Booleans are named after George Boole and drive every if statement and loop condition.",
+      "tags": [
+        "types"
+      ]
+    },
+    {
+      "id": "fund-pass-by-reference",
+      "difficulty": "intermediate",
+      "kind": "code_output",
+      "prompt": "What does this Python code print?",
+      "code": "def add(items):\n    items.append(4)\n\nnums = [1, 2, 3]\nadd(nums)\nprint(nums)",
+      "choices": [
+        "[1, 2, 3]",
+        "[1, 2, 3, 4]",
+        "[4]",
+        "None"
+      ],
+      "answer": "[1, 2, 3, 4]",
+      "explanation": "Lists are mutable and Python passes a reference to the same list object, so append inside the function changes the caller's list.",
+      "tags": [
+        "python",
+        "mutability"
+      ]
+    },
+    {
+      "id": "fund-short-circuit",
+      "difficulty": "intermediate",
+      "kind": "true_false",
+      "prompt": "In most languages, `a && b` does not evaluate b when a is false.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "This is called short-circuit evaluation. Since false && anything is false, the right side is skipped, which is why `ptr && ptr->value` is safe in C.",
+      "tags": [
+        "operators"
+      ]
+    },
+    {
+      "id": "fund-recursion-base-case",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What happens if a recursive function has no base case?",
+      "choices": [
+        "It recurses until the call stack overflows",
+        "The compiler adds one automatically",
+        "It returns 0",
+        "It runs once and stops"
+      ],
+      "answer": "It recurses until the call stack overflows",
+      "explanation": "Each call adds a stack frame. Without a base case the frames pile up until the program hits a stack overflow, or a RecursionError in Python.",
+      "tags": [
+        "recursion"
+      ]
+    },
+    {
+      "id": "fund-static-typing",
+      "difficulty": "intermediate",
+      "kind": "fill_blank",
+      "prompt": "When a language checks types at compile time instead of run time, it is called ____ typing.",
+      "answer": "static",
+      "explanation": "Static typing (Java, C++, TypeScript, Rust) catches type errors before the program runs. Dynamic typing (Python, JavaScript) checks them while it runs.",
+      "tags": [
+        "types"
+      ]
+    },
+    {
+      "id": "fund-float-equality",
+      "difficulty": "advanced",
+      "kind": "code_output",
+      "prompt": "What does this Python code print?",
+      "code": "print(0.1 + 0.2 == 0.3)",
+      "choices": [
+        "True",
+        "False",
+        "Error",
+        "0.3"
+      ],
+      "answer": "False",
+      "explanation": "0.1 and 0.2 cannot be represented exactly in binary floating point, so their sum is 0.30000000000000004. Compare floats with a tolerance, for example math.isclose.",
+      "interviewStyle": "quant",
+      "tags": [
+        "floating-point"
+      ]
+    },
+    {
+      "id": "fund-closure",
+      "difficulty": "advanced",
+      "kind": "code_output",
+      "prompt": "What does this Python code print?",
+      "code": "fns = [lambda: i for i in range(3)]\nprint([f() for f in fns])",
+      "choices": [
+        "[0, 1, 2]",
+        "[2, 2, 2]",
+        "[0, 0, 0]",
+        "Error"
+      ],
+      "answer": "[2, 2, 2]",
+      "explanation": "Each lambda captures the variable i, not its value at creation time. By the time they run, the loop has finished and i is 2. This is the late-binding closure gotcha.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "python",
+        "closures"
+      ]
+    },
+    {
+      "id": "fund-twos-complement",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "In 8-bit two's complement, what is the range of a signed integer?",
+      "choices": [
+        "-128 to 127",
+        "-127 to 127",
+        "0 to 255",
+        "-255 to 255"
+      ],
+      "answer": "-128 to 127",
+      "explanation": "With n bits, two's complement covers -2^(n-1) to 2^(n-1) - 1. For 8 bits that is -128 to 127. There is one more negative value because zero takes a non-negative slot.",
+      "interviewStyle": "quant",
+      "tags": [
+        "binary",
+        "integers"
+      ]
+    },
+    {
+      "id": "fund-integer-overflow",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "In C, what happens when a signed int overflows, for example INT_MAX + 1?",
+      "choices": [
+        "Undefined behavior",
+        "It always wraps to INT_MIN",
+        "It saturates at INT_MAX",
+        "The program always crashes"
+      ],
+      "answer": "Undefined behavior",
+      "explanation": "Signed overflow is undefined behavior in C and C++, so the compiler may assume it never happens and optimize on that basis. Unsigned overflow, by contrast, is defined to wrap around.",
+      "interviewStyle": "quant",
+      "tags": [
+        "c",
+        "integers",
+        "undefined-behavior"
+      ]
+    }
+  ]
+}
