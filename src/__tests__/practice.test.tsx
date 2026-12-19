@@ -1,55 +1,101 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import Practice from '@/app/practice/[track]';
+import Practice, { generateStaticParams } from '@/app/practice/[track]';
 
-const mockInsert = jest.fn(() => Promise.resolve({ error: null }));
+const mockLoadLesson = jest.fn();
+const mockRecordAttempt = jest.fn();
+let mockTrack = 'algorithms';
 
 jest.mock('expo-router', () => ({
-  router: { back: jest.fn() },
-  useLocalSearchParams: () => ({ track: 'algorithms' }),
+  router: { back: jest.fn(), replace: jest.fn(), canGoBack: () => true },
+  useLocalSearchParams: () => ({ track: mockTrack }),
 }));
 
-jest.mock('@/lib/auth', () => ({
-  useAuth: () => ({ session: { user: { id: 'user-1' } }, loading: false }),
+jest.mock('@/lib/lessons', () => ({
+  MIXED: 'mixed',
+  REVIEW: 'review',
+  loadLesson: (...args: unknown[]) => mockLoadLesson(...args),
+  recordAttempt: (...args: unknown[]) => mockRecordAttempt(...args),
 }));
 
-jest.mock('@/lib/supabase', () => ({
-  supabase: {
-    from: (table: string) =>
-      table === 'attempts'
-        ? { insert: mockInsert }
-        : {
-            select: () => ({
-              eq: () =>
-                Promise.resolve({
-                  data: [
-                    {
-                      id: 'q1',
-                      track_id: 'algorithms',
-                      difficulty: 'beginner',
-                      kind: 'multiple_choice',
-                      prompt: 'What is the time complexity of binary search?',
-                      code: null,
-                      choices: ['O(1)', 'O(log n)', 'O(n)'],
-                      answer: 'O(log n)',
-                      explanation: 'Each step halves the range.',
-                    },
-                  ],
-                  error: null,
-                }),
-            }),
-          },
-  },
-}));
+const question = {
+  id: 'q1',
+  track_id: 'algorithms',
+  difficulty: 'beginner',
+  kind: 'multiple_choice',
+  prompt: 'What is the time complexity of binary search?',
+  code: null,
+  choices: ['O(1)', 'O(log n)', 'O(n)'],
+};
 
-test('grades an answer, saves the attempt and finishes the lesson', async () => {
+const right = {
+  is_correct: true,
+  correct_answer: 'O(log n)',
+  explanation: 'Each step halves the range.',
+  xp_gained: 10,
+  new_xp: 10,
+  new_streak_days: 1,
+  xp_today: 10,
+};
+
+beforeEach(() => {
+  mockLoadLesson.mockReset();
+  mockRecordAttempt.mockReset();
+  mockTrack = 'algorithms';
+});
+
+test('pre-renders every track plus mixed and review', () => {
+  const tracks = generateStaticParams().map((p) => p.track);
+  expect(tracks).toEqual(expect.arrayContaining(['terminology', 'algorithms', 'mixed', 'review']));
+});
+
+test('sends the answer to the server and shows its verdict and XP', async () => {
+  mockLoadLesson.mockResolvedValue([question]);
+  mockRecordAttempt.mockResolvedValue(right);
   await render(<Practice />);
 
   await fireEvent.press(await screen.findByText('O(log n)'));
-  expect(screen.getByText('Correct!')).toBeTruthy();
+  expect(mockRecordAttempt).toHaveBeenCalledWith('q1', 'O(log n)', expect.any(String));
+  expect(await screen.findByText('Correct! +10 XP')).toBeTruthy();
   expect(screen.getByText('Each step halves the range.')).toBeTruthy();
-  expect(mockInsert).toHaveBeenCalledWith({ user_id: 'user-1', question_id: 'q1', is_correct: true });
 
   await fireEvent.press(screen.getByText('Finish'));
-  expect(screen.getByText('1 / 1 correct')).toBeTruthy();
+  expect(screen.getByText('1 / 1 correct · +10 XP')).toBeTruthy();
+  expect(screen.getByText('10 XP today · 1 day streak')).toBeTruthy();
+});
+
+test('shows the right answer when you miss, and offers a review', async () => {
+  mockLoadLesson.mockResolvedValue([question]);
+  mockRecordAttempt.mockResolvedValue({ ...right, is_correct: false, xp_gained: 0 });
+  await render(<Practice />);
+
+  await fireEvent.press(await screen.findByText('O(n)'));
+  expect(await screen.findByText('Not quite. Answer: O(log n)')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Finish'));
+  expect(screen.getByText('Review your mistakes')).toBeTruthy();
+});
+
+test('lets you retry when saving fails', async () => {
+  mockLoadLesson.mockResolvedValue([question]);
+  mockRecordAttempt.mockRejectedValueOnce(new Error('Network down')).mockResolvedValueOnce(right);
+  await render(<Practice />);
+
+  await fireEvent.press(await screen.findByText('O(log n)'));
+  expect(await screen.findByText("Couldn't check your answer: Network down")).toBeTruthy();
+  await fireEvent.press(screen.getByText('Try again'));
+  expect(await screen.findByText('Correct! +10 XP')).toBeTruthy();
+});
+
+test('review mode with no mistakes says so', async () => {
+  mockTrack = 'review';
+  mockLoadLesson.mockResolvedValue([]);
+  await render(<Practice />);
+  expect(await screen.findByText('No mistakes to review')).toBeTruthy();
+});
+
+test('a failed load offers a way back', async () => {
+  mockLoadLesson.mockRejectedValue(new Error('Paused project'));
+  await render(<Practice />);
+  expect(await screen.findByText("Couldn't load this lesson")).toBeTruthy();
+  expect(screen.getByText('Back to tracks')).toBeTruthy();
 });

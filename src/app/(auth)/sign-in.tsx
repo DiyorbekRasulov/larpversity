@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Button } from '@/components/button';
 import { colors } from '@/constants/theme';
 import { supabase } from '@/lib/supabase';
 import { validateCredentials } from '@/lib/validate';
@@ -35,6 +36,16 @@ export default function SignIn() {
     setBusy(false);
   }
 
+  // Lets people try the app without an email. Needs "Allow anonymous sign-ins"
+  // turned on in Supabase (Authentication > Sign In / Providers).
+  async function tryAsGuest() {
+    setBusy(true);
+    setMessage(null);
+    const { error } = await supabase.auth.signInAnonymously();
+    if (error) setMessage(error.message);
+    setBusy(false);
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Larpversity</Text>
@@ -45,6 +56,7 @@ export default function SignIn() {
       <TextInput
         style={styles.input}
         placeholder="Email"
+        accessibilityLabel="Email"
         placeholderTextColor={colors.muted}
         autoCapitalize="none"
         autoComplete="email"
@@ -55,6 +67,7 @@ export default function SignIn() {
       <TextInput
         style={styles.input}
         placeholder="Password"
+        accessibilityLabel="Password"
         placeholderTextColor={colors.muted}
         secureTextEntry
         autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'}
@@ -65,17 +78,11 @@ export default function SignIn() {
 
       {message && <Text style={styles.message}>{message}</Text>}
 
-      <Pressable style={styles.button} onPress={submit} disabled={busy}>
-        {busy ? (
-          <ActivityIndicator color={colors.background} />
-        ) : (
-          <Text style={styles.buttonText}>
-            {mode === 'sign-in' ? 'Sign in' : 'Sign up'}
-          </Text>
-        )}
-      </Pressable>
+      <Button label={mode === 'sign-in' ? 'Sign in' : 'Sign up'} onPress={submit} busy={busy} />
+      <Button label="Try it without an account" variant="secondary" onPress={tryAsGuest} disabled={busy} />
 
       <Pressable
+        accessibilityRole="button"
         onPress={() => {
           setMode(mode === 'sign-in' ? 'sign-up' : 'sign-in');
           setMessage(null);
@@ -123,17 +130,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     color: colors.text,
     textAlign: 'center',
-  },
-  button: {
-    alignItems: 'center',
-    padding: 14,
-    borderRadius: 8,
-    backgroundColor: colors.primary,
-  },
-  buttonText: {
-    color: colors.background,
-    fontWeight: '700',
-    fontSize: 16,
   },
   switch: {
     marginTop: 16,

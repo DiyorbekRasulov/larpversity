@@ -4,6 +4,21 @@ A Duolingo-style app for learning computer science, from your first "what is a v
 
 Runs on the web, iOS and Android from one TypeScript codebase.
 
+## Features
+
+- 9 tracks and 120 questions, from "Engineer Speak" jargon to systems and memory, OS, networking, databases and system design
+- Questions from beginner to master: multiple choice, true/false, fill in the blank and "what does this code print"
+- Onboarding that asks your level, so lessons start where you are
+- Lessons serve questions you haven't mastered yet, plus a mixed interview mode and a review-your-mistakes mode
+- XP, daily streaks, rank titles from Intern to Distinguished Engineer, and per-track progress
+- Try it as a guest, no email needed
+
+## How it's built
+
+- **Answers never reach the browser.** The questions API only exposes prompts and choices. A Postgres function (`record_attempt`) grades each answer, reveals the explanation, and awards XP inside one locked transaction, so XP can't be faked or double-counted.
+- **One request per screen.** Lessons come from `next_lesson` / `review_lesson`, and the home and profile screens from `my_stats`, instead of downloading tables to the client.
+- **Free-tier friendly.** The web app is a static export on GitHub Pages, every lesson page is pre-rendered so links and refreshes work, and a scheduled workflow keeps the free Supabase project from pausing.
+
 ## Tech stack
 
 - [Expo](https://expo.dev) and React Native with Expo Router (web, iOS, Android)
@@ -21,7 +36,7 @@ You need Node.js 22 or newer.
    npm install
    ```
 
-2. Create a free project at [supabase.com](https://supabase.com). In the SQL Editor, run each file in `supabase/migrations/` in order, then run `supabase/seed.sql` to load the question bank.
+2. Create a free project at [supabase.com](https://supabase.com). In the SQL Editor, run each file in `supabase/migrations/` in order, then run `supabase/seed.sql` to load the question bank. Under Authentication > Sign In / Providers, turn on **Allow anonymous sign-ins** for guest mode.
 
 3. Copy `.env.example` to `.env.local` and fill in your project URL and publishable key from Project Settings > API Keys.
 
@@ -42,6 +57,12 @@ All tables use Postgres row level security. Learners can read and edit only thei
 | `tracks` | Subject areas such as Systems and Memory |
 | `questions` | The question bank, tagged by track, difficulty, format and interview style |
 | `attempts` | Every answer a learner submits |
+
+## Deploying changes
+
+- Pushing to `main` builds the web app and publishes it to GitHub Pages. The build reads `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the repository's Actions variables.
+- When a change includes a new migration, run it in Supabase right before pushing. The app and database must match.
+- The keep-alive workflow runs every 3 days. GitHub disables scheduled workflows after 60 days without commits, so re-enable it from the Actions tab if that happens.
 
 ## Question bank
 

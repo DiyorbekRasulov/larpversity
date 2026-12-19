@@ -1,0 +1,390 @@
+{
+  "name": "Engineer Speak",
+  "description": "The jargon you hear in standups, code reviews and interviews, and what it actually means.",
+  "sortOrder": 0,
+  "questions": [
+    {
+      "id": "term-bug",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "A mistake in code that makes a program behave in a way nobody intended is called a ____.",
+      "answer": "bug",
+      "explanation": "The word goes back to early engineering, and a famous 1947 logbook even taped in a real moth found in a relay. Finding and fixing bugs is called debugging.",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "term-api",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "Your teammate says \"just hit the API.\" What is an API?",
+      "choices": [
+        "A defined way for one piece of software to talk to another",
+        "A type of database",
+        "A programming language",
+        "A computer's power supply"
+      ],
+      "answer": "A defined way for one piece of software to talk to another",
+      "explanation": "API stands for Application Programming Interface. A web API usually means sending HTTP requests to a server and getting data (often JSON) back.",
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "term-frontend-backend",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is the difference between the frontend and the backend?",
+      "choices": [
+        "The frontend is what users see and interact with, and the backend runs on servers and handles data and logic",
+        "The frontend is written first and the backend is written last",
+        "The backend is the bottom half of the screen",
+        "They are two names for the same thing"
+      ],
+      "answer": "The frontend is what users see and interact with, and the backend runs on servers and handles data and logic",
+      "explanation": "Frontend engineers build UIs in tools like React. Backend engineers build the servers, databases and APIs behind them. Full-stack engineers do both.",
+      "tags": [
+        "roles"
+      ]
+    },
+    {
+      "id": "term-repo",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "A project's code and its full history, stored in Git, is called a repository, or ____ for short.",
+      "answer": "repo",
+      "explanation": "You clone a repo to get a copy, commit changes to it, and push them back to a remote like GitHub.",
+      "tags": [
+        "git"
+      ]
+    },
+    {
+      "id": "term-deploy",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "\"We deploy on Fridays\" means what?",
+      "choices": [
+        "Releasing new code to the environment where real users use it",
+        "Deleting old code",
+        "Holding a team meeting",
+        "Backing up the database"
+      ],
+      "answer": "Releasing new code to the environment where real users use it",
+      "explanation": "Deploying moves code from developers' machines into production. Many teams avoid Friday deploys so nobody is fixing outages over the weekend.",
+      "tags": [
+        "devops"
+      ]
+    },
+    {
+      "id": "term-pr",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is a pull request (PR)?",
+      "choices": [
+        "A request to merge your code changes into the main branch, usually reviewed by teammates first",
+        "Asking a server for data",
+        "Downloading someone else's code",
+        "A bug report from a user"
+      ],
+      "answer": "A request to merge your code changes into the main branch, usually reviewed by teammates first",
+      "explanation": "A PR shows the diff, runs automated checks, and gives reviewers a place to comment before the code is merged.",
+      "tags": [
+        "git",
+        "code-review"
+      ]
+    },
+    {
+      "id": "term-refactor",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What does it mean to refactor code?",
+      "choices": [
+        "Restructure it to be cleaner without changing what it does",
+        "Add a new feature",
+        "Delete it and start over",
+        "Make it run on a new computer"
+      ],
+      "answer": "Restructure it to be cleaner without changing what it does",
+      "explanation": "Refactoring improves readability and maintainability. Good tests let you refactor with confidence that behavior didn't change.",
+      "tags": [
+        "code-quality"
+      ]
+    },
+    {
+      "id": "term-tech-debt",
+      "difficulty": "intermediate",
+      "kind": "fill_blank",
+      "prompt": "Shortcuts taken to ship faster, which make future changes harder, are called technical ____.",
+      "answer": "debt",
+      "explanation": "Like financial debt, technical debt is sometimes worth taking on, but it charges interest: every future change in that area is slower until you pay it down.",
+      "tags": [
+        "code-quality"
+      ]
+    },
+    {
+      "id": "term-latency-throughput",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is the difference between latency and throughput?",
+      "choices": [
+        "Latency is how long one request takes, and throughput is how many requests are handled per second",
+        "They mean the same thing",
+        "Latency is about memory and throughput is about disk",
+        "Throughput is how long one request takes"
+      ],
+      "answer": "Latency is how long one request takes, and throughput is how many requests are handled per second",
+      "explanation": "A highway analogy: latency is how long one car takes to cross, and throughput is how many cars cross per hour. Improving one doesn't automatically improve the other.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "performance"
+      ]
+    },
+    {
+      "id": "term-idempotent",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "An operation is idempotent when:",
+      "choices": [
+        "Doing it twice has the same effect as doing it once",
+        "It never fails",
+        "It runs in constant time",
+        "It can only be called by admins"
+      ],
+      "answer": "Doing it twice has the same effect as doing it once",
+      "explanation": "Setting a value to 5 is idempotent. Adding 5 is not. Idempotency makes retries safe, which matters for payments and flaky networks.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "apis",
+        "reliability"
+      ]
+    },
+    {
+      "id": "term-edge-case",
+      "difficulty": "intermediate",
+      "kind": "fill_blank",
+      "prompt": "An unusual input at the extreme of what code must handle, like an empty list, is called an ____ case.",
+      "answer": "edge",
+      "explanation": "Interviewers love asking about edge cases: empty input, one element, duplicates, negative numbers, huge values. Mention them before you start coding.",
+      "tags": [
+        "interviews",
+        "testing"
+      ]
+    },
+    {
+      "id": "term-unit-test",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is a unit test?",
+      "choices": [
+        "An automated test that checks one small piece of code, like a single function, in isolation",
+        "A test of the whole app by real users",
+        "A test that measures CPU speed",
+        "A test that only runs in production"
+      ],
+      "answer": "An automated test that checks one small piece of code, like a single function, in isolation",
+      "explanation": "Unit tests are fast and pinpoint failures. Integration tests check pieces working together, and end-to-end tests drive the whole app like a user would.",
+      "tags": [
+        "testing"
+      ]
+    },
+    {
+      "id": "term-ci-cd",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What does CI/CD stand for?",
+      "choices": [
+        "Continuous integration and continuous delivery (or deployment)",
+        "Code inspection and code deletion",
+        "Central infrastructure and cloud data",
+        "Compile, install, check, deploy"
+      ],
+      "answer": "Continuous integration and continuous delivery (or deployment)",
+      "explanation": "CI runs tests and checks on every change automatically. CD ships passing changes to users automatically, so releases become small and routine.",
+      "tags": [
+        "devops"
+      ]
+    },
+    {
+      "id": "term-mvp",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "In product teams, what is an MVP?",
+      "choices": [
+        "A minimum viable product: the smallest version that delivers value and lets you learn from users",
+        "The most valuable player on the team",
+        "A finished product with every feature",
+        "A type of database index"
+      ],
+      "answer": "A minimum viable product: the smallest version that delivers value and lets you learn from users",
+      "explanation": "Shipping an MVP early tests whether people actually want something before you spend months building it.",
+      "interviewStyle": "startup",
+      "tags": [
+        "product"
+      ]
+    },
+    {
+      "id": "term-on-call",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "An engineer who is \"on call\" this week is:",
+      "choices": [
+        "Responsible for responding to production alerts and outages",
+        "Working from the office",
+        "Interviewing candidates",
+        "On vacation but reachable by phone"
+      ],
+      "answer": "Responsible for responding to production alerts and outages",
+      "explanation": "On-call engineers carry a pager (today, a phone app) and get woken up when systems break. Good runbooks and alerts make it bearable.",
+      "tags": [
+        "devops",
+        "culture"
+      ]
+    },
+    {
+      "id": "term-sla-slo",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "What is the difference between an SLO and an SLA?",
+      "choices": [
+        "An SLO is an internal reliability target, and an SLA is a promise to customers with consequences if it's missed",
+        "They are identical",
+        "An SLA is for databases and an SLO is for networks",
+        "An SLO is a legal contract"
+      ],
+      "answer": "An SLO is an internal reliability target, and an SLA is a promise to customers with consequences if it's missed",
+      "explanation": "For example, an SLO of 99.95% availability might back an SLA of 99.9% with refunds. Keeping the SLO stricter gives a safety margin.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "term-five-nines",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "\"Five nines\" availability (99.999%) allows roughly how much downtime per year?",
+      "choices": [
+        "About 5 minutes",
+        "About 1 hour",
+        "About 9 hours",
+        "About 3 days"
+      ],
+      "answer": "About 5 minutes",
+      "explanation": "A year has about 525,600 minutes, and 0.001% of that is about 5.3 minutes. Three nines (99.9%) allows about 8.8 hours.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "term-bikeshedding",
+      "difficulty": "advanced",
+      "kind": "fill_blank",
+      "prompt": "Spending far too long debating trivial details, like a variable name, while big decisions get waved through is called ____.",
+      "answer": "bikeshedding",
+      "explanation": "From Parkinson's law of triviality: a committee approves a nuclear plant quickly but argues for hours about the bike shed, because everyone understands the bike shed.",
+      "tags": [
+        "culture"
+      ]
+    },
+    {
+      "id": "term-yagni",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "A reviewer comments \"YAGNI\" on your PR. What are they saying?",
+      "choices": [
+        "You aren't gonna need it: don't build features or abstractions before they're needed",
+        "Your app gets no internet",
+        "Yet another Git naming issue",
+        "A request to add more tests"
+      ],
+      "answer": "You aren't gonna need it: don't build features or abstractions before they're needed",
+      "explanation": "YAGNI pushes back on speculative generality. Code you write for a future that never comes still has to be read, tested and maintained.",
+      "tags": [
+        "code-review",
+        "code-quality"
+      ]
+    },
+    {
+      "id": "term-blast-radius",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Rolling out a change to 1% of users first limits its \"blast radius.\" What does that mean?",
+      "choices": [
+        "How many users or systems are affected if the change goes wrong",
+        "How fast the change deploys",
+        "How much code the change touches",
+        "The physical size of the data center"
+      ],
+      "answer": "How many users or systems are affected if the change goes wrong",
+      "explanation": "Canary releases and feature flags shrink the blast radius, so a bad change hurts a few users briefly instead of everyone.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "devops",
+        "reliability"
+      ]
+    },
+    {
+      "id": "term-postmortem",
+      "difficulty": "advanced",
+      "kind": "fill_blank",
+      "prompt": "A written review after an outage that explains what happened and how to prevent it, without blaming individuals, is called a blameless ____.",
+      "answer": "postmortem",
+      "explanation": "Blameless postmortems focus on systems and processes, because people make mistakes and good systems catch them.",
+      "tags": [
+        "reliability",
+        "culture"
+      ]
+    },
+    {
+      "id": "term-thundering-herd",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "A cache entry expires and thousands of requests hit the database at the same moment to rebuild it. What is this called?",
+      "choices": [
+        "A thundering herd, or cache stampede",
+        "A memory leak",
+        "A deadlock",
+        "A blue-green deployment"
+      ],
+      "answer": "A thundering herd, or cache stampede",
+      "explanation": "Fixes include letting only one request rebuild the entry (request coalescing), adding random jitter to expiry times, and serving stale data while refreshing.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "caching",
+        "performance"
+      ]
+    },
+    {
+      "id": "term-heisenbug",
+      "difficulty": "master",
+      "kind": "fill_blank",
+      "prompt": "A bug that disappears or changes when you try to observe it, for example by adding a print statement, is called a ____.",
+      "answer": "heisenbug",
+      "explanation": "Named after Heisenberg's uncertainty principle. Heisenbugs are usually timing issues, like race conditions, or uninitialized memory.",
+      "interviewStyle": "quant",
+      "tags": [
+        "debugging"
+      ]
+    },
+    {
+      "id": "term-conways-law",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "Conway's law says that:",
+      "choices": [
+        "Systems end up mirroring the communication structure of the organization that builds them",
+        "Transistor counts double every two years",
+        "Adding people to a late project makes it later",
+        "Every program eventually reads email"
+      ],
+      "answer": "Systems end up mirroring the communication structure of the organization that builds them",
+      "explanation": "Four teams building a compiler tend to produce a four-pass compiler. Some companies reorganize teams on purpose to get the architecture they want.",
+      "tags": [
+        "culture",
+        "architecture"
+      ]
+    }
+  ]
+}

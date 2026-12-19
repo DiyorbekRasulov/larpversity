@@ -1,0 +1,186 @@
+import { useIsFocused } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Alert, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { Button } from '@/components/button';
+import { ProgressBar } from '@/components/progress-bar';
+import { colors } from '@/constants/theme';
+import { useAuth } from '@/lib/auth';
+import { loadStats } from '@/lib/lessons';
+import { useProfile } from '@/lib/profile';
+import { currentStreak, localDateString, rankForXp } from '@/lib/progress';
+import { supabase } from '@/lib/supabase';
+import type { Stats } from '@/lib/types';
+
+// Guests can't sign back in, so make sure they mean it.
+function confirmSignOut(isGuest: boolean) {
+  const signOut = () => supabase.auth.signOut();
+  if (!isGuest) return signOut();
+  const message = 'Guest accounts can\'t sign back in. Your XP and progress will be lost.';
+  if (Platform.OS === 'web') {
+    if (window.confirm(message)) signOut();
+  } else {
+    Alert.alert('Sign out of guest account?', message, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Sign out', style: 'destructive', onPress: signOut },
+    ]);
+  }
+}
+
+function percent(part: number, whole: number) {
+  return whole ? `${Math.round((part / whole) * 100)}%` : '–';
+}
+
+export default function ProfileScreen() {
+  const { session } = useAuth();
+  const { profile, refresh } = useProfile();
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (!isFocused) return;
+    refresh();
+    loadStats(localDateString())
+      .then(setStats)
+      .catch((e: Error) => setError(e.message));
+  }, [isFocused, refresh]);
+
+  const isGuest = !!session?.user.is_anonymous;
+  const xp = profile?.xp ?? 0;
+  const rank = rankForXp(xp);
+  const answered = stats?.tracks.reduce((sum, t) => sum + t.answered, 0) ?? 0;
+  const correct = stats?.tracks.reduce((sum, t) => sum + t.correct, 0) ?? 0;
+
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
+      <Text style={styles.name}>{profile?.display_name ?? 'Engineer'}</Text>
+      <Text style={styles.rank}>{rank.title}</Text>
+      <View style={styles.rankProgress}>
+        <ProgressBar value={rank.progress} label={`Progress toward the next rank`} />
+        <Text style={styles.muted}>
+          {rank.next ? `${rank.next.minXp - xp} XP to ${rank.next.title}` : 'Top rank reached'}
+        </Text>
+      </View>
+
+      <View style={styles.stats}>
+        <Stat value={xp} label="total XP" />
+        <Stat value={profile ? currentStreak(profile) : 0} label="day streak" />
+        <Stat value={answered} label="answered" />
+        <Stat value={percent(correct, answered)} label="accuracy" />
+      </View>
+
+      <Text style={styles.section}>By track</Text>
+      {error && <Text style={styles.error}>Couldn&apos;t load stats: {error}</Text>}
+      {stats?.tracks.map((t) => (
+        <View key={t.id} style={styles.trackRow}>
+          <Text style={styles.trackName}>{t.name}</Text>
+          <Text style={styles.trackDetail}>
+            {t.mastered}/{t.total} mastered · {percent(t.correct, t.answered)} accuracy
+          </Text>
+        </View>
+      ))}
+
+      <Text style={styles.section}>Account</Text>
+      {isGuest ? (
+        <Text style={styles.muted}>
+          You&apos;re using a guest account. Your progress is saved, but only this browser or device
+          can get back to it. Signing out or clearing site data loses it.
+        </Text>
+      ) : (
+        <Text style={styles.muted}>Signed in as {session?.user.email}</Text>
+      )}
+      <Button label="Sign out" variant="secondary" onPress={() => confirmSignOut(isGuest)} />
+    </ScrollView>
+  );
+}
+
+function Stat({ value, label }: { value: number | string; label: string }) {
+  return (
+    <View style={styles.stat}>
+      <Text style={styles.statValue}>{value}</Text>
+      <Text style={styles.statLabel}>{label}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  container: {
+    padding: 24,
+    paddingTop: 48,
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+  },
+  name: {
+    fontSize: 30,
+    fontWeight: '800',
+    color: colors.text,
+  },
+  rank: {
+    marginTop: 4,
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.primary,
+  },
+  rankProgress: {
+    marginTop: 12,
+    gap: 6,
+  },
+  stats: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+    marginTop: 24,
+  },
+  stat: {
+    flexGrow: 1,
+    flexBasis: '40%',
+    padding: 16,
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+  },
+  statValue: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: colors.primary,
+  },
+  statLabel: {
+    color: colors.muted,
+  },
+  section: {
+    marginTop: 28,
+    marginBottom: 12,
+    fontSize: 14,
+    fontWeight: '700',
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+    color: colors.muted,
+  },
+  trackRow: {
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  trackName: {
+    color: colors.text,
+    fontWeight: '600',
+    fontSize: 16,
+  },
+  trackDetail: {
+    marginTop: 2,
+    color: colors.muted,
+  },
+  muted: {
+    color: colors.muted,
+  },
+  error: {
+    color: colors.danger,
+  },
+});

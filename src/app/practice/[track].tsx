@@ -1,113 +1,131 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Button } from '@/components/button';
+import { Centered, Loading } from '@/components/centered';
+import { TRACK_IDS } from '@/constants/tracks';
 import { colors } from '@/constants/theme';
-import { useAuth } from '@/lib/auth';
-import { buildLesson, isCorrect } from '@/lib/grade';
+import { loadLesson, MIXED, recordAttempt, REVIEW } from '@/lib/lessons';
+import { goBack } from '@/lib/nav';
+import { localDateString } from '@/lib/progress';
 import { shuffle } from '@/lib/shuffle';
-import { supabase } from '@/lib/supabase';
-import type { Question } from '@/lib/types';
+import type { AttemptResult, Question } from '@/lib/types';
 
-const LESSON_SIZE = 10;
+// Pre-render a page per lesson so refreshing or sharing a link works on GitHub Pages.
+export function generateStaticParams() {
+  return [...TRACK_IDS, MIXED, REVIEW].map((track) => ({ track }));
+}
 
 type LessonQuestion = Question & { shuffledChoices: string[] | null };
 
 export default function Practice() {
   const { track } = useLocalSearchParams<{ track: string }>();
-  const { session } = useAuth();
   const [questions, setQuestions] = useState<LessonQuestion[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
   const [response, setResponse] = useState('');
-  const [result, setResult] = useState<boolean | null>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [result, setResult] = useState<AttemptResult | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+  const [xpEarned, setXpEarned] = useState(0);
+  const [lastResult, setLastResult] = useState<AttemptResult | null>(null);
 
   useEffect(() => {
-    supabase
-      .from('questions')
-      .select('id, track_id, difficulty, kind, prompt, code, choices, answer, explanation')
-      .eq('track_id', track)
-      .then(({ data, error }) => {
-        if (error) {
-          setError(error.message);
-          return;
-        }
-        const lesson = buildLesson(data as Question[], LESSON_SIZE).map((q) => ({
-          ...q,
-          shuffledChoices: q.choices && q.kind !== 'true_false' ? shuffle(q.choices) : q.choices,
-        }));
-        setQuestions(lesson);
-      });
+    loadLesson(track)
+      .then((lesson) =>
+        setQuestions(
+          lesson.map((q) => ({
+            ...q,
+            shuffledChoices: q.choices && q.kind !== 'true_false' ? shuffle(q.choices) : q.choices,
+          })),
+        ),
+      )
+      .catch((e: Error) => setLoadError(e.message));
   }, [track]);
 
-  if (error) {
+  if (loadError) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.error}>{error}</Text>
-      </View>
+      <Centered>
+        <Text style={styles.title}>Couldn&apos;t load this lesson</Text>
+        <Text style={styles.subtitle}>{loadError}</Text>
+        <Button label="Back to tracks" onPress={goBack} />
+      </Centered>
     );
   }
 
-  if (!questions) {
+  if (!questions) return <Loading />;
+
+  if (questions.length === 0) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator color={colors.primary} />
-      </View>
+      <Centered>
+        <Text style={styles.title}>
+          {track === REVIEW ? 'No mistakes to review' : 'No questions yet'}
+        </Text>
+        <Text style={styles.subtitle}>
+          {track === REVIEW ? 'Questions you miss will show up here.' : 'Check back soon.'}
+        </Text>
+        <Button label="Back to tracks" onPress={goBack} />
+      </Centered>
     );
   }
 
   if (index >= questions.length) {
+    const missed = questions.length - score;
     return (
-      <View style={styles.center}>
+      <Centered>
         <Text style={styles.title}>Lesson complete</Text>
-        <Text style={styles.score}>
-          {score} / {questions.length} correct
+        <Text style={styles.subtitle}>
+          {score} / {questions.length} correct · +{xpEarned} XP
         </Text>
-        <Pressable style={styles.primaryButton} onPress={() => router.back()}>
-          <Text style={styles.primaryButtonText}>Back to tracks</Text>
-        </Pressable>
-      </View>
+        {lastResult && (
+          <Text style={styles.subtitle}>
+            {lastResult.xp_today} XP today · {lastResult.new_streak_days} day streak
+          </Text>
+        )}
+        {missed > 0 && track !== REVIEW && (
+          <Button
+            label="Review your mistakes"
+            onPress={() => router.replace({ pathname: '/practice/[track]', params: { track: REVIEW } })}
+          />
+        )}
+        <Button label="Back to tracks" variant={missed > 0 ? 'secondary' : 'primary'} onPress={goBack} />
+      </Centered>
     );
   }
 
   const question = questions[index];
 
-  function submit(answer: string) {
-    if (result !== null || !session) return;
-    const correct = isCorrect(question, answer);
+  async function submit(answer: string) {
+    if (result || submitting || !answer.trim()) return;
     setResponse(answer);
-    setResult(correct);
-    if (correct) setScore((s) => s + 1);
-    supabase
-      .from('attempts')
-      .insert({ user_id: session.user.id, question_id: question.id, is_correct: correct })
-      .then(({ error }) => {
-        if (error) console.warn('Could not save attempt', error.message);
-      });
+    setSubmitting(true);
+    setSaveError(null);
+    try {
+      const r = await recordAttempt(question.id, answer, localDateString());
+      setResult(r);
+      setLastResult(r);
+      setXpEarned((x) => x + r.xp_gained);
+      if (r.is_correct) setScore((s) => s + 1);
+    } catch (e) {
+      setSaveError((e as Error).message);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function next() {
     setIndex((i) => i + 1);
     setResponse('');
     setResult(null);
-    setRevealed(false);
+    setSaveError(null);
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
       <View style={styles.header}>
-        <Pressable onPress={() => router.back()}>
+        <Pressable accessibilityRole="button" onPress={goBack}>
           <Text style={styles.muted}>Quit</Text>
         </Pressable>
         <Text style={styles.muted}>
@@ -119,20 +137,32 @@ export default function Practice() {
 
       {question.code && (
         <View style={styles.codeBlock}>
-          <Text style={styles.code}>{question.code}</Text>
+          <Text style={styles.code} selectable>
+            {question.code}
+          </Text>
         </View>
       )}
 
       {question.shuffledChoices?.map((choice) => {
-        const picked = result !== null && choice === response;
-        const isAnswer = result !== null && choice === question.answer;
+        const isAnswer = !!result && choice === result.correct_answer;
+        const pickedWrong = !!result && !result.is_correct && choice === response;
         return (
           <Pressable
             key={choice}
-            style={[styles.choice, isAnswer && styles.choiceCorrect, picked && !result && styles.choiceWrong]}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: !!result || submitting }}
+            disabled={!!result || submitting}
+            style={StyleSheet.flatten([
+              styles.choice,
+              isAnswer && styles.choiceCorrect,
+              pickedWrong && styles.choiceWrong,
+            ])}
             onPress={() => submit(choice)}
           >
-            <Text style={styles.choiceText}>{choice}</Text>
+            <Text style={styles.choiceText}>
+              {isAnswer ? '✓ ' : pickedWrong ? '✗ ' : ''}
+              {choice}
+            </Text>
           </Pressable>
         );
       })}
@@ -141,52 +171,43 @@ export default function Practice() {
         <>
           <TextInput
             style={styles.input}
-            placeholder="Type your answer"
+            placeholder="Type your answer (one word or symbol)"
             placeholderTextColor={colors.muted}
+            accessibilityLabel="Your answer"
             autoCapitalize="none"
             autoCorrect={false}
-            editable={result === null}
+            editable={!result && !submitting}
             value={response}
             onChangeText={setResponse}
             onSubmitEditing={() => submit(response)}
           />
-          {result === null && (
-            <Pressable style={styles.primaryButton} onPress={() => submit(response)}>
-              <Text style={styles.primaryButtonText}>Check</Text>
-            </Pressable>
+          {!result && (
+            <Button
+              label="Check"
+              onPress={() => submit(response)}
+              busy={submitting}
+              disabled={!response.trim()}
+            />
           )}
         </>
       )}
 
-      {question.kind === 'flashcard' && result === null && (
-        revealed ? (
-          <>
-            <Text style={styles.answer}>{question.answer}</Text>
-            <Pressable style={styles.primaryButton} onPress={() => submit(question.answer)}>
-              <Text style={styles.primaryButtonText}>I knew it</Text>
-            </Pressable>
-            <Pressable style={styles.secondaryButton} onPress={() => submit('')}>
-              <Text style={styles.secondaryButtonText}>I missed it</Text>
-            </Pressable>
-          </>
-        ) : (
-          <Pressable style={styles.primaryButton} onPress={() => setRevealed(true)}>
-            <Text style={styles.primaryButtonText}>Show answer</Text>
-          </Pressable>
-        )
+      {saveError && (
+        <View style={styles.feedback}>
+          <Text style={styles.error}>Couldn&apos;t check your answer: {saveError}</Text>
+          <Button label="Try again" variant="secondary" onPress={() => submit(response)} />
+        </View>
       )}
 
-      {result !== null && (
+      {result && (
         <View style={styles.feedback}>
-          <Text style={[styles.feedbackTitle, { color: result ? colors.primary : colors.danger }]}>
-            {result ? 'Correct!' : `Not quite. Answer: ${question.answer}`}
+          <Text style={StyleSheet.flatten([styles.feedbackTitle, result.is_correct ? styles.right : styles.wrong])}>
+            {result.is_correct
+              ? `Correct!${result.xp_gained ? ` +${result.xp_gained} XP` : ''}`
+              : `Not quite. Answer: ${result.correct_answer}`}
           </Text>
-          <Text style={styles.explanation}>{question.explanation}</Text>
-          <Pressable style={styles.primaryButton} onPress={next}>
-            <Text style={styles.primaryButtonText}>
-              {index + 1 === questions.length ? 'Finish' : 'Next'}
-            </Text>
-          </Pressable>
+          <Text style={styles.explanation}>{result.explanation}</Text>
+          <Button label={index + 1 === questions.length ? 'Finish' : 'Next'} onPress={next} />
         </View>
       )}
     </ScrollView>
@@ -194,6 +215,10 @@ export default function Practice() {
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
   container: {
     padding: 24,
     paddingTop: 48,
@@ -201,26 +226,22 @@ const styles = StyleSheet.create({
     maxWidth: 640,
     alignSelf: 'center',
   },
-  center: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 24,
   },
   title: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: '800',
     color: colors.text,
+    textAlign: 'center',
   },
-  score: {
+  subtitle: {
     marginTop: 8,
-    fontSize: 18,
+    fontSize: 17,
     color: colors.muted,
+    textAlign: 'center',
   },
   prompt: {
     fontSize: 20,
@@ -259,16 +280,11 @@ const styles = StyleSheet.create({
   },
   input: {
     padding: 14,
-    marginBottom: 12,
+    marginBottom: 4,
     borderRadius: 10,
     backgroundColor: colors.surface,
     color: colors.text,
     fontSize: 16,
-  },
-  answer: {
-    fontSize: 18,
-    color: colors.text,
-    marginBottom: 16,
   },
   feedback: {
     marginTop: 16,
@@ -278,34 +294,17 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginBottom: 8,
   },
+  right: {
+    color: colors.primary,
+  },
+  wrong: {
+    color: colors.danger,
+  },
   explanation: {
     color: colors.muted,
     fontSize: 15,
     lineHeight: 22,
-    marginBottom: 16,
-  },
-  primaryButton: {
-    alignItems: 'center',
-    padding: 14,
-    marginTop: 8,
-    borderRadius: 10,
-    backgroundColor: colors.primary,
-  },
-  primaryButtonText: {
-    color: colors.background,
-    fontWeight: '700',
-    fontSize: 16,
-  },
-  secondaryButton: {
-    alignItems: 'center',
-    padding: 14,
-    marginTop: 8,
-    borderRadius: 10,
-    backgroundColor: colors.surface,
-  },
-  secondaryButtonText: {
-    color: colors.text,
-    fontWeight: '600',
+    marginBottom: 8,
   },
   muted: {
     color: colors.muted,

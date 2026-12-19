@@ -18,7 +18,8 @@ export const supabase = createClient(url, key, {
     ...(Platform.OS !== 'web' ? { storage: AsyncStorage } : {}),
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false,
+    // On web, email confirmation links land on the site with the session in the URL.
+    detectSessionInUrl: Platform.OS === 'web',
   },
 });
 

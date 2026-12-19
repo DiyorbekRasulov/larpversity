@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
+import { TRACK_IDS } from '@/constants/tracks';
 import { DIFFICULTIES, QUESTION_KINDS } from '@/lib/types';
 
 type ContentQuestion = {
@@ -25,6 +26,10 @@ const tracks = fs
   }));
 
 const allQuestions = tracks.flatMap((t) => t.questions.map((q) => ({ ...q, file: t.file })));
+
+test('TRACK_IDS lists every track file', () => {
+  expect([...TRACK_IDS].sort()).toEqual(tracks.map((t) => t.file.replace('.json', '')).sort());
+});
 
 test('question ids are unique', () => {
   const ids = allQuestions.map((q) => q.id);
