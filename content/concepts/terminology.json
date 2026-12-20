@@ -1,0 +1,180 @@
+{
+  "concepts": [
+    {
+      "id": "bug",
+      "term": "Bug",
+      "definition": "A mistake in code that makes a program do something nobody intended.",
+      "example": "A checkout page charges tax twice because two functions both add it.",
+      "analogy": "A typo in a recipe that turns a cake into soup.",
+      "sayIt": "Let me get a minimal repro before we call it a bug or a feature.",
+      "daily": false
+    },
+    {
+      "id": "api",
+      "term": "API (Application Programming Interface)",
+      "definition": "A defined way for one piece of software to ask another for data or actions, without knowing how it works inside.",
+      "example": "A weather app sends GET /forecast?city=Boston to a weather service and gets JSON back.",
+      "analogy": "A restaurant menu: you order from the list, and the kitchen's internals stay hidden.",
+      "sayIt": "We shouldn't scrape that page. They expose a public API, so let's just hit the endpoint."
+    },
+    {
+      "id": "frontend-backend",
+      "term": "Frontend and backend",
+      "definition": "The frontend is the part users see and click (the UI). The backend runs on servers: business logic, databases and APIs.",
+      "example": "Instagram: the feed you scroll is frontend; storing photos and ranking the feed is backend.",
+      "analogy": "Frontend is the dining room; backend is the kitchen.",
+      "sayIt": "That's a backend change. The frontend just renders whatever the API sends."
+    },
+    {
+      "id": "repo",
+      "term": "Repository (repo)",
+      "definition": "A project's code plus its full change history, stored in a version control system like Git.",
+      "example": "github.com/you/larpversity is a repo; every commit in it is a saved snapshot.",
+      "sayIt": "Clone the repo, check out a branch, and open a PR when you're done.",
+      "daily": false
+    },
+    {
+      "id": "deploy",
+      "term": "Deploy",
+      "definition": "Release a new version of the code to an environment, usually production, where real users get it.",
+      "example": "Merging to main triggers a pipeline that builds the app and pushes it to the servers.",
+      "sayIt": "Let's not deploy on a Friday afternoon. Nobody wants to be paged at dinner.",
+      "daily": false
+    },
+    {
+      "id": "pull-request",
+      "term": "Pull request (PR)",
+      "definition": "A request to merge your branch into the main branch, where teammates review the diff and CI runs tests first.",
+      "example": "You fix a bug on branch fix-login, push it, and open a PR so a teammate can approve it.",
+      "sayIt": "I'll put up a PR. Can you give it a quick review so we can merge before standup?"
+    },
+    {
+      "id": "refactor",
+      "term": "Refactor",
+      "definition": "Restructure code to make it cleaner or easier to change, without changing what it does.",
+      "example": "Splitting a 400-line function into five small, well-named ones, with the tests still passing.",
+      "sayIt": "It works, but I want to refactor it before we build on top of it."
+    },
+    {
+      "id": "tech-debt",
+      "term": "Technical debt",
+      "definition": "The future cost of shortcuts taken to ship faster. Like money debt, it collects interest: every change gets slower until you pay it down.",
+      "example": "Copy-pasting the same validation into six files. Changing the rule later means editing all six.",
+      "sayIt": "We can ship it this way, but let's file a ticket for the tech debt."
+    },
+    {
+      "id": "latency-throughput",
+      "term": "Latency vs throughput",
+      "definition": "Latency is how long one request takes. Throughput is how many requests you finish per second. Improving one can hurt the other.",
+      "example": "Batching 100 writes into one call raises throughput, but each write waits longer, so latency goes up.",
+      "analogy": "A highway: latency is how long one car takes to cross; throughput is cars per hour.",
+      "sayIt": "Are we optimizing for p99 latency or for throughput? Those need different designs."
+    },
+    {
+      "id": "idempotent",
+      "term": "Idempotent",
+      "definition": "An operation is idempotent if doing it twice has the same effect as doing it once. That makes retries safe.",
+      "example": "Setting a user's email to x@y.com is idempotent. Adding $10 to a balance is not.",
+      "analogy": "Pressing an elevator button five times still calls one elevator.",
+      "sayIt": "Make the endpoint idempotent so a retry can't double-charge anyone."
+    },
+    {
+      "id": "edge-case",
+      "term": "Edge case",
+      "definition": "An unusual input at the extreme of what code must handle, where bugs love to hide.",
+      "example": "An empty list, a single item, a negative number, a name with an emoji in it, or February 29.",
+      "sayIt": "Happy path looks good. What about the edge cases, like an empty cart?"
+    },
+    {
+      "id": "unit-test",
+      "term": "Unit test",
+      "definition": "An automated test that checks one small piece of code, like a single function, in isolation and runs in milliseconds.",
+      "example": "expect(add(2, 3)).toBe(5) is a unit test for an add function.",
+      "sayIt": "Can you add a unit test that covers that bug, so it can't regress?"
+    },
+    {
+      "id": "ci-cd",
+      "term": "CI/CD",
+      "definition": "Continuous integration: every push is automatically built and tested. Continuous delivery or deployment: passing code is automatically shipped.",
+      "example": "This project's GitHub Actions run lint, type checks and tests on each push, then publish the site.",
+      "sayIt": "CI is red on main. Let's fix the build before anyone merges."
+    },
+    {
+      "id": "mvp",
+      "term": "MVP (minimum viable product)",
+      "definition": "The smallest version of a product that real users can try, so you learn what works before building more.",
+      "example": "Larpversity's first version: sign in, answer questions, earn XP. No social features yet.",
+      "sayIt": "Let's cut scope to an MVP and get it in front of users this week."
+    },
+    {
+      "id": "on-call",
+      "term": "On call",
+      "definition": "Being the engineer responsible for responding to production alerts and outages during a set shift, often including nights.",
+      "example": "Your phone buzzes at 3 AM because error rates spiked, and you are the one who has to look.",
+      "sayIt": "I'm on call this week, so I'll keep my laptop with me."
+    },
+    {
+      "id": "sla-slo",
+      "term": "SLA, SLO and SLI",
+      "definition": "An SLI is a measurement (like the percentage of successful requests). An SLO is the internal target for it. An SLA is the promise in a contract, with penalties if you miss it.",
+      "example": "SLI: 99.95% of requests succeeded. SLO: at least 99.9%. SLA: 99.5%, or the customer gets a refund.",
+      "sayIt": "We're burning through our error budget. If this keeps up we'll miss the SLO."
+    },
+    {
+      "id": "nines",
+      "term": "The nines (availability)",
+      "definition": "Availability is often quoted in nines. Each extra nine cuts allowed downtime by 10x.",
+      "example": "99.9% is about 8.8 hours of downtime a year. 99.99% is about 53 minutes. 99.999% is about 5 minutes.",
+      "sayIt": "Five nines sounds great until you price out the redundancy it needs."
+    },
+    {
+      "id": "bikeshedding",
+      "term": "Bikeshedding",
+      "definition": "Spending far too long arguing about trivial details because they are easy to have opinions on, while hard decisions get skipped.",
+      "example": "A 40-comment thread about tabs vs spaces on a PR that adds a payment system.",
+      "sayIt": "We're bikeshedding. Let's pick a name and talk about the data model."
+    },
+    {
+      "id": "yagni",
+      "term": "YAGNI (you aren't gonna need it)",
+      "definition": "Don't build features or abstractions until you actually need them. Guesses about the future are usually wrong.",
+      "example": "Adding a plugin system to a script that only you will ever run.",
+      "sayIt": "YAGNI. Let's hardcode it now and generalize when there's a second use case."
+    },
+    {
+      "id": "blast-radius",
+      "term": "Blast radius",
+      "definition": "How many users or systems get hurt if a change goes wrong. Good rollouts keep it small.",
+      "example": "Shipping a change to 1% of users first, so a bug affects hundreds of people, not millions.",
+      "sayIt": "Put it behind a feature flag and roll out slowly to limit the blast radius."
+    },
+    {
+      "id": "postmortem",
+      "term": "Postmortem",
+      "definition": "A written review after an incident: what happened, the timeline, the root cause, and how to prevent it. Done blamelessly, focusing on systems, not people.",
+      "example": "After a 2-hour outage, the team writes up that an expired certificate caused it and adds expiry alerts.",
+      "sayIt": "Let's keep the postmortem blameless and focus on why the system allowed it."
+    },
+    {
+      "id": "thundering-herd",
+      "term": "Thundering herd (cache stampede)",
+      "definition": "When many clients wake up or retry at the same moment and overload a shared resource, such as everyone missing the cache at once.",
+      "example": "A popular cache key expires and 10,000 requests hit the database together to rebuild it.",
+      "sayIt": "Add jitter to the TTLs so we don't get a thundering herd when the cache expires."
+    },
+    {
+      "id": "heisenbug",
+      "term": "Heisenbug",
+      "definition": "A bug that disappears or changes when you try to observe it, often because of timing, as with race conditions.",
+      "example": "A crash that stops happening when you add print statements, because printing slows the threads down.",
+      "sayIt": "Classic heisenbug. Adding logs changes the timing, so it's probably a race."
+    },
+    {
+      "id": "conways-law",
+      "term": "Conway's law",
+      "definition": "Systems end up mirroring the communication structure of the organization that builds them.",
+      "example": "Three teams building a compiler tend to produce a three-pass compiler.",
+      "sayIt": "That's Conway's law in action: two teams, so two services that barely talk."
+    }
+  ]
+}

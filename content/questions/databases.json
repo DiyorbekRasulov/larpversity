@@ -19,7 +19,8 @@
       "tags": [
         "sql",
         "keys"
-      ]
+      ],
+      "concept": "primary-key"
     },
     {
       "id": "db-select-where",
@@ -30,7 +31,8 @@
       "explanation": "WHERE filters individual rows before grouping. HAVING filters groups after GROUP BY.",
       "tags": [
         "sql"
-      ]
+      ],
+      "concept": "sql-basics"
     },
     {
       "id": "db-inner-join",
@@ -48,7 +50,8 @@
       "tags": [
         "sql",
         "joins"
-      ]
+      ],
+      "concept": "joins"
     },
     {
       "id": "db-sql-vs-nosql",
@@ -63,7 +66,8 @@
       "explanation": "Relational databases define tables and columns up front and enforce them. Document stores let each record have different fields, which trades guarantees for flexibility.",
       "tags": [
         "nosql"
-      ]
+      ],
+      "concept": "sql-nosql"
     },
     {
       "id": "db-index",
@@ -82,7 +86,8 @@
       "tags": [
         "indexes",
         "performance"
-      ]
+      ],
+      "concept": "index"
     },
     {
       "id": "db-acid",
@@ -99,7 +104,8 @@
       "explanation": "Atomicity means a transaction happens completely or not at all. The others are Consistency, Isolation and Durability.",
       "tags": [
         "transactions"
-      ]
+      ],
+      "concept": "acid"
     },
     {
       "id": "db-group-by",
@@ -118,7 +124,8 @@
       "tags": [
         "sql",
         "aggregation"
-      ]
+      ],
+      "concept": "sql-basics"
     },
     {
       "id": "db-sql-injection",
@@ -136,7 +143,8 @@
       "tags": [
         "security",
         "sql"
-      ]
+      ],
+      "concept": "sql-injection"
     },
     {
       "id": "db-normalization",
@@ -153,7 +161,8 @@
       "explanation": "Normalizing splits data so each fact is stored once. Denormalizing on purpose can speed up reads at the cost of keeping copies in sync.",
       "tags": [
         "schema-design"
-      ]
+      ],
+      "concept": "normalization"
     },
     {
       "id": "db-n-plus-one",
@@ -172,7 +181,8 @@
       "tags": [
         "performance",
         "orm"
-      ]
+      ],
+      "concept": "n-plus-one"
     },
     {
       "id": "db-isolation-phantom",
@@ -191,7 +201,8 @@
       "tags": [
         "transactions",
         "isolation"
-      ]
+      ],
+      "concept": "isolation-levels"
     },
     {
       "id": "db-mvcc",
@@ -210,7 +221,8 @@
       "tags": [
         "transactions",
         "internals"
-      ]
+      ],
+      "concept": "mvcc"
     }
   ]
 }

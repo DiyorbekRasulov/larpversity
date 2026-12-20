@@ -1,0 +1,1434 @@
+{
+  "tracks": [
+    {
+      "id": "terminology",
+      "name": "Engineer Speak"
+    },
+    {
+      "id": "fundamentals",
+      "name": "Programming Fundamentals"
+    },
+    {
+      "id": "data-structures",
+      "name": "Data Structures"
+    },
+    {
+      "id": "algorithms",
+      "name": "Algorithms"
+    },
+    {
+      "id": "systems-memory",
+      "name": "Systems and Memory"
+    },
+    {
+      "id": "operating-systems",
+      "name": "Operating Systems and Concurrency"
+    },
+    {
+      "id": "networking",
+      "name": "Networking and the Web"
+    },
+    {
+      "id": "databases",
+      "name": "Databases and SQL"
+    },
+    {
+      "id": "system-design",
+      "name": "System Design"
+    },
+    {
+      "id": "linux",
+      "name": "Linux and the Command Line"
+    },
+    {
+      "id": "full-stack",
+      "name": "Full-Stack Web"
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks"
+    },
+    {
+      "id": "distributed-systems",
+      "name": "Distributed Systems"
+    },
+    {
+      "id": "quant",
+      "name": "Quant and Trading"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "bug",
+      "term": "Bug",
+      "definition": "A mistake in code that makes a program do something nobody intended.",
+      "example": "A checkout page charges tax twice because two functions both add it.",
+      "analogy": "A typo in a recipe that turns a cake into soup.",
+      "sayIt": "Let me get a minimal repro before we call it a bug or a feature.",
+      "daily": false,
+      "track": "terminology"
+    },
+    {
+      "id": "api",
+      "term": "API (Application Programming Interface)",
+      "definition": "A defined way for one piece of software to ask another for data or actions, without knowing how it works inside.",
+      "example": "A weather app sends GET /forecast?city=Boston to a weather service and gets JSON back.",
+      "analogy": "A restaurant menu: you order from the list, and the kitchen's internals stay hidden.",
+      "sayIt": "We shouldn't scrape that page. They expose a public API, so let's just hit the endpoint.",
+      "track": "terminology"
+    },
+    {
+      "id": "frontend-backend",
+      "term": "Frontend and backend",
+      "definition": "The frontend is the part users see and click (the UI). The backend runs on servers: business logic, databases and APIs.",
+      "example": "Instagram: the feed you scroll is frontend; storing photos and ranking the feed is backend.",
+      "analogy": "Frontend is the dining room; backend is the kitchen.",
+      "sayIt": "That's a backend change. The frontend just renders whatever the API sends.",
+      "track": "terminology"
+    },
+    {
+      "id": "repo",
+      "term": "Repository (repo)",
+      "definition": "A project's code plus its full change history, stored in a version control system like Git.",
+      "example": "github.com/you/larpversity is a repo; every commit in it is a saved snapshot.",
+      "sayIt": "Clone the repo, check out a branch, and open a PR when you're done.",
+      "daily": false,
+      "track": "terminology"
+    },
+    {
+      "id": "deploy",
+      "term": "Deploy",
+      "definition": "Release a new version of the code to an environment, usually production, where real users get it.",
+      "example": "Merging to main triggers a pipeline that builds the app and pushes it to the servers.",
+      "sayIt": "Let's not deploy on a Friday afternoon. Nobody wants to be paged at dinner.",
+      "daily": false,
+      "track": "terminology"
+    },
+    {
+      "id": "pull-request",
+      "term": "Pull request (PR)",
+      "definition": "A request to merge your branch into the main branch, where teammates review the diff and CI runs tests first.",
+      "example": "You fix a bug on branch fix-login, push it, and open a PR so a teammate can approve it.",
+      "sayIt": "I'll put up a PR. Can you give it a quick review so we can merge before standup?",
+      "track": "terminology"
+    },
+    {
+      "id": "refactor",
+      "term": "Refactor",
+      "definition": "Restructure code to make it cleaner or easier to change, without changing what it does.",
+      "example": "Splitting a 400-line function into five small, well-named ones, with the tests still passing.",
+      "sayIt": "It works, but I want to refactor it before we build on top of it.",
+      "track": "terminology"
+    },
+    {
+      "id": "tech-debt",
+      "term": "Technical debt",
+      "definition": "The future cost of shortcuts taken to ship faster. Like money debt, it collects interest: every change gets slower until you pay it down.",
+      "example": "Copy-pasting the same validation into six files. Changing the rule later means editing all six.",
+      "sayIt": "We can ship it this way, but let's file a ticket for the tech debt.",
+      "track": "terminology"
+    },
+    {
+      "id": "latency-throughput",
+      "term": "Latency vs throughput",
+      "definition": "Latency is how long one request takes. Throughput is how many requests you finish per second. Improving one can hurt the other.",
+      "example": "Batching 100 writes into one call raises throughput, but each write waits longer, so latency goes up.",
+      "analogy": "A highway: latency is how long one car takes to cross; throughput is cars per hour.",
+      "sayIt": "Are we optimizing for p99 latency or for throughput? Those need different designs.",
+      "track": "terminology"
+    },
+    {
+      "id": "idempotent",
+      "term": "Idempotent",
+      "definition": "An operation is idempotent if doing it twice has the same effect as doing it once. That makes retries safe.",
+      "example": "Setting a user's email to x@y.com is idempotent. Adding $10 to a balance is not.",
+      "analogy": "Pressing an elevator button five times still calls one elevator.",
+      "sayIt": "Make the endpoint idempotent so a retry can't double-charge anyone.",
+      "track": "terminology"
+    },
+    {
+      "id": "edge-case",
+      "term": "Edge case",
+      "definition": "An unusual input at the extreme of what code must handle, where bugs love to hide.",
+      "example": "An empty list, a single item, a negative number, a name with an emoji in it, or February 29.",
+      "sayIt": "Happy path looks good. What about the edge cases, like an empty cart?",
+      "track": "terminology"
+    },
+    {
+      "id": "unit-test",
+      "term": "Unit test",
+      "definition": "An automated test that checks one small piece of code, like a single function, in isolation and runs in milliseconds.",
+      "example": "expect(add(2, 3)).toBe(5) is a unit test for an add function.",
+      "sayIt": "Can you add a unit test that covers that bug, so it can't regress?",
+      "track": "terminology"
+    },
+    {
+      "id": "ci-cd",
+      "term": "CI/CD",
+      "definition": "Continuous integration: every push is automatically built and tested. Continuous delivery or deployment: passing code is automatically shipped.",
+      "example": "This project's GitHub Actions run lint, type checks and tests on each push, then publish the site.",
+      "sayIt": "CI is red on main. Let's fix the build before anyone merges.",
+      "track": "terminology"
+    },
+    {
+      "id": "mvp",
+      "term": "MVP (minimum viable product)",
+      "definition": "The smallest version of a product that real users can try, so you learn what works before building more.",
+      "example": "Larpversity's first version: sign in, answer questions, earn XP. No social features yet.",
+      "sayIt": "Let's cut scope to an MVP and get it in front of users this week.",
+      "track": "terminology"
+    },
+    {
+      "id": "on-call",
+      "term": "On call",
+      "definition": "Being the engineer responsible for responding to production alerts and outages during a set shift, often including nights.",
+      "example": "Your phone buzzes at 3 AM because error rates spiked, and you are the one who has to look.",
+      "sayIt": "I'm on call this week, so I'll keep my laptop with me.",
+      "track": "terminology"
+    },
+    {
+      "id": "sla-slo",
+      "term": "SLA, SLO and SLI",
+      "definition": "An SLI is a measurement (like the percentage of successful requests). An SLO is the internal target for it. An SLA is the promise in a contract, with penalties if you miss it.",
+      "example": "SLI: 99.95% of requests succeeded. SLO: at least 99.9%. SLA: 99.5%, or the customer gets a refund.",
+      "sayIt": "We're burning through our error budget. If this keeps up we'll miss the SLO.",
+      "track": "terminology"
+    },
+    {
+      "id": "nines",
+      "term": "The nines (availability)",
+      "definition": "Availability is often quoted in nines. Each extra nine cuts allowed downtime by 10x.",
+      "example": "99.9% is about 8.8 hours of downtime a year. 99.99% is about 53 minutes. 99.999% is about 5 minutes.",
+      "sayIt": "Five nines sounds great until you price out the redundancy it needs.",
+      "track": "terminology"
+    },
+    {
+      "id": "bikeshedding",
+      "term": "Bikeshedding",
+      "definition": "Spending far too long arguing about trivial details because they are easy to have opinions on, while hard decisions get skipped.",
+      "example": "A 40-comment thread about tabs vs spaces on a PR that adds a payment system.",
+      "sayIt": "We're bikeshedding. Let's pick a name and talk about the data model.",
+      "track": "terminology"
+    },
+    {
+      "id": "yagni",
+      "term": "YAGNI (you aren't gonna need it)",
+      "definition": "Don't build features or abstractions until you actually need them. Guesses about the future are usually wrong.",
+      "example": "Adding a plugin system to a script that only you will ever run.",
+      "sayIt": "YAGNI. Let's hardcode it now and generalize when there's a second use case.",
+      "track": "terminology"
+    },
+    {
+      "id": "blast-radius",
+      "term": "Blast radius",
+      "definition": "How many users or systems get hurt if a change goes wrong. Good rollouts keep it small.",
+      "example": "Shipping a change to 1% of users first, so a bug affects hundreds of people, not millions.",
+      "sayIt": "Put it behind a feature flag and roll out slowly to limit the blast radius.",
+      "track": "terminology"
+    },
+    {
+      "id": "postmortem",
+      "term": "Postmortem",
+      "definition": "A written review after an incident: what happened, the timeline, the root cause, and how to prevent it. Done blamelessly, focusing on systems, not people.",
+      "example": "After a 2-hour outage, the team writes up that an expired certificate caused it and adds expiry alerts.",
+      "sayIt": "Let's keep the postmortem blameless and focus on why the system allowed it.",
+      "track": "terminology"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "Thundering herd (cache stampede)",
+      "definition": "When many clients wake up or retry at the same moment and overload a shared resource, such as everyone missing the cache at once.",
+      "example": "A popular cache key expires and 10,000 requests hit the database together to rebuild it.",
+      "sayIt": "Add jitter to the TTLs so we don't get a thundering herd when the cache expires.",
+      "track": "terminology"
+    },
+    {
+      "id": "heisenbug",
+      "term": "Heisenbug",
+      "definition": "A bug that disappears or changes when you try to observe it, often because of timing, as with race conditions.",
+      "example": "A crash that stops happening when you add print statements, because printing slows the threads down.",
+      "sayIt": "Classic heisenbug. Adding logs changes the timing, so it's probably a race.",
+      "track": "terminology"
+    },
+    {
+      "id": "conways-law",
+      "term": "Conway's law",
+      "definition": "Systems end up mirroring the communication structure of the organization that builds them.",
+      "example": "Three teams building a compiler tend to produce a three-pass compiler.",
+      "sayIt": "That's Conway's law in action: two teams, so two services that barely talk.",
+      "track": "terminology"
+    },
+    {
+      "id": "variable",
+      "term": "Variable",
+      "definition": "A name that refers to a value stored in memory, so you can read or change it later.",
+      "example": "score = 10, then score = score + 5 makes score refer to 15.",
+      "code": "score = 10\nscore = score + 5\nprint(score)  # 15",
+      "sayIt": "Give that variable a real name. Nobody knows what x2 means.",
+      "daily": false,
+      "track": "fundamentals"
+    },
+    {
+      "id": "compiled-interpreted",
+      "term": "Compiled vs interpreted",
+      "definition": "A compiled language is translated to machine code before it runs (C, Rust, Go). An interpreted language is run by another program line by line (classic Python, Ruby). Many modern runtimes mix both with JIT compilation.",
+      "example": "gcc turns main.c into an executable once. python runs main.py through the interpreter every time.",
+      "sayIt": "It's compiled ahead of time, so we get type errors at build time instead of in prod.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "integer-division",
+      "term": "Integer division and modulo",
+      "definition": "Integer division drops the remainder. Modulo (%) gives just the remainder.",
+      "example": "In Python, 7 // 2 is 3 and 7 % 2 is 1. In C, 7 / 2 with ints is also 3.",
+      "code": "print(7 // 2)  # 3\nprint(7 % 2)   # 1",
+      "sayIt": "Watch out, that's integer division, so the decimals get truncated.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "data-types",
+      "term": "Primitive data types",
+      "definition": "The basic kinds of values a language has built in: integers, floating-point numbers, booleans (true/false), characters and strings.",
+      "example": "is_admin = True is a boolean. age = 21 is an integer. price = 9.99 is a float.",
+      "sayIt": "That flag should be a boolean, not the string 'yes'.",
+      "daily": false,
+      "track": "fundamentals"
+    },
+    {
+      "id": "references",
+      "term": "References and mutation",
+      "definition": "In Python, Java and JavaScript, variables hold references to objects. Two names can point to the same list, so changing it through one name shows up through the other.",
+      "example": "b = a does not copy a list. b.append(4) also changes a.",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)  # [1, 2, 3, 4]",
+      "sayIt": "That's aliasing. You're mutating the caller's list, so copy it first.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "short-circuit",
+      "term": "Short-circuit evaluation",
+      "definition": "&& (and) stops as soon as one side is false, and || (or) stops as soon as one side is true, so the right side may never run.",
+      "example": "if (user != null && user.isAdmin) never touches user.isAdmin when user is null.",
+      "sayIt": "It's safe: the null check short-circuits before we dereference it.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "recursion",
+      "term": "Recursion and base cases",
+      "definition": "A recursive function calls itself on a smaller problem. The base case is the input where it stops. Without one, it recurses until the call stack overflows.",
+      "example": "factorial(n) = n * factorial(n - 1), with the base case factorial(0) = 1.",
+      "code": "def factorial(n):\n    if n == 0:        # base case\n        return 1\n    return n * factorial(n - 1)",
+      "sayIt": "Every recursive call needs a base case, or you're one input away from a stack overflow.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "static-dynamic-typing",
+      "term": "Static vs dynamic typing",
+      "definition": "Static typing checks types before the program runs (Java, TypeScript, Rust). Dynamic typing checks them while it runs (Python, JavaScript).",
+      "example": "TypeScript refuses to build if you pass a string where a number is expected. Python only fails when that line runs.",
+      "sayIt": "This is why I like static types: the compiler catches it before the user does.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "floating-point",
+      "term": "Floating-point numbers",
+      "definition": "Floats store numbers in binary with limited precision, so many decimals (like 0.1) are slightly off. Never compare floats with ==; check if they are close.",
+      "example": "0.1 + 0.2 is 0.30000000000000004 in almost every language.",
+      "code": "print(0.1 + 0.2 == 0.3)            # False\nimport math\nprint(math.isclose(0.1 + 0.2, 0.3))  # True",
+      "sayIt": "Never store money in floats. Use integer cents or a decimal type.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "closures",
+      "term": "Closures",
+      "definition": "A function that remembers variables from the scope where it was created. In Python, closures look up a variable when they run, not when they were made (late binding).",
+      "example": "Lambdas created in a loop all see the loop variable's final value unless you bind it, e.g. lambda i=i: i.",
+      "code": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])  # [2, 2, 2]",
+      "sayIt": "That's the late-binding closure gotcha. Bind the loop variable as a default argument.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "twos-complement",
+      "term": "Two's complement and overflow",
+      "definition": "Computers store signed integers in two's complement: n bits hold -2^(n-1) to 2^(n-1) - 1. Going past the max overflows. In C, signed overflow is undefined behavior, so the compiler may assume it never happens.",
+      "example": "An 8-bit signed int holds -128 to 127. A 32-bit int maxes out at 2,147,483,647.",
+      "sayIt": "That counter can overflow a 32-bit int. Use a 64-bit type, because signed overflow is UB in C.",
+      "track": "fundamentals"
+    },
+    {
+      "id": "array",
+      "term": "Array",
+      "definition": "Elements stored side by side in one block of memory, so reading any index is O(1): the address is just start + index * size.",
+      "example": "Reading arr[500000] is as fast as reading arr[0].",
+      "sayIt": "Arrays give O(1) random access, but inserting in the middle is O(n) because everything shifts.",
+      "daily": false,
+      "track": "data-structures"
+    },
+    {
+      "id": "dynamic-array",
+      "term": "Dynamic array and amortized cost",
+      "definition": "A resizable array (Python list, C++ vector, Java ArrayList). When full, it allocates a bigger block (often 1.5x to 2x) and copies everything over. Because the growth is geometric, copies get rarer as it grows, so append averages O(1): amortized constant time.",
+      "example": "With doubling, a million appends trigger only about 20 resizes. CPython grows lists by about 1.125x, Java ArrayList by 1.5x.",
+      "sayIt": "Append is amortized O(1). One push is slow now and then, but the average is constant.",
+      "track": "data-structures"
+    },
+    {
+      "id": "stack",
+      "term": "Stack",
+      "definition": "A last-in, first-out (LIFO) collection: push adds to the top, pop removes from the top.",
+      "example": "The undo button, the browser back button, and the call stack that tracks function calls.",
+      "analogy": "A stack of plates: you take the one you put on last.",
+      "sayIt": "Use a stack. Matching brackets is the textbook LIFO problem.",
+      "track": "data-structures"
+    },
+    {
+      "id": "queue",
+      "term": "Queue",
+      "definition": "A first-in, first-out (FIFO) collection: add at the back, remove from the front. Breadth-first search uses one to visit nodes level by level.",
+      "example": "A printer queue, a task queue of background jobs, or BFS through a social graph.",
+      "analogy": "A line at a coffee shop.",
+      "sayIt": "BFS is just a queue. Push the neighbors, pop the oldest.",
+      "track": "data-structures"
+    },
+    {
+      "id": "hash-map",
+      "term": "Hash map",
+      "definition": "Stores key-value pairs. A hash function turns each key into a bucket index, so lookups average O(1). Two keys landing in the same bucket is a collision, handled by chaining or probing.",
+      "example": "Python dict, JavaScript Map, Java HashMap. counts['apple'] += 1 is O(1) on average.",
+      "sayIt": "Throw it in a hash map and the lookup goes from O(n) to O(1).",
+      "track": "data-structures"
+    },
+    {
+      "id": "linked-list",
+      "term": "Linked list",
+      "definition": "Nodes that each hold a value and a pointer to the next node. Inserting at the head is O(1), but reaching the i-th item is O(n).",
+      "example": "Adding to the front just points a new node at the old head.",
+      "sayIt": "A linked list wins on inserts but kills cache locality, so measure first.",
+      "track": "data-structures"
+    },
+    {
+      "id": "bst",
+      "term": "Binary search tree (BST)",
+      "definition": "A tree where each node's left subtree holds smaller values and the right subtree holds larger ones. Balanced, lookups are O(log n); unbalanced, it can degrade to O(n).",
+      "example": "Insert 5, 3, 8: 3 goes left of 5, 8 goes right.",
+      "sayIt": "Use a balanced BST, like a red-black tree, if you need sorted order plus log n lookups.",
+      "track": "data-structures"
+    },
+    {
+      "id": "heap",
+      "term": "Heap (priority queue)",
+      "definition": "A tree where every parent is less than or equal to (min-heap) or greater than or equal to (max-heap) its children. Peeking at the top is O(1); inserting or removing the top is O(log n).",
+      "example": "Python's heapq, used for task schedulers, Dijkstra's algorithm, and finding the top K items.",
+      "sayIt": "Top K? Keep a min-heap of size K. That's O(n log K).",
+      "track": "data-structures"
+    },
+    {
+      "id": "trie",
+      "term": "Trie (prefix tree)",
+      "definition": "A tree where each edge is a character, so all words that share a prefix share a path. Prefix search takes time proportional to the prefix length.",
+      "example": "Autocomplete: typing \"ca\" walks two edges and lists everything below, like \"cat\" and \"car\".",
+      "sayIt": "For autocomplete I'd reach for a trie, not a hash map.",
+      "track": "data-structures"
+    },
+    {
+      "id": "lru-cache",
+      "term": "LRU cache",
+      "definition": "A fixed-size cache that evicts the Least Recently Used item when full. A hash map plus a doubly linked list gives O(1) get and put.",
+      "example": "The map finds a node instantly; the list keeps usage order, so you move nodes to the front and evict from the back.",
+      "sayIt": "Classic LRU: hash map for lookup, doubly linked list for recency, both O(1).",
+      "track": "data-structures"
+    },
+    {
+      "id": "union-find",
+      "term": "Union-find (disjoint set)",
+      "definition": "Tracks which items are in the same group. With path compression and union by rank, each operation is nearly O(1): O(α(n)), where α is the inverse Ackermann function.",
+      "example": "Kruskal's minimum spanning tree, and counting connected components or friend circles.",
+      "sayIt": "That's union-find. With path compression it's basically constant time.",
+      "track": "data-structures"
+    },
+    {
+      "id": "big-o",
+      "term": "Big-O notation",
+      "definition": "Describes how running time or memory grows as the input grows, ignoring constants. Common classes, fastest first: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n).",
+      "example": "One loop over n items is O(n). A loop inside a loop over the same items is O(n^2).",
+      "sayIt": "That nested loop is O(n squared). With a hash set we can get it to O(n).",
+      "track": "algorithms"
+    },
+    {
+      "id": "binary-search",
+      "term": "Binary search",
+      "definition": "Find a value in a sorted array by checking the middle and throwing away half each step. O(log n): a billion items take about 30 steps.",
+      "example": "Guessing a number from 1 to 100 by always guessing the middle.",
+      "sayIt": "The input's sorted, so binary search gets us log n instead of a linear scan.",
+      "track": "algorithms"
+    },
+    {
+      "id": "stable-sort",
+      "term": "Stable sort",
+      "definition": "A sort that keeps equal elements in their original relative order. Merge sort and Timsort (Python's sort) are stable; quicksort and heapsort usually are not.",
+      "example": "Sort people by name, then stably by age: people of the same age stay alphabetical.",
+      "sayIt": "Python's sort is stable, so we can sort by the secondary key first, then the primary.",
+      "track": "algorithms"
+    },
+    {
+      "id": "merge-sort",
+      "term": "Merge sort and the sorting lower bound",
+      "definition": "Split in half, sort each half, merge. Always O(n log n). No comparison-based sort can beat Ω(n log n) comparisons in the worst case; only non-comparison sorts like counting sort can.",
+      "example": "Sorting 8 items: 3 levels of splitting, n work to merge at each level.",
+      "sayIt": "You can't beat n log n with comparisons. If you need faster, it has to be something like radix sort.",
+      "track": "algorithms"
+    },
+    {
+      "id": "quicksort",
+      "term": "Quicksort",
+      "definition": "Pick a pivot, put smaller items left and larger right, recurse. Averages O(n log n) and is fast in practice, but degrades to O(n^2) when the pivot is always the smallest or largest item, as with a naive pivot on sorted input.",
+      "example": "Picking the first element as the pivot on an already-sorted array.",
+      "sayIt": "Randomize the pivot so adversarial input can't push quicksort to n squared.",
+      "track": "algorithms"
+    },
+    {
+      "id": "memoization",
+      "term": "Memoization and dynamic programming",
+      "definition": "Cache the result of each subproblem so it is computed once. Problems with overlapping subproblems drop from exponential time to polynomial.",
+      "example": "Naive Fibonacci recomputes fib(3) many times: O(2^n). With a cache it is O(n).",
+      "code": "from functools import cache\n\n@cache\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)",
+      "sayIt": "It's overlapping subproblems, so memoize it and it becomes linear.",
+      "track": "algorithms"
+    },
+    {
+      "id": "two-pointers",
+      "term": "Two pointers",
+      "definition": "Walk two indexes through an array, often from both ends toward the middle, to solve in O(n) what looks like O(n^2).",
+      "example": "In a sorted array, find two numbers that sum to a target: if the sum is too small move the left pointer right, if too big move the right pointer left.",
+      "sayIt": "Since it's sorted, two pointers gets us O(n) with O(1) extra space.",
+      "track": "algorithms"
+    },
+    {
+      "id": "dijkstra",
+      "term": "Dijkstra's algorithm",
+      "definition": "Finds shortest paths from one node in a graph with non-negative edge weights, using a priority queue. O((V + E) log V). With negative weights it can give wrong answers; use Bellman-Ford instead.",
+      "example": "Google Maps-style routing on a road network.",
+      "sayIt": "Negative edges break Dijkstra's greedy assumption, so that needs Bellman-Ford.",
+      "track": "algorithms"
+    },
+    {
+      "id": "topological-sort",
+      "term": "Topological sort",
+      "definition": "Orders the nodes of a directed graph so every edge points forward. Only possible when the graph has no cycles: a directed acyclic graph (DAG).",
+      "example": "Course prerequisites, build systems compiling dependencies first, and spreadsheet recalculation.",
+      "sayIt": "It's a dependency graph, so topo sort it. If you can't, there's a cycle.",
+      "track": "algorithms"
+    },
+    {
+      "id": "master-theorem",
+      "term": "Master theorem",
+      "definition": "A shortcut for solving divide-and-conquer recurrences of the form T(n) = aT(n/b) + f(n).",
+      "example": "Merge sort: T(n) = 2T(n/2) + O(n) solves to O(n log n). Binary search: T(n) = T(n/2) + O(1) solves to O(log n).",
+      "sayIt": "By the master theorem that recurrence is n log n, same as merge sort.",
+      "track": "algorithms"
+    },
+    {
+      "id": "pointer",
+      "term": "Pointer",
+      "definition": "A variable that stores the memory address of another value. In C, & gets an address and * follows one. On a 64-bit system, every pointer is 8 bytes, whatever it points to.",
+      "example": "int x = 5; int *p = &x; *p = 7; now x is 7.",
+      "code": "int x = 5;\nint *p = &x;   // p holds x's address\n*p = 7;        // x is now 7",
+      "sayIt": "Pass a pointer so the function can modify the caller's value instead of a copy.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "pointer-arithmetic",
+      "term": "Pointer arithmetic",
+      "definition": "Adding n to a pointer moves it n elements, not n bytes. That is why arr[i] is the same as *(arr + i).",
+      "example": "With int arr[] = {10, 20, 30}, *(arr + 2) is 30.",
+      "sayIt": "Pointer arithmetic scales by the element size, so p + 1 skips 4 bytes for an int.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "stack-heap",
+      "term": "Stack vs heap",
+      "definition": "The stack holds local variables and call frames. It is fast and freed automatically when a function returns. The heap holds memory you request at run time (malloc, new). It lives until it is freed.",
+      "example": "int x inside a function is on the stack. malloc(100) returns heap memory.",
+      "sayIt": "Don't allocate that on the heap in a hot loop. Keep it on the stack.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "memory-leak",
+      "term": "Memory leak",
+      "definition": "Heap memory that is allocated but never freed, so a long-running program keeps growing until it slows down or crashes.",
+      "example": "Calling malloc in a request handler and never calling free.",
+      "sayIt": "Memory climbs every hour, so we're probably leaking. Let's run it under Valgrind.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "dangling-pointer",
+      "term": "Dangling pointer",
+      "definition": "A pointer to memory that is no longer valid, such as a local variable whose function has returned, or memory that was freed. Using it is undefined behavior.",
+      "example": "Returning &local from a function: the stack frame is gone by the time the caller reads it.",
+      "sayIt": "That's a use-after-free waiting to happen. The pointer outlives the object.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "cache-locality",
+      "term": "Cache locality",
+      "definition": "CPUs load memory in 64-byte cache lines. Touching data that sits next to what you just used is much faster than jumping around.",
+      "example": "C arrays are row-major, so looping row by row is fast, and column by column misses the cache constantly.",
+      "sayIt": "It's the same big-O, but the cache-friendly version is 10x faster in practice.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "struct-padding",
+      "term": "Struct padding and alignment",
+      "definition": "Compilers add padding so each field starts at an address that is a multiple of its alignment (usually its size for basic types). Field order changes a struct's size.",
+      "example": "{char; double; char} is 24 bytes on x86-64, but {double; char; char} is 16.",
+      "sayIt": "Reorder the fields largest first and the struct shrinks from 24 bytes to 16.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "virtual-memory",
+      "term": "Virtual memory",
+      "definition": "Each process gets its own private address space. The OS and the CPU's memory management unit map those virtual pages to physical RAM, or to disk when RAM is full.",
+      "example": "Two processes can both use address 0x1000 and never see each other's data.",
+      "sayIt": "Thanks to virtual memory, a bad pointer crashes your process, not the whole machine.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "false-sharing",
+      "term": "False sharing",
+      "definition": "Two threads write different variables that happen to share a cache line, so the cores keep invalidating each other's caches and everything slows down.",
+      "example": "Two counters next to each other in an array, each updated by its own thread.",
+      "sayIt": "Pad those counters to 64 bytes. They're false sharing a cache line.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "raii",
+      "term": "RAII and smart pointers",
+      "definition": "Resource Acquisition Is Initialization: tie a resource's lifetime to an object, so it is released automatically when the object goes away. std::unique_ptr owns its memory alone, so it can be moved but not copied.",
+      "example": "A unique_ptr frees its memory when it goes out of scope, so there is no manual delete.",
+      "sayIt": "Use a unique_ptr. Ownership is explicit and you can't forget to free it.",
+      "track": "systems-memory"
+    },
+    {
+      "id": "process-thread",
+      "term": "Process vs thread",
+      "definition": "A process is a running program with its own memory. Threads are units of execution inside a process that share its memory, which makes them cheaper but riskier.",
+      "example": "Chrome runs each tab as a separate process so one crash does not take down the others.",
+      "sayIt": "Use processes for isolation, threads when you need shared memory and cheap switching.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "kernel-syscall",
+      "term": "Kernel and system calls",
+      "definition": "The kernel is the core of the OS: it manages the CPU, memory and devices. Programs ask it for help through system calls, which switch the CPU from user mode to kernel mode.",
+      "example": "read(), write(), open() and fork() are system calls.",
+      "sayIt": "Every syscall is a mode switch, so batch your writes instead of calling write per byte.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "race-condition",
+      "term": "Race condition",
+      "definition": "A bug where the result depends on the timing of threads. Classic case: two threads read a counter, both add one, both write back, and one update is lost.",
+      "example": "counter++ is really load, add, store, so two threads can interleave between the steps.",
+      "sayIt": "That's a data race. Guard it with a mutex or make it an atomic.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "context-switch",
+      "term": "Context switch",
+      "definition": "The CPU saves one task's registers and state and loads another's so they can take turns. Each switch costs time and pollutes caches.",
+      "example": "Running 10,000 threads on 8 cores means constant switching.",
+      "sayIt": "Too many threads means we're paying for context switches instead of doing work.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "mutex-semaphore",
+      "term": "Mutex vs semaphore",
+      "definition": "A mutex lets exactly one thread into a critical section and is unlocked by its owner. A counting semaphore lets up to N threads in, which is good for limiting access to a pool.",
+      "example": "A semaphore of 10 caps a database connection pool at 10 concurrent users.",
+      "sayIt": "Use a semaphore to cap concurrency, and a mutex to protect shared state.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "deadlock",
+      "term": "Deadlock",
+      "definition": "Threads wait on each other forever. It needs all four Coffman conditions: mutual exclusion, hold and wait, no preemption, and circular wait. Break any one to prevent it.",
+      "example": "Thread A holds lock 1 and wants lock 2; thread B holds lock 2 and wants lock 1.",
+      "sayIt": "Always grab the locks in the same global order and the circular wait goes away.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "fork",
+      "term": "fork()",
+      "definition": "fork() clones the current process. Both the parent and the child continue from the next line, so n forks in a row create 2^n processes.",
+      "example": "Two fork() calls followed by printf(\"hi\") print hi four times.",
+      "code": "fork();\nfork();\nprintf(\"hi\\n\");  // printed 4 times",
+      "sayIt": "Remember, after fork both processes keep running the same code.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "thrashing",
+      "term": "Thrashing",
+      "definition": "When processes need more memory than RAM holds, the OS spends most of its time swapping pages to and from disk instead of doing useful work.",
+      "example": "A laptop with too many tabs that grinds to a halt while the disk light stays on.",
+      "sayIt": "It's not CPU-bound, it's thrashing. The working set doesn't fit in RAM.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "priority-inversion",
+      "term": "Priority inversion",
+      "definition": "A high-priority task waits for a lock held by a low-priority task, which keeps getting preempted by medium-priority work. The usual fix is priority inheritance.",
+      "example": "NASA's Mars Pathfinder kept rebooting in 1997 because of this, until engineers enabled priority inheritance remotely.",
+      "sayIt": "Sounds like priority inversion. Turn on priority inheritance for that mutex.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "atomics",
+      "term": "Atomics and memory ordering",
+      "definition": "CPUs and compilers reorder memory operations. Atomics plus ordering rules, such as a release store paired with an acquire load, guarantee other threads see writes in the right order. volatile does not do this.",
+      "example": "Writer: data = 42; ready.store(true, release). Reader: if ready.load(acquire), it is guaranteed to see 42.",
+      "sayIt": "volatile isn't a synchronization primitive. Use an atomic with acquire-release semantics.",
+      "track": "operating-systems"
+    },
+    {
+      "id": "tcp-udp",
+      "term": "TCP vs UDP",
+      "definition": "TCP gives reliable, ordered delivery with retransmits and flow control. UDP just sends packets with no guarantees, which makes it lower latency.",
+      "example": "Web pages and email use TCP. Video calls and online games often use UDP, because late data is useless.",
+      "sayIt": "For real-time video we'd rather drop a frame than wait, so UDP.",
+      "track": "networking"
+    },
+    {
+      "id": "dns",
+      "term": "DNS",
+      "definition": "The internet's phone book: it turns names like google.com into IP addresses, with caching at many levels.",
+      "example": "Your browser asks a resolver for github.com and gets back 140.82.112.3.",
+      "sayIt": "It's always DNS. Check whether the record has propagated yet.",
+      "track": "networking"
+    },
+    {
+      "id": "http-status",
+      "term": "HTTP status codes",
+      "definition": "A three-digit code in every response. 2xx is success, 3xx is redirect, 4xx is the client's fault, 5xx is the server's fault.",
+      "example": "200 OK, 301 Moved, 401 Unauthorized, 404 Not Found, 500 Internal Server Error, 503 Unavailable.",
+      "sayIt": "That's a 4xx, so the bug is in how we're calling it, not on their side.",
+      "track": "networking"
+    },
+    {
+      "id": "https-tls",
+      "term": "HTTPS and TLS",
+      "definition": "HTTPS is HTTP over TLS. TLS encrypts traffic and uses certificates so you know you are talking to the real server.",
+      "example": "The lock icon in the browser means the TLS certificate checked out for that domain.",
+      "sayIt": "Without TLS anyone on the coffee-shop Wi-Fi can read the traffic.",
+      "track": "networking"
+    },
+    {
+      "id": "tcp-lifecycle",
+      "term": "TCP connection lifecycle",
+      "definition": "Opening takes a three-way handshake: SYN, SYN-ACK, ACK. The side that closes first waits in TIME_WAIT for a while so stray packets can't confuse a new connection.",
+      "example": "Each new connection costs a round trip before any data, which is why connection reuse matters.",
+      "sayIt": "Reuse connections. Each handshake is a full round trip before the first byte.",
+      "track": "networking"
+    },
+    {
+      "id": "http-methods",
+      "term": "HTTP methods",
+      "definition": "GET reads, POST creates, PUT replaces, PATCH updates part, DELETE removes. GET, PUT and DELETE are meant to be idempotent; POST is not.",
+      "example": "PUT /users/7 with the same body twice leaves the same result. POST /orders twice makes two orders.",
+      "sayIt": "Use PUT there so retries are idempotent.",
+      "track": "networking"
+    },
+    {
+      "id": "osi-model",
+      "term": "OSI model",
+      "definition": "A 7-layer model of networking. The ones people mention most: layer 3 network (IP), layer 4 transport (TCP/UDP), layer 7 application (HTTP).",
+      "example": "A layer 4 load balancer routes by IP and port; a layer 7 one can route by URL path.",
+      "sayIt": "We need an L7 load balancer if we want to route by path.",
+      "track": "networking"
+    },
+    {
+      "id": "cors",
+      "term": "CORS",
+      "definition": "Cross-Origin Resource Sharing: browsers block a page from reading responses from another origin unless that server sends headers allowing it.",
+      "example": "Your site at localhost:3000 calling api.example.com fails until the API sends Access-Control-Allow-Origin.",
+      "sayIt": "It works in curl but not the browser? That's CORS, not the API.",
+      "track": "networking"
+    },
+    {
+      "id": "http3-quic",
+      "term": "HTTP/3 and QUIC",
+      "definition": "HTTP/3 runs on QUIC over UDP. On TCP, one lost packet stalls every stream behind it (head-of-line blocking). QUIC keeps streams independent.",
+      "example": "On a flaky phone connection, HTTP/3 keeps loading other images while one waits for a retransmit.",
+      "sayIt": "QUIC fixes TCP head-of-line blocking, which matters a lot on lossy mobile networks.",
+      "track": "networking"
+    },
+    {
+      "id": "websockets",
+      "term": "WebSockets",
+      "definition": "A long-lived, two-way connection between browser and server, so the server can push messages instantly instead of being polled.",
+      "example": "Chat apps, live sports scores, multiplayer games, collaborative editors.",
+      "sayIt": "Polling every second is wasteful. Let's push updates over a WebSocket.",
+      "track": "networking"
+    },
+    {
+      "id": "kernel-bypass",
+      "term": "Kernel bypass",
+      "definition": "Letting an application talk to the network card directly from user space (DPDK, Solarflare), skipping kernel overhead such as syscalls, copies and interrupts. It cuts latency to microseconds.",
+      "example": "High-frequency trading firms busy-poll the NIC so market data reaches the strategy as fast as possible.",
+      "sayIt": "At that latency budget the kernel's too slow. We'd need kernel bypass.",
+      "track": "networking"
+    },
+    {
+      "id": "primary-key",
+      "term": "Primary key",
+      "definition": "A column, or set of columns, that uniquely identifies each row in a table. It can't be null or repeated.",
+      "example": "users.id = 42 always means exactly one user.",
+      "sayIt": "Use a surrogate primary key; emails change.",
+      "track": "databases"
+    },
+    {
+      "id": "sql-basics",
+      "term": "SQL basics: SELECT, WHERE, GROUP BY",
+      "definition": "SELECT picks columns, WHERE filters rows, GROUP BY collapses rows into groups so you can aggregate them with SUM, COUNT or AVG.",
+      "example": "SELECT customer, SUM(amount) FROM orders GROUP BY customer totals each customer's orders.",
+      "code": "SELECT customer, SUM(amount)\nFROM orders\nWHERE amount > 0\nGROUP BY customer;",
+      "sayIt": "Push that filter into the WHERE clause so the database does the work, not the app.",
+      "track": "databases"
+    },
+    {
+      "id": "joins",
+      "term": "Joins",
+      "definition": "Combine rows from two tables on a matching column. INNER JOIN keeps only rows that match in both; LEFT JOIN keeps every row from the left table.",
+      "example": "Join orders to users on orders.user_id = users.id to show names next to orders.",
+      "sayIt": "Make it a LEFT JOIN, or users with no orders disappear from the report.",
+      "track": "databases"
+    },
+    {
+      "id": "sql-nosql",
+      "term": "SQL vs NoSQL",
+      "definition": "Relational (SQL) databases use tables with a fixed schema and joins. NoSQL databases (document, key-value, wide-column) trade some of that for flexible schemas and easier horizontal scaling.",
+      "example": "Postgres for orders and payments; MongoDB or DynamoDB for flexible or massive key-based data.",
+      "sayIt": "Our data is relational, so Postgres. NoSQL isn't automatically more scalable.",
+      "track": "databases"
+    },
+    {
+      "id": "index",
+      "term": "Index",
+      "definition": "A separate data structure, usually a B-tree, that lets the database find rows without scanning the whole table. Reads get faster; writes get slower and storage grows.",
+      "example": "An index on users(email) turns a login lookup from a full scan into a few page reads.",
+      "sayIt": "That query's doing a sequential scan. Add an index on the filter column.",
+      "track": "databases"
+    },
+    {
+      "id": "acid",
+      "term": "ACID transactions",
+      "definition": "Atomicity (all or nothing), Consistency (rules always hold), Isolation (concurrent transactions don't step on each other), Durability (committed data survives crashes).",
+      "example": "A bank transfer debits one account and credits another. Atomicity means you never get only half.",
+      "sayIt": "Wrap both writes in a transaction so it's atomic.",
+      "track": "databases"
+    },
+    {
+      "id": "sql-injection",
+      "term": "SQL injection",
+      "definition": "An attack where user input is pasted into a SQL string and runs as code. The fix is parameterized queries (prepared statements), never string concatenation.",
+      "example": "Typing ' OR '1'='1 into a login box to make WHERE always true.",
+      "code": "# Bad\ncur.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n# Good\ncur.execute(\"SELECT * FROM users WHERE name = %s\", (name,))",
+      "sayIt": "Never concatenate user input into SQL. Use parameterized queries.",
+      "track": "databases"
+    },
+    {
+      "id": "normalization",
+      "term": "Normalization",
+      "definition": "Organizing tables so each fact is stored once, which avoids update anomalies. Denormalizing on purpose trades that for faster reads.",
+      "example": "Store a customer's address in a customers table, not copied into every order row.",
+      "sayIt": "We can denormalize that for read speed, but then we own keeping it in sync.",
+      "track": "databases"
+    },
+    {
+      "id": "n-plus-one",
+      "term": "N+1 query problem",
+      "definition": "Running one query to get a list, then one more query per item. 100 posts become 101 round trips. Fix it with a join or a batched IN query.",
+      "example": "An ORM loading each post's author lazily inside a loop.",
+      "sayIt": "That page is slow because of an N+1. Eager-load the authors in one query.",
+      "track": "databases"
+    },
+    {
+      "id": "isolation-levels",
+      "term": "Isolation levels",
+      "definition": "How much concurrent transactions can see of each other: read uncommitted, read committed, repeatable read, serializable. Higher is safer but slower. Only serializable prevents phantom reads in the SQL standard.",
+      "example": "A phantom read: re-running a range query inside one transaction returns a new row someone else inserted.",
+      "sayIt": "Read committed allows that anomaly. We'd need serializable, or an explicit lock.",
+      "track": "databases"
+    },
+    {
+      "id": "mvcc",
+      "term": "MVCC",
+      "definition": "Multi-version concurrency control: the database keeps old versions of rows, so each transaction reads a consistent snapshot. Readers don't block writers, and writers don't block readers.",
+      "example": "Postgres and MySQL InnoDB both use MVCC; vacuuming cleans up the old versions.",
+      "sayIt": "Postgres uses MVCC, so that long report won't block writes, but watch the table bloat.",
+      "track": "databases"
+    },
+    {
+      "id": "horizontal-scaling",
+      "term": "Horizontal vs vertical scaling",
+      "definition": "Vertical scaling means a bigger machine. Horizontal scaling means more machines sharing the load, which needs stateless servers or partitioned data.",
+      "example": "Going from one server to ten behind a load balancer is horizontal.",
+      "sayIt": "Keep the service stateless so we can scale horizontally.",
+      "track": "system-design"
+    },
+    {
+      "id": "load-balancer",
+      "term": "Load balancer",
+      "definition": "Spreads incoming requests across servers (round robin, least connections, hashing) and stops sending traffic to unhealthy ones.",
+      "example": "NGINX or AWS ALB in front of a fleet of web servers.",
+      "sayIt": "Put it behind a load balancer with health checks so one bad box doesn't matter.",
+      "track": "system-design"
+    },
+    {
+      "id": "caching",
+      "term": "Caching",
+      "definition": "Store results of expensive work in fast storage (memory, Redis) so repeated requests are quick. The hard parts are invalidation and staleness.",
+      "example": "Caching a user's profile in Redis for 60 seconds instead of hitting the database on every page view.",
+      "sayIt": "There are two hard problems in computer science: cache invalidation and naming things.",
+      "track": "system-design"
+    },
+    {
+      "id": "cdn",
+      "term": "CDN",
+      "definition": "A Content Delivery Network: servers around the world that cache static files close to users, cutting latency and load on your origin.",
+      "example": "Images and JavaScript served from Cloudflare's edge in Tokyo for a user in Tokyo.",
+      "sayIt": "Put static assets on a CDN. Users in Asia shouldn't wait for a round trip to Virginia.",
+      "track": "system-design"
+    },
+    {
+      "id": "cap",
+      "term": "CAP theorem",
+      "definition": "When a network partition splits a distributed system, it must choose between consistency (every read sees the latest write) and availability (every request gets an answer).",
+      "example": "A bank picks consistency and refuses writes during a partition; a shopping cart may pick availability and merge later.",
+      "sayIt": "Partitions happen, so the real question is CP or AP when they do.",
+      "track": "system-design"
+    },
+    {
+      "id": "message-queue",
+      "term": "Message queue",
+      "definition": "A buffer between services (Kafka, SQS, RabbitMQ). Producers drop messages in, consumers process them at their own pace. That decouples the services and absorbs spikes.",
+      "example": "An upload service enqueues \"resize this image\" jobs instead of resizing during the request.",
+      "sayIt": "Put a queue in between so a traffic spike becomes a backlog, not an outage.",
+      "track": "system-design"
+    },
+    {
+      "id": "rate-limiting",
+      "term": "Rate limiting",
+      "definition": "Capping how many requests a client can make. A token bucket refills at a steady rate and allows short bursts up to the bucket size.",
+      "example": "100 requests per minute per API key, returning 429 Too Many Requests beyond that.",
+      "sayIt": "Token bucket gives us burst tolerance with a hard average rate.",
+      "track": "system-design"
+    },
+    {
+      "id": "sharding",
+      "term": "Sharding",
+      "definition": "Splitting one database's data across several machines by a shard key, so each holds part of it. A bad key creates hot shards.",
+      "example": "Users with IDs 0 to 1M on shard A, the next million on shard B.",
+      "sayIt": "Shard by user ID so a user's data lives together and we avoid cross-shard joins.",
+      "track": "system-design"
+    },
+    {
+      "id": "consistent-hashing",
+      "term": "Consistent hashing",
+      "definition": "Places servers and keys on a ring, so adding or removing a server only moves about 1/n of the keys instead of nearly all of them.",
+      "example": "Adding a 5th cache server remaps about 20% of keys, not 80%.",
+      "sayIt": "With mod-N hashing, adding a node reshuffles everything. Consistent hashing fixes that.",
+      "track": "system-design"
+    },
+    {
+      "id": "base62",
+      "term": "ID encoding (base62)",
+      "definition": "Turning a unique number into a short string using 62 characters (0-9, a-z, A-Z). Seven characters cover about 3.5 trillion IDs.",
+      "example": "A URL shortener turns database ID 125 into \"21\" and builds short.ly/21.",
+      "sayIt": "Generate a unique ID and base62 it. No collisions to check.",
+      "track": "system-design"
+    },
+    {
+      "id": "idempotency-key",
+      "term": "Idempotency key",
+      "definition": "A unique key the client sends with a request, so the server can recognize retries and return the first result instead of acting twice.",
+      "example": "Stripe's Idempotency-Key header: retrying a timed-out charge never bills the customer twice.",
+      "sayIt": "Retries are inevitable, so require an idempotency key on payments.",
+      "track": "system-design"
+    },
+    {
+      "id": "consensus",
+      "term": "Consensus (Raft, Paxos)",
+      "definition": "Algorithms that let a cluster agree on one ordered log despite failures. In Raft, a leader replicates entries, and an entry is committed once a majority has stored it.",
+      "example": "etcd and Consul use Raft. A 5-node cluster keeps working with 2 nodes down.",
+      "sayIt": "Run 3 or 5 nodes. Raft needs a majority, so an even count buys you nothing.",
+      "track": "system-design"
+    },
+    {
+      "id": "shell-navigation",
+      "term": "Shell navigation",
+      "definition": "The shell is a text interface to the OS. pwd prints where you are, ls lists files, cd changes directory, and ~ means your home folder.",
+      "example": "cd ~/projects/larpversity, then ls -la shows every file there, hidden ones included.",
+      "code": "pwd          # /home/you\nls -la       # list everything, with details\ncd ..        # up one level",
+      "sayIt": "Just SSH in and check the logs from the shell. It's faster than the dashboard.",
+      "track": "linux"
+    },
+    {
+      "id": "file-permissions",
+      "term": "File permissions",
+      "definition": "Every file has read (4), write (2) and execute (1) bits for the owner, the group and everyone else. chmod 755 means owner rwx (7), group and others r-x (5).",
+      "example": "chmod +x deploy.sh makes a script runnable. chmod 600 ~/.ssh/id_rsa keeps a private key private.",
+      "code": "$ ls -l deploy.sh\n-rwxr-xr-x 1 you staff 120 deploy.sh   # 755",
+      "sayIt": "Permission denied? Check the mode bits before you reach for sudo.",
+      "track": "linux"
+    },
+    {
+      "id": "pipes",
+      "term": "Pipes and filters",
+      "definition": "| sends one command's output into the next command's input, so small tools chain into powerful one-liners: sort, uniq, wc, head, tr, cut.",
+      "example": "cat access.log | cut -d\" \" -f1 | sort | uniq -c | sort -rn | head shows the top IP addresses.",
+      "analogy": "An assembly line where each station does one small job.",
+      "sayIt": "You don't need a script for that. It's a one-liner with a few pipes.",
+      "track": "linux"
+    },
+    {
+      "id": "grep",
+      "term": "grep",
+      "definition": "Searches text for lines matching a pattern. -i ignores case, -r searches folders recursively, -c counts matches, -v inverts the match.",
+      "example": "grep -rn \"TODO\" src/ lists every TODO with its file and line number.",
+      "sayIt": "Grep the logs for the request ID and we'll see exactly where it failed.",
+      "track": "linux"
+    },
+    {
+      "id": "sudo-root",
+      "term": "root and sudo",
+      "definition": "root is the all-powerful admin account. sudo runs a single command as root (or another user), after checking you're allowed to.",
+      "example": "sudo apt install nginx installs software system-wide.",
+      "sayIt": "Don't run the app as root. Give it its own user with least privilege.",
+      "track": "linux"
+    },
+    {
+      "id": "signals",
+      "term": "Processes and signals",
+      "definition": "ps and top list running processes. kill sends a signal: SIGTERM (15) asks a process to exit cleanly, SIGKILL (9) ends it immediately and can't be caught.",
+      "example": "kill 4242 sends SIGTERM; kill -9 4242 is the last resort. Ctrl+C sends SIGINT.",
+      "sayIt": "Send SIGTERM first so it can drain connections. kill -9 is the last resort.",
+      "track": "linux"
+    },
+    {
+      "id": "redirection",
+      "term": "Redirection and file descriptors",
+      "definition": "Every process starts with stdin (0), stdout (1) and stderr (2). > sends stdout to a file, >> appends, and 2>&1 sends stderr to wherever stdout is going.",
+      "example": "cmd > out.log 2>&1 captures both normal output and errors in one file.",
+      "code": "make > build.log 2>&1   # both streams in build.log",
+      "sayIt": "Redirect stderr too, or the errors never make it into the log file.",
+      "track": "linux"
+    },
+    {
+      "id": "rest",
+      "term": "REST and CRUD",
+      "definition": "REST is a style for web APIs: resources live at URLs, and HTTP methods act on them. The four basic operations are CRUD: Create (POST), Read (GET), Update (PUT/PATCH), Delete (DELETE).",
+      "example": "GET /users/7 reads a user; POST /users creates one; DELETE /users/7 removes it.",
+      "sayIt": "It's basically a CRUD app with a REST API in front. The interesting part is the data model.",
+      "track": "full-stack"
+    },
+    {
+      "id": "json",
+      "term": "JSON",
+      "definition": "JavaScript Object Notation: a text format of key-value pairs and lists that almost every web API uses to send data.",
+      "example": "{\"name\": \"Ada\", \"skills\": [\"C\", \"math\"], \"admin\": false}",
+      "sayIt": "The API returns JSON, so we can just parse it and render the list.",
+      "daily": false,
+      "track": "full-stack"
+    },
+    {
+      "id": "authn-authz",
+      "term": "Authentication vs authorization",
+      "definition": "Authentication (authn) proves who you are. Authorization (authz) decides what you are allowed to do.",
+      "example": "Logging in with a password is authentication. Only admins seeing the delete button is authorization.",
+      "analogy": "Authentication is showing your ID at the door; authorization is which rooms your badge opens.",
+      "sayIt": "Authn works fine. This is an authz bug: regular users can hit the admin endpoint.",
+      "track": "full-stack"
+    },
+    {
+      "id": "jwt",
+      "term": "JWT (JSON Web Token)",
+      "definition": "A signed token that carries claims, like a user ID and an expiry. The server checks the signature instead of looking up a session, so any server can verify it. It is signed, not encrypted, so never put secrets in it.",
+      "example": "After login, the browser sends Authorization: Bearer eyJhbGci... on each request.",
+      "sayIt": "JWTs are signed, not encrypted. Anyone can base64-decode the payload.",
+      "track": "full-stack"
+    },
+    {
+      "id": "ssr-csr",
+      "term": "SSR vs CSR",
+      "definition": "Server-side rendering builds the HTML on the server for each request, so the first paint is fast and SEO-friendly. Client-side rendering sends JavaScript that builds the page in the browser. Static generation renders at build time.",
+      "example": "A news site uses SSR so articles show instantly; a dashboard behind a login is fine as CSR.",
+      "sayIt": "For SEO we want SSR or static generation. A client-rendered SPA ships an empty div.",
+      "track": "full-stack"
+    },
+    {
+      "id": "orm",
+      "term": "ORM",
+      "definition": "Object-relational mapper: a library that maps database rows to objects in your language, so you write code instead of raw SQL. Convenient, but it can hide slow queries like N+1.",
+      "example": "Prisma, SQLAlchemy, Django ORM, Hibernate. User.objects.filter(age__gt=18) becomes a SELECT.",
+      "sayIt": "The ORM's fine for CRUD, but drop to raw SQL for that report query.",
+      "track": "full-stack"
+    },
+    {
+      "id": "secrets",
+      "term": "Environment variables and secrets",
+      "definition": "Config and secrets (API keys, database passwords) live in environment variables or a secret manager on the server. Anything shipped to the browser is public, so frontend code can only hold public keys.",
+      "example": "A Supabase publishable key can go in the app; the secret key must only live on a server.",
+      "sayIt": "Rotate that key now. It was committed, so assume it's compromised.",
+      "track": "full-stack"
+    },
+    {
+      "id": "framework-library",
+      "term": "Framework vs library",
+      "definition": "You call a library when you need it. A framework calls your code: it owns the structure and you fill in the pieces. This is called inversion of control.",
+      "example": "Lodash is a library you call. Django is a framework that calls your view functions when requests arrive.",
+      "analogy": "A library is a toolbox; a framework is a house's frame you build inside.",
+      "sayIt": "React's technically a library, but with a router and a build tool around it, it acts like a framework.",
+      "track": "frameworks"
+    },
+    {
+      "id": "react-state",
+      "term": "React components and state",
+      "definition": "React builds UIs from components: functions that take props and return what to show. When state (from useState) or props change, React re-renders the component.",
+      "example": "const [count, setCount] = useState(0); calling setCount(1) re-renders with the new count.",
+      "code": "function Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count + 1)}>{count}</button>;\n}",
+      "sayIt": "Lift that state up so both components re-render from the same source of truth.",
+      "track": "frameworks"
+    },
+    {
+      "id": "node-event-loop",
+      "term": "Node.js and the event loop",
+      "definition": "Node.js runs JavaScript on servers. It handles many connections on one thread with an event loop and non-blocking I/O: while one request waits on the database, it serves others. CPU-heavy work blocks everything.",
+      "example": "An Express API serving thousands of concurrent requests that mostly wait on the network.",
+      "sayIt": "Don't do heavy CPU work on the event loop. Move it to a worker thread or another service.",
+      "track": "frameworks"
+    },
+    {
+      "id": "backend-frameworks",
+      "term": "Backend frameworks",
+      "definition": "Frameworks for building servers and APIs: Express (Node.js), Django and FastAPI (Python), Spring Boot (Java), Ruby on Rails (Ruby), ASP.NET (C#).",
+      "example": "Django ships with an ORM, an admin panel and auth built in; FastAPI is lightweight and built around type hints.",
+      "sayIt": "For a quick API I'd use FastAPI; for a big app with an admin panel, Django.",
+      "track": "frameworks"
+    },
+    {
+      "id": "meta-frameworks",
+      "term": "Meta-frameworks",
+      "definition": "Frameworks built on top of a UI library that add routing, server rendering, data loading and build tooling. Next.js and React Router (formerly Remix) sit on React, Nuxt on Vue, SvelteKit on Svelte.",
+      "example": "In Next.js, a file at app/about/page.tsx automatically becomes the /about page.",
+      "sayIt": "Next gives us file-based routing and SSR out of the box, so we skip a lot of setup.",
+      "track": "frameworks"
+    },
+    {
+      "id": "cross-platform",
+      "term": "Cross-platform apps",
+      "definition": "Write one codebase that runs on several platforms. React Native and Flutter build real native mobile apps; Expo adds tooling on top of React Native; Electron wraps web apps for desktop.",
+      "example": "This app is React Native plus Expo: the same TypeScript runs on the web, iOS and Android.",
+      "sayIt": "One codebase for web, iOS and Android, so a two-person team can ship everywhere.",
+      "track": "frameworks"
+    },
+    {
+      "id": "mvc",
+      "term": "MVC (model-view-controller)",
+      "definition": "A pattern that splits an app into the model (data and rules), the view (what users see), and the controller (handles input and connects the two).",
+      "example": "Rails and Django follow it: a request hits a controller, which loads models and renders a view.",
+      "sayIt": "Keep that logic in the model, not the controller. Fat models, thin controllers.",
+      "track": "frameworks"
+    },
+    {
+      "id": "replication",
+      "term": "Replication",
+      "definition": "Keeping copies of data on several machines for durability and read scaling. In leader-follower replication, writes go to the leader, which streams changes to followers that serve reads.",
+      "example": "Postgres with one primary and two read replicas. Replicas can lag behind by a few milliseconds or more.",
+      "sayIt": "Reads from the replica might be stale, so read your own writes from the primary.",
+      "track": "distributed-systems"
+    },
+    {
+      "id": "eventual-consistency",
+      "term": "Eventual consistency",
+      "definition": "If no new writes arrive, all replicas will eventually agree, but for a while different readers may see different values.",
+      "example": "You like a post, and your friend sees the old like count for a second.",
+      "sayIt": "It's eventually consistent, so the count can lag. That's fine for likes, not for balances.",
+      "track": "distributed-systems"
+    },
+    {
+      "id": "quorum",
+      "term": "Quorum",
+      "definition": "Requiring a majority of nodes to agree before a read or write counts. With N replicas, a majority is floor(N/2) + 1, and any two majorities overlap. That stops a split brain, where two leaders each accept writes.",
+      "example": "With 7 replicas, a write needs 4 acknowledgments, so the cluster survives 3 failures.",
+      "sayIt": "If reads plus writes cover more than N replicas (R + W > N), a read normally overlaps the latest write.",
+      "track": "distributed-systems"
+    },
+    {
+      "id": "delivery-semantics",
+      "term": "Delivery guarantees",
+      "definition": "At-most-once may lose messages. At-least-once may deliver duplicates. True exactly-once delivery is basically impossible over an unreliable network, so systems use at-least-once delivery plus idempotent processing to get exactly-once effects.",
+      "example": "A Kafka consumer stores the IDs of processed messages and skips any it has seen.",
+      "sayIt": "Exactly-once delivery is a myth; exactly-once effects are real. Make the consumer idempotent.",
+      "track": "distributed-systems"
+    },
+    {
+      "id": "logical-clocks",
+      "term": "Clocks and ordering",
+      "definition": "Machine clocks drift and can jump, so timestamps from different machines can't be trusted to order events. Logical clocks (Lamport clocks, vector clocks) order events by causality instead.",
+      "example": "Two servers 50 ms apart in clock time could make \"last write wins\" keep the older write.",
+      "sayIt": "Don't use wall-clock timestamps for ordering across machines. Use a logical clock.",
+      "track": "distributed-systems"
+    },
+    {
+      "id": "two-phase-commit",
+      "term": "Two-phase commit (2PC)",
+      "definition": "A protocol to commit a transaction across several databases: the coordinator asks everyone to prepare, then tells everyone to commit. If the coordinator dies after prepare, participants are stuck holding locks.",
+      "example": "Committing an order in the orders database and the inventory database together.",
+      "sayIt": "2PC blocks if the coordinator dies. A saga with compensating actions is usually easier to live with.",
+      "track": "distributed-systems"
+    },
+    {
+      "id": "failure-detection",
+      "term": "Failure detection",
+      "definition": "Nodes send heartbeats; missing ones make a node suspected dead. Over a real network you can't tell a crashed node from a slow or cut-off one, so detectors use timeouts and can be wrong.",
+      "example": "A GC pause makes a healthy node miss heartbeats, and the cluster fails over to a new leader.",
+      "sayIt": "From the outside, a slow node and a dead node look identical. That's why timeouts are a trade-off.",
+      "track": "distributed-systems"
+    },
+    {
+      "id": "circuit-breaker",
+      "term": "Circuit breaker",
+      "definition": "A wrapper around calls to a dependency that stops calling it for a while after repeated failures, failing fast instead of piling up waiting requests, then tests it again.",
+      "example": "If the recommendations service keeps timing out, show a default list instead of hanging the whole page.",
+      "analogy": "Like the breaker in your house: it trips to stop damage, and you reset it once things are safe.",
+      "sayIt": "Wrap that call in a circuit breaker so one slow service can't take the whole site down.",
+      "track": "distributed-systems"
+    },
+    {
+      "id": "bid-ask",
+      "term": "Bid, ask and spread",
+      "definition": "The bid is the highest price someone will pay; the ask (offer) is the lowest price someone will sell for. The spread is ask minus bid, and it is the cost of trading right now.",
+      "example": "Bid 49.98, ask 50.01: buying and instantly selling loses the 0.03 spread.",
+      "sayIt": "The spread's wide on that name, so cross it carefully or work the order.",
+      "track": "quant"
+    },
+    {
+      "id": "market-making",
+      "term": "Market making",
+      "definition": "A market maker continuously quotes both a bid and an ask, earning the spread while providing liquidity, and manages the inventory risk that builds up.",
+      "example": "Quoting 99.98 / 100.02 thousands of times a second and staying close to flat.",
+      "sayIt": "We're not betting on direction. We make markets and earn the spread.",
+      "track": "quant"
+    },
+    {
+      "id": "expected-value",
+      "term": "Expected value",
+      "definition": "The probability-weighted average outcome: the sum of each outcome times its probability. Quant interviews use it constantly for games and bets.",
+      "example": "A fair coin that pays $10 on heads and $0 on tails: 0.5 × 10 + 0.5 × 0 = $5.",
+      "code": "EV = sum(p_i * x_i)\n   = 0.5 * 10 + 0.5 * 0 = 5",
+      "sayIt": "Positive EV, small edge. Size it right and take the bet over and over.",
+      "track": "quant"
+    },
+    {
+      "id": "arbitrage",
+      "term": "Arbitrage",
+      "definition": "Profiting from the same asset priced differently in two places by buying the cheap one and selling the expensive one at the same time. Pure arbitrage is risk-free, so it disappears fast.",
+      "example": "A stock trades at 50.00 in New York and the equivalent of 50.10 in London.",
+      "sayIt": "That's not arb if there's execution risk. It's a spread trade.",
+      "track": "quant"
+    },
+    {
+      "id": "basis-point",
+      "term": "Basis point",
+      "definition": "One hundredth of a percent: 1 bp = 0.01% = 0.0001. Used for interest rates, fees and returns.",
+      "example": "The Fed raising rates by 25 bps means a 0.25 percentage point increase.",
+      "sayIt": "We're talking a couple of bips of edge per trade, so fees matter.",
+      "track": "quant"
+    },
+    {
+      "id": "sharpe",
+      "term": "Sharpe ratio",
+      "definition": "Risk-adjusted return: (portfolio return minus the risk-free rate) divided by the volatility of returns. Higher means more return per unit of risk.",
+      "example": "A 15% return with 8% volatility and a 3% risk-free rate gives a Sharpe of (15 - 3) / 8 = 1.5.",
+      "sayIt": "The returns look great, but what's the Sharpe? High returns with huge vol aren't impressive.",
+      "track": "quant"
+    },
+    {
+      "id": "long-short",
+      "term": "Long and short",
+      "definition": "Long means you own the asset and profit if it rises. Short means you sold something you borrowed and profit if it falls, with theoretically unlimited loss.",
+      "example": "Short 100 shares at $50, buy back at $40: profit $1,000 before borrowing costs.",
+      "sayIt": "We're long the stock and short the index, so we're betting on the company, not the market.",
+      "track": "quant"
+    },
+    {
+      "id": "options",
+      "term": "Options (calls and puts)",
+      "definition": "A call gives the right, not the obligation, to buy at the strike price by expiry (American style) or at expiry (European style). A put gives the right to sell. The buyer pays a premium; the most they can lose is that premium.",
+      "example": "A put with a $50 strike when the stock is at $42: you can sell at 50 something worth 42, so it is worth $8.",
+      "sayIt": "Buy puts as insurance: you pay the premium to cap the downside.",
+      "track": "quant"
+    }
+  ],
+  "questionConcept": {
+    "895a8f28-d1a5-5b7f-b9f0-bcd159224211": "binary-search",
+    "46faa400-e7ad-5c67-b1d6-4e18efb8c814": "big-o",
+    "fd24a0da-a851-592a-bb4b-09e1f5bf6fa5": "big-o",
+    "8b8dfe11-c052-5fba-a424-0bb499b98e13": "stable-sort",
+    "083176ea-1023-5d0f-a29e-15b68c8a88df": "merge-sort",
+    "c3447746-67a2-5082-8f7d-24c5f12639b4": "quicksort",
+    "5a67b144-40ef-5f4d-a3ab-2e8c55d8a693": "memoization",
+    "03cb9674-95b3-53c7-a330-8b40ab1b88a2": "two-pointers",
+    "b2a4051f-2b1d-5bfc-8c98-f3ef5ea83a50": "dijkstra",
+    "0d80c616-bcc1-5e5a-a372-536ab038a469": "topological-sort",
+    "dbacd58e-4c96-5e84-b472-204c56217456": "merge-sort",
+    "cf04f387-800e-5e8c-a454-85d97feffdf0": "master-theorem",
+    "c1bc15ed-3587-588f-96b0-e6ed82129e8e": "array",
+    "d848e814-6c47-5cc3-95c3-2fa1cbdc52dc": "stack",
+    "f6777edf-46e3-50a8-9b55-4bbaec384720": "queue",
+    "3a2aea69-4951-564a-b5bc-657c09767063": "hash-map",
+    "4433946e-74f5-5fac-aeb4-3d627c116716": "linked-list",
+    "0b1cbef4-561f-5465-8194-5324a6d2b739": "bst",
+    "5b1a6487-7b4c-5b67-bf9a-4486febdd394": "heap",
+    "fb80414e-19c4-58fe-bae7-27bc6792bf2b": "hash-map",
+    "8d830e8e-a184-5920-b5f7-bb7d934aa5ae": "dynamic-array",
+    "fe39afd5-b552-5608-97bd-734a9f51d9b6": "trie",
+    "1cd4f611-b623-58be-9b36-df8990963ebc": "lru-cache",
+    "cde019d8-c518-5c43-9cd3-ef9033bf1017": "union-find",
+    "d9cbd30e-659a-552c-9d57-357f7a676c97": "primary-key",
+    "278a50fd-7c8b-5bf9-9257-4c2e1b8c094e": "sql-basics",
+    "2272e1ab-9b75-5496-9308-1ae191465166": "joins",
+    "017c974f-1a97-5a52-9fe2-daa98455a436": "sql-nosql",
+    "e3872914-16ca-5f68-816a-6b723bf10cec": "index",
+    "d3391cb9-ed94-5a62-aafe-83e7fe1789f6": "acid",
+    "2f4bf811-f366-58eb-b43a-0314539617ae": "sql-basics",
+    "d4ab3eb9-4b63-55e0-9aa7-427e023ee885": "sql-injection",
+    "b7ebe088-f594-50d9-9d38-7a4fddc77b64": "normalization",
+    "4922ac4a-5d0e-576e-b4d6-45024c23f63c": "n-plus-one",
+    "6e1a9686-7122-5764-b673-df08fddc00d6": "isolation-levels",
+    "53f9ee94-a0cb-5997-ac79-ef1d9e00c05b": "mvcc",
+    "71c98c94-e33d-59f3-8dd1-e156c994fb94": "replication",
+    "0428a22b-4a79-580b-a3fe-b2efbbf01294": "eventual-consistency",
+    "6995f988-66a8-5695-88e6-77ebcc81f88a": "quorum",
+    "e03220de-84ef-50fe-828d-4e913ee622d9": "failure-detection",
+    "cec12d1d-3639-533a-8977-91b19f89a33a": "circuit-breaker",
+    "9774dff5-6676-50a0-98fb-4569a913d602": "delivery-semantics",
+    "e4a70108-3a0f-56ba-aa10-82ce8bd99140": "logical-clocks",
+    "d42ed77e-8448-5a44-824c-84cdc84b5d8b": "two-phase-commit",
+    "a276ae8d-ff8c-5864-a419-2970ad2427f6": "framework-library",
+    "7d06b343-7f4b-5a6e-b83d-9553a8a63c80": "react-state",
+    "c807e893-5515-5da0-a726-5db4f666759b": "backend-frameworks",
+    "9cf4c5eb-3a80-556d-a722-65c11ab5f6e5": "cross-platform",
+    "932fad3f-0603-5b13-8cf7-c4075d6881a3": "meta-frameworks",
+    "5c351276-b281-5605-9686-54f795a286cd": "mvc",
+    "2ff5ed0e-0320-540b-980a-119d310aa7f6": "node-event-loop",
+    "03df03c3-b8fe-570d-84f2-c286a3216abb": "node-event-loop",
+    "07bf4edf-2e5f-538b-9cc5-10eb261fadf0": "rest",
+    "3a738dd1-fb59-57c6-ac64-502bbb9b26c6": "json",
+    "411c90cf-945f-5ed4-b04c-abb42a33da7e": "rest",
+    "a1204aa0-ed3d-5f2c-82ec-e70fb3c03d16": "authn-authz",
+    "4cecfe27-99ee-501c-9ab8-886001772752": "secrets",
+    "b0d0778f-164b-5668-b4e3-e4cfccf979ac": "orm",
+    "baa168ea-8aa3-5a4d-956f-5a55f26e7e44": "ssr-csr",
+    "aa7ba4f8-431f-570e-8890-771d3011484e": "jwt",
+    "3686cc62-cd20-5c50-809e-f5212066c4d2": "variable",
+    "fefcb2f7-51f7-59c3-ac98-5dffb3730fea": "compiled-interpreted",
+    "51772e15-8788-5a29-9efb-54cd4926a97e": "integer-division",
+    "1835ed78-186b-559f-beb9-9dd9e7433b8d": "data-types",
+    "a2572710-368a-55c4-9c01-b721c1f1b1e2": "references",
+    "8da28f45-1434-556f-bd16-daf7daba65a8": "short-circuit",
+    "6d9a5de9-31d9-5688-9f01-ec1b198b96f1": "recursion",
+    "ba5d4c30-375d-55fc-a51e-fe853dcf4c62": "static-dynamic-typing",
+    "464df0d5-f390-5d1a-909d-4862dd8295a1": "floating-point",
+    "b2e796c2-9827-59f2-b51d-292c3e712b64": "closures",
+    "592e0403-e42d-5a98-ad01-6abf4f9d735e": "twos-complement",
+    "aa9f8325-dfa1-51c3-ab76-e316b3ac6b29": "twos-complement",
+    "4a2e0b2d-e530-5b81-b1d3-4042358e81f8": "shell-navigation",
+    "b0ead3c6-8eb5-5c00-9041-d1eb8bd6ed6d": "grep",
+    "3e518eb8-84d1-5e2a-a30c-587cecb93369": "pipes",
+    "e505430d-32dd-5cdf-9bbe-8baa7a518614": "sudo-root",
+    "a9a375e4-ffdd-5f55-8086-017b29716a5a": "file-permissions",
+    "518bfd1b-2231-5983-98af-761e3cbf0994": "pipes",
+    "fe317ca0-e4d7-517d-bc46-1bb912b2906e": "redirection",
+    "425b6acb-ad92-5ae1-80b4-a00e6e0b665c": "signals",
+    "f4f46626-0ab6-53bd-af9b-e2a9b1b55eab": "tcp-udp",
+    "61f67599-73e9-589c-87d5-2d2fc0c2adf5": "dns",
+    "511da0f2-6dca-56d1-b1e3-84ae2cdb3cd9": "http-status",
+    "f3a0db80-ca0e-5bb9-acdc-fde68a54fd11": "https-tls",
+    "34b7902f-bc1e-5522-a977-266cf5148ae6": "tcp-lifecycle",
+    "648eea80-9c1f-5dec-bd7f-4089df5baebe": "http-methods",
+    "a719519a-1c8f-55bf-b976-2a37b3103e06": "osi-model",
+    "ef39cd4b-7c4b-54da-8e16-c7c064603d94": "cors",
+    "4eece709-e2af-5ee5-8e30-cb20a1b259bb": "http3-quic",
+    "a14acaad-0ad9-5c79-b316-52d086322915": "websockets",
+    "d8f6bc57-b03a-5e60-ac08-3d23266b5d1c": "tcp-lifecycle",
+    "fe9fc411-dc1b-5738-9195-8d6b2ff418b9": "kernel-bypass",
+    "462b69e7-f546-5487-9edd-2635b31005b9": "process-thread",
+    "9f5d85f6-0f1a-5a93-9a48-b405e91e7258": "kernel-syscall",
+    "cfb5ce8e-9df1-5b42-acbf-6efd6bec9457": "race-condition",
+    "5aca3fc6-89f0-57d3-bed5-8e4a8a1d0548": "context-switch",
+    "00c03004-ca36-50e7-9a18-04283942d8c4": "mutex-semaphore",
+    "f7fb8e59-d476-5476-87b0-621a57badcff": "deadlock",
+    "793977cf-cbe7-5873-b311-11d61203a433": "kernel-syscall",
+    "1f0163d4-1cde-5ebd-86a7-f3e3a9406c6a": "fork",
+    "809b1c67-7a90-5834-91c9-343622137cc9": "thrashing",
+    "d99a377e-95b1-5cdd-a1a3-1193db8b9c2d": "priority-inversion",
+    "9a905d53-a78b-5eba-9bc2-0d561ccb5dc7": "atomics",
+    "2450c93f-8594-5c90-8ff3-c732107203f1": "atomics",
+    "0e931c35-39ab-539b-9d19-08031afd7a06": "bid-ask",
+    "237db164-3932-5641-8a03-1756fe5c4a93": "expected-value",
+    "6ab1b5cc-02bc-56c2-a58e-767e8978425f": "long-short",
+    "2d7a83dc-243b-506a-b2a9-7ee3b16bcbdb": "basis-point",
+    "cbebb7bd-984f-571a-befa-5b47ae363977": "arbitrage",
+    "b5c062fd-d306-5c72-a6a2-867cec144aea": "market-making",
+    "b80305c4-2a38-5020-92e3-c40199d1d1e0": "sharpe",
+    "37daa326-2318-5497-8b7a-656439162c0f": "options",
+    "4315f34e-4ab1-5f4f-9c48-aec2c9e4391a": "horizontal-scaling",
+    "af6e9dda-1d5c-5eb4-9d05-0ce6073ac881": "load-balancer",
+    "660c6a3a-16d8-5d75-80e8-68858ae0cb4a": "caching",
+    "f37cafdf-c0fa-5b0b-a84f-4b0b71d5bdb6": "cdn",
+    "ed89b94a-fa9c-5391-ae4f-07fac836e517": "cap",
+    "9096a113-b055-54fd-a606-f316dcf60fa7": "message-queue",
+    "680dc958-7e76-5bb9-9bc9-7239f68cba8c": "rate-limiting",
+    "b1aadaf6-8d7b-5ef6-ab44-f011d3c81a9a": "sharding",
+    "9511fa6e-f7f6-5e2f-9b80-b13167509724": "consistent-hashing",
+    "987fd0be-fb9e-59f6-ac13-e5b257e03087": "base62",
+    "3f261882-09d5-51ad-a540-61514cb30248": "idempotency-key",
+    "ddc2acfb-b632-5ec8-ad5a-c30ee03dc7c0": "consensus",
+    "150770b6-8dbd-57a8-a79a-6297e19c03cc": "pointer",
+    "ad80e14d-a0ce-5aab-b398-2deb818b3b7b": "stack-heap",
+    "bff58d22-9117-55cc-9666-33383eef9137": "pointer",
+    "edabbd72-3998-5d35-a66d-8fd5781d4f43": "memory-leak",
+    "1ef0d238-71a3-5806-a1b8-868db536ee56": "pointer",
+    "c9dd51df-ea12-5f0d-a408-63212853c688": "pointer-arithmetic",
+    "a0990289-5e0b-5506-8aba-6c2c54162319": "dangling-pointer",
+    "f4e011bb-4f6e-5972-b3f0-814f89c2a4d9": "cache-locality",
+    "1daf3764-d2cc-5de0-8548-58f2190e6521": "struct-padding",
+    "3cb19bfb-4ab2-5448-a481-421edee025d6": "virtual-memory",
+    "c3d41b49-63a2-55a3-8bea-91716ddb412a": "false-sharing",
+    "99d09a08-3096-5821-9dcb-8981ebb78486": "raii",
+    "67257406-69c2-545a-bf21-be2ddf0194fd": "bug",
+    "85326704-9a00-5a9f-b63a-54d162680407": "api",
+    "38bc7a28-1159-58e2-b424-5e595a1659ae": "frontend-backend",
+    "6faaa8e0-7f75-57d9-8904-674fba08e4e0": "repo",
+    "9badf1b2-7425-5a2a-a334-739655ffe6f8": "deploy",
+    "70fbe725-9311-5279-a98b-63059329d030": "pull-request",
+    "3581b694-0552-5283-9d3a-1a04013b30e2": "refactor",
+    "03551401-7320-5bbe-95d7-5b362d4183ee": "tech-debt",
+    "f0f2385c-0ae9-565a-9c7a-624b6d623cf5": "latency-throughput",
+    "c4fb9267-02b2-58e3-85b5-3c62abea3836": "idempotent",
+    "dd63907a-d649-5b1c-8d38-c00c57810f42": "edge-case",
+    "5c97973d-5192-56df-bb94-1dcf7bc7ceed": "unit-test",
+    "9fff22ad-854f-5d38-bdfb-45a04a771eb7": "ci-cd",
+    "30be08cf-9256-504b-b9f3-ac931d19daa3": "mvp",
+    "a04746e1-052a-5f21-9824-10126288e47b": "on-call",
+    "428e9c36-39e3-5658-b18f-32ecfac77530": "sla-slo",
+    "518f7f57-7cb3-5cbe-b6ab-9d18fdd442fd": "nines",
+    "b4ba86ff-7058-5cdb-b28e-f4a3a2934470": "bikeshedding",
+    "b92b093c-ee5b-5f44-9743-f34a55ca9342": "yagni",
+    "38a1f594-7ce1-5cf1-84d4-44d3045d7b65": "blast-radius",
+    "ff9f9863-7170-5279-a51c-07edc073f195": "postmortem",
+    "08e105c3-c16a-576d-8b00-60b9b938071c": "thundering-herd",
+    "54abbdfa-cf20-593d-ae2d-4847dfcd3b58": "heisenbug",
+    "8d813418-1445-5601-8ca2-01b2e8bdc0c7": "conways-law"
+  }
+}

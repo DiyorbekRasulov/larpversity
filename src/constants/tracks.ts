@@ -12,4 +12,9 @@ export const TRACK_IDS = [
   'networking',
   'databases',
   'system-design',
+  'linux',
+  'full-stack',
+  'frameworks',
+  'distributed-systems',
+  'quant',
 ];

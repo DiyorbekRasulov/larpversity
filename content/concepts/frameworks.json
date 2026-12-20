@@ -1,0 +1,55 @@
+{
+  "concepts": [
+    {
+      "id": "framework-library",
+      "term": "Framework vs library",
+      "definition": "You call a library when you need it. A framework calls your code: it owns the structure and you fill in the pieces. This is called inversion of control.",
+      "example": "Lodash is a library you call. Django is a framework that calls your view functions when requests arrive.",
+      "analogy": "A library is a toolbox; a framework is a house's frame you build inside.",
+      "sayIt": "React's technically a library, but with a router and a build tool around it, it acts like a framework."
+    },
+    {
+      "id": "react-state",
+      "term": "React components and state",
+      "definition": "React builds UIs from components: functions that take props and return what to show. When state (from useState) or props change, React re-renders the component.",
+      "example": "const [count, setCount] = useState(0); calling setCount(1) re-renders with the new count.",
+      "code": "function Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count + 1)}>{count}</button>;\n}",
+      "sayIt": "Lift that state up so both components re-render from the same source of truth."
+    },
+    {
+      "id": "node-event-loop",
+      "term": "Node.js and the event loop",
+      "definition": "Node.js runs JavaScript on servers. It handles many connections on one thread with an event loop and non-blocking I/O: while one request waits on the database, it serves others. CPU-heavy work blocks everything.",
+      "example": "An Express API serving thousands of concurrent requests that mostly wait on the network.",
+      "sayIt": "Don't do heavy CPU work on the event loop. Move it to a worker thread or another service."
+    },
+    {
+      "id": "backend-frameworks",
+      "term": "Backend frameworks",
+      "definition": "Frameworks for building servers and APIs: Express (Node.js), Django and FastAPI (Python), Spring Boot (Java), Ruby on Rails (Ruby), ASP.NET (C#).",
+      "example": "Django ships with an ORM, an admin panel and auth built in; FastAPI is lightweight and built around type hints.",
+      "sayIt": "For a quick API I'd use FastAPI; for a big app with an admin panel, Django."
+    },
+    {
+      "id": "meta-frameworks",
+      "term": "Meta-frameworks",
+      "definition": "Frameworks built on top of a UI library that add routing, server rendering, data loading and build tooling. Next.js and React Router (formerly Remix) sit on React, Nuxt on Vue, SvelteKit on Svelte.",
+      "example": "In Next.js, a file at app/about/page.tsx automatically becomes the /about page.",
+      "sayIt": "Next gives us file-based routing and SSR out of the box, so we skip a lot of setup."
+    },
+    {
+      "id": "cross-platform",
+      "term": "Cross-platform apps",
+      "definition": "Write one codebase that runs on several platforms. React Native and Flutter build real native mobile apps; Expo adds tooling on top of React Native; Electron wraps web apps for desktop.",
+      "example": "This app is React Native plus Expo: the same TypeScript runs on the web, iOS and Android.",
+      "sayIt": "One codebase for web, iOS and Android, so a two-person team can ship everywhere."
+    },
+    {
+      "id": "mvc",
+      "term": "MVC (model-view-controller)",
+      "definition": "A pattern that splits an app into the model (data and rules), the view (what users see), and the controller (handles input and connects the two).",
+      "example": "Rails and Django follow it: a request hits a controller, which loads models and renders a view.",
+      "sayIt": "Keep that logic in the model, not the controller. Fat models, thin controllers."
+    }
+  ]
+}

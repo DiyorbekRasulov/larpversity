@@ -1,0 +1,89 @@
+{
+  "concepts": [
+    {
+      "id": "variable",
+      "term": "Variable",
+      "definition": "A name that refers to a value stored in memory, so you can read or change it later.",
+      "example": "score = 10, then score = score + 5 makes score refer to 15.",
+      "code": "score = 10\nscore = score + 5\nprint(score)  # 15",
+      "sayIt": "Give that variable a real name. Nobody knows what x2 means.",
+      "daily": false
+    },
+    {
+      "id": "compiled-interpreted",
+      "term": "Compiled vs interpreted",
+      "definition": "A compiled language is translated to machine code before it runs (C, Rust, Go). An interpreted language is run by another program line by line (classic Python, Ruby). Many modern runtimes mix both with JIT compilation.",
+      "example": "gcc turns main.c into an executable once. python runs main.py through the interpreter every time.",
+      "sayIt": "It's compiled ahead of time, so we get type errors at build time instead of in prod."
+    },
+    {
+      "id": "integer-division",
+      "term": "Integer division and modulo",
+      "definition": "Integer division drops the remainder. Modulo (%) gives just the remainder.",
+      "example": "In Python, 7 // 2 is 3 and 7 % 2 is 1. In C, 7 / 2 with ints is also 3.",
+      "code": "print(7 // 2)  # 3\nprint(7 % 2)   # 1",
+      "sayIt": "Watch out, that's integer division, so the decimals get truncated."
+    },
+    {
+      "id": "data-types",
+      "term": "Primitive data types",
+      "definition": "The basic kinds of values a language has built in: integers, floating-point numbers, booleans (true/false), characters and strings.",
+      "example": "is_admin = True is a boolean. age = 21 is an integer. price = 9.99 is a float.",
+      "sayIt": "That flag should be a boolean, not the string 'yes'.",
+      "daily": false
+    },
+    {
+      "id": "references",
+      "term": "References and mutation",
+      "definition": "In Python, Java and JavaScript, variables hold references to objects. Two names can point to the same list, so changing it through one name shows up through the other.",
+      "example": "b = a does not copy a list. b.append(4) also changes a.",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)  # [1, 2, 3, 4]",
+      "sayIt": "That's aliasing. You're mutating the caller's list, so copy it first."
+    },
+    {
+      "id": "short-circuit",
+      "term": "Short-circuit evaluation",
+      "definition": "&& (and) stops as soon as one side is false, and || (or) stops as soon as one side is true, so the right side may never run.",
+      "example": "if (user != null && user.isAdmin) never touches user.isAdmin when user is null.",
+      "sayIt": "It's safe: the null check short-circuits before we dereference it."
+    },
+    {
+      "id": "recursion",
+      "term": "Recursion and base cases",
+      "definition": "A recursive function calls itself on a smaller problem. The base case is the input where it stops. Without one, it recurses until the call stack overflows.",
+      "example": "factorial(n) = n * factorial(n - 1), with the base case factorial(0) = 1.",
+      "code": "def factorial(n):\n    if n == 0:        # base case\n        return 1\n    return n * factorial(n - 1)",
+      "sayIt": "Every recursive call needs a base case, or you're one input away from a stack overflow."
+    },
+    {
+      "id": "static-dynamic-typing",
+      "term": "Static vs dynamic typing",
+      "definition": "Static typing checks types before the program runs (Java, TypeScript, Rust). Dynamic typing checks them while it runs (Python, JavaScript).",
+      "example": "TypeScript refuses to build if you pass a string where a number is expected. Python only fails when that line runs.",
+      "sayIt": "This is why I like static types: the compiler catches it before the user does."
+    },
+    {
+      "id": "floating-point",
+      "term": "Floating-point numbers",
+      "definition": "Floats store numbers in binary with limited precision, so many decimals (like 0.1) are slightly off. Never compare floats with ==; check if they are close.",
+      "example": "0.1 + 0.2 is 0.30000000000000004 in almost every language.",
+      "code": "print(0.1 + 0.2 == 0.3)            # False\nimport math\nprint(math.isclose(0.1 + 0.2, 0.3))  # True",
+      "sayIt": "Never store money in floats. Use integer cents or a decimal type."
+    },
+    {
+      "id": "closures",
+      "term": "Closures",
+      "definition": "A function that remembers variables from the scope where it was created. In Python, closures look up a variable when they run, not when they were made (late binding).",
+      "example": "Lambdas created in a loop all see the loop variable's final value unless you bind it, e.g. lambda i=i: i.",
+      "code": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])  # [2, 2, 2]",
+      "sayIt": "That's the late-binding closure gotcha. Bind the loop variable as a default argument."
+    },
+    {
+      "id": "twos-complement",
+      "term": "Two's complement and overflow",
+      "definition": "Computers store signed integers in two's complement: n bits hold -2^(n-1) to 2^(n-1) - 1. Going past the max overflows. In C, signed overflow is undefined behavior, so the compiler may assume it never happens.",
+      "example": "An 8-bit signed int holds -128 to 127. A 32-bit int maxes out at 2,147,483,647.",
+      "sayIt": "That counter can overflow a 32-bit int. Use a 64-bit type, because signed overflow is UB in C."
+    }
+  ]
+}

@@ -77,6 +77,13 @@ export default function PracticeScreen() {
         )}
       </View>
 
+      <Link href="/library" asChild>
+        <Pressable accessibilityRole="button" style={styles.card}>
+          <Text style={styles.cardTitle}>📚 Library</Text>
+          <Text style={styles.cardBody}>Every concept card: definitions, examples and the line to say. Searchable.</Text>
+        </Pressable>
+      </Link>
+
       <Text style={styles.section}>Tracks</Text>
 
       {error && (

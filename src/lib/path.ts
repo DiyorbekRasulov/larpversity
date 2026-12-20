@@ -11,6 +11,8 @@ export type PathNode = {
   col: number;
   requires: string[];
   lessons: string[][];
+  // Concept card ids each lesson teaches, in order.
+  lessonConcepts: string[][];
 };
 
 export const PATH_NODES: PathNode[] = pathData.nodes;

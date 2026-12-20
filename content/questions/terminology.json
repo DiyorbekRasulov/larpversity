@@ -12,7 +12,8 @@
       "explanation": "The word goes back to early engineering, and a famous 1947 logbook even taped in a real moth found in a relay. Finding and fixing bugs is called debugging.",
       "tags": [
         "basics"
-      ]
+      ],
+      "concept": "bug"
     },
     {
       "id": "term-api",
@@ -29,7 +30,8 @@
       "explanation": "API stands for Application Programming Interface. A web API usually means sending HTTP requests to a server and getting data (often JSON) back.",
       "tags": [
         "apis"
-      ]
+      ],
+      "concept": "api"
     },
     {
       "id": "term-frontend-backend",
@@ -46,7 +48,8 @@
       "explanation": "Frontend engineers build UIs in tools like React. Backend engineers build the servers, databases and APIs behind them. Full-stack engineers do both.",
       "tags": [
         "roles"
-      ]
+      ],
+      "concept": "frontend-backend"
     },
     {
       "id": "term-repo",
@@ -57,7 +60,8 @@
       "explanation": "You clone a repo to get a copy, commit changes to it, and push them back to a remote like GitHub.",
       "tags": [
         "git"
-      ]
+      ],
+      "concept": "repo"
     },
     {
       "id": "term-deploy",
@@ -74,7 +78,8 @@
       "explanation": "Deploying moves code from developers' machines into production. Many teams avoid Friday deploys so nobody is fixing outages over the weekend.",
       "tags": [
         "devops"
-      ]
+      ],
+      "concept": "deploy"
     },
     {
       "id": "term-pr",
@@ -92,7 +97,8 @@
       "tags": [
         "git",
         "code-review"
-      ]
+      ],
+      "concept": "pull-request"
     },
     {
       "id": "term-refactor",
@@ -109,7 +115,8 @@
       "explanation": "Refactoring improves readability and maintainability. Good tests let you refactor with confidence that behavior didn't change.",
       "tags": [
         "code-quality"
-      ]
+      ],
+      "concept": "refactor"
     },
     {
       "id": "term-tech-debt",
@@ -120,7 +127,8 @@
       "explanation": "Like financial debt, technical debt is sometimes worth taking on, but it charges interest: every future change in that area is slower until you pay it down.",
       "tags": [
         "code-quality"
-      ]
+      ],
+      "concept": "tech-debt"
     },
     {
       "id": "term-latency-throughput",
@@ -138,7 +146,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "performance"
-      ]
+      ],
+      "concept": "latency-throughput"
     },
     {
       "id": "term-idempotent",
@@ -157,7 +166,8 @@
       "tags": [
         "apis",
         "reliability"
-      ]
+      ],
+      "concept": "idempotent"
     },
     {
       "id": "term-edge-case",
@@ -169,7 +179,8 @@
       "tags": [
         "interviews",
         "testing"
-      ]
+      ],
+      "concept": "edge-case"
     },
     {
       "id": "term-unit-test",
@@ -186,7 +197,8 @@
       "explanation": "Unit tests are fast and pinpoint failures. Integration tests check pieces working together, and end-to-end tests drive the whole app like a user would.",
       "tags": [
         "testing"
-      ]
+      ],
+      "concept": "unit-test"
     },
     {
       "id": "term-ci-cd",
@@ -203,7 +215,8 @@
       "explanation": "CI runs tests and checks on every change automatically. CD ships passing changes to users automatically, so releases become small and routine.",
       "tags": [
         "devops"
-      ]
+      ],
+      "concept": "ci-cd"
     },
     {
       "id": "term-mvp",
@@ -221,7 +234,8 @@
       "interviewStyle": "startup",
       "tags": [
         "product"
-      ]
+      ],
+      "concept": "mvp"
     },
     {
       "id": "term-on-call",
@@ -239,7 +253,8 @@
       "tags": [
         "devops",
         "culture"
-      ]
+      ],
+      "concept": "on-call"
     },
     {
       "id": "term-sla-slo",
@@ -257,7 +272,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "reliability"
-      ]
+      ],
+      "concept": "sla-slo"
     },
     {
       "id": "term-five-nines",
@@ -275,7 +291,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "reliability"
-      ]
+      ],
+      "concept": "nines"
     },
     {
       "id": "term-bikeshedding",
@@ -286,7 +303,8 @@
       "explanation": "From Parkinson's law of triviality: a committee approves a nuclear plant quickly but argues for hours about the bike shed, because everyone understands the bike shed.",
       "tags": [
         "culture"
-      ]
+      ],
+      "concept": "bikeshedding"
     },
     {
       "id": "term-yagni",
@@ -304,7 +322,8 @@
       "tags": [
         "code-review",
         "code-quality"
-      ]
+      ],
+      "concept": "yagni"
     },
     {
       "id": "term-blast-radius",
@@ -323,7 +342,8 @@
       "tags": [
         "devops",
         "reliability"
-      ]
+      ],
+      "concept": "blast-radius"
     },
     {
       "id": "term-postmortem",
@@ -335,7 +355,8 @@
       "tags": [
         "reliability",
         "culture"
-      ]
+      ],
+      "concept": "postmortem"
     },
     {
       "id": "term-thundering-herd",
@@ -354,7 +375,8 @@
       "tags": [
         "caching",
         "performance"
-      ]
+      ],
+      "concept": "thundering-herd"
     },
     {
       "id": "term-heisenbug",
@@ -366,7 +388,8 @@
       "interviewStyle": "quant",
       "tags": [
         "debugging"
-      ]
+      ],
+      "concept": "heisenbug"
     },
     {
       "id": "term-conways-law",
@@ -384,7 +407,8 @@
       "tags": [
         "culture",
         "architecture"
-      ]
+      ],
+      "concept": "conways-law"
     }
   ]
 }

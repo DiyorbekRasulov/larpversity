@@ -21,6 +21,20 @@
           "fefcb2f7-51f7-59c3-ac98-5dffb3730fea",
           "51772e15-8788-5a29-9efb-54cd4926a97e"
         ]
+      ],
+      "lessonConcepts": [
+        [
+          "bug",
+          "api",
+          "variable",
+          "data-types"
+        ],
+        [
+          "frontend-backend",
+          "repo",
+          "compiled-interpreted",
+          "integer-division"
+        ]
       ]
     },
     {
@@ -52,6 +66,26 @@
           "592e0403-e42d-5a98-ad01-6abf4f9d735e",
           "dd63907a-d649-5b1c-8d38-c00c57810f42"
         ]
+      ],
+      "lessonConcepts": [
+        [
+          "deploy",
+          "pull-request",
+          "references",
+          "short-circuit"
+        ],
+        [
+          "recursion",
+          "static-dynamic-typing",
+          "refactor",
+          "unit-test"
+        ],
+        [
+          "floating-point",
+          "closures",
+          "twos-complement",
+          "edge-case"
+        ]
       ]
     },
     {
@@ -76,6 +110,20 @@
           "0b1cbef4-561f-5465-8194-5324a6d2b739",
           "5b1a6487-7b4c-5b67-bf9a-4486febdd394",
           "fb80414e-19c4-58fe-bae7-27bc6792bf2b"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "array",
+          "stack",
+          "queue",
+          "hash-map"
+        ],
+        [
+          "linked-list",
+          "bst",
+          "heap",
+          "hash-map"
         ]
       ]
     },
@@ -102,6 +150,19 @@
           "5a67b144-40ef-5f4d-a3ab-2e8c55d8a693",
           "03cb9674-95b3-53c7-a330-8b40ab1b88a2"
         ]
+      ],
+      "lessonConcepts": [
+        [
+          "big-o",
+          "binary-search",
+          "stable-sort"
+        ],
+        [
+          "merge-sort",
+          "quicksort",
+          "memoization",
+          "two-pointers"
+        ]
       ]
     },
     {
@@ -126,6 +187,20 @@
           "0d80c616-bcc1-5e5a-a372-536ab038a469",
           "dbacd58e-4c96-5e84-b472-204c56217456",
           "03551401-7320-5bbe-95d7-5b362d4183ee"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "dynamic-array",
+          "trie",
+          "lru-cache",
+          "latency-throughput"
+        ],
+        [
+          "dijkstra",
+          "topological-sort",
+          "merge-sort",
+          "tech-debt"
         ]
       ]
     },
@@ -152,6 +227,19 @@
           "a0990289-5e0b-5506-8aba-6c2c54162319",
           "f4e011bb-4f6e-5972-b3f0-814f89c2a4d9"
         ]
+      ],
+      "lessonConcepts": [
+        [
+          "pointer",
+          "stack-heap",
+          "memory-leak"
+        ],
+        [
+          "pointer",
+          "pointer-arithmetic",
+          "dangling-pointer",
+          "cache-locality"
+        ]
       ]
     },
     {
@@ -176,6 +264,20 @@
           "648eea80-9c1f-5dec-bd7f-4089df5baebe",
           "a719519a-1c8f-55bf-b976-2a37b3103e06",
           "ef39cd4b-7c4b-54da-8e16-c7c064603d94"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "tcp-udp",
+          "dns",
+          "http-status",
+          "https-tls"
+        ],
+        [
+          "tcp-lifecycle",
+          "http-methods",
+          "osi-model",
+          "cors"
         ]
       ]
     },
@@ -202,6 +304,20 @@
           "793977cf-cbe7-5873-b311-11d61203a433",
           "1f0163d4-1cde-5ebd-86a7-f3e3a9406c6a"
         ]
+      ],
+      "lessonConcepts": [
+        [
+          "process-thread",
+          "kernel-syscall",
+          "race-condition",
+          "context-switch"
+        ],
+        [
+          "mutex-semaphore",
+          "deadlock",
+          "kernel-syscall",
+          "fork"
+        ]
       ]
     },
     {
@@ -226,6 +342,20 @@
           "d3391cb9-ed94-5a62-aafe-83e7fe1789f6",
           "2f4bf811-f366-58eb-b43a-0314539617ae",
           "d4ab3eb9-4b63-55e0-9aa7-427e023ee885"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "primary-key",
+          "sql-basics",
+          "joins",
+          "sql-nosql"
+        ],
+        [
+          "index",
+          "acid",
+          "sql-basics",
+          "sql-injection"
         ]
       ]
     },
@@ -253,6 +383,20 @@
           "680dc958-7e76-5bb9-9bc9-7239f68cba8c",
           "b1aadaf6-8d7b-5ef6-ab44-f011d3c81a9a"
         ]
+      ],
+      "lessonConcepts": [
+        [
+          "horizontal-scaling",
+          "load-balancer",
+          "caching",
+          "cdn"
+        ],
+        [
+          "cap",
+          "message-queue",
+          "rate-limiting",
+          "sharding"
+        ]
       ]
     },
     {
@@ -278,6 +422,20 @@
           "b4ba86ff-7058-5cdb-b28e-f4a3a2934470",
           "b92b093c-ee5b-5f44-9743-f34a55ca9342"
         ]
+      ],
+      "lessonConcepts": [
+        [
+          "idempotent",
+          "ci-cd",
+          "mvp",
+          "on-call"
+        ],
+        [
+          "sla-slo",
+          "nines",
+          "bikeshedding",
+          "yagni"
+        ]
       ]
     },
     {
@@ -300,6 +458,18 @@
           "809b1c67-7a90-5834-91c9-343622137cc9",
           "d99a377e-95b1-5cdd-a1a3-1193db8b9c2d",
           "9a905d53-a78b-5eba-9bc2-0d561ccb5dc7"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "struct-padding",
+          "virtual-memory",
+          "false-sharing"
+        ],
+        [
+          "thrashing",
+          "priority-inversion",
+          "atomics"
         ]
       ]
     },
@@ -324,6 +494,18 @@
           "4922ac4a-5d0e-576e-b4d6-45024c23f63c",
           "6e1a9686-7122-5764-b673-df08fddc00d6"
         ]
+      ],
+      "lessonConcepts": [
+        [
+          "http3-quic",
+          "websockets",
+          "tcp-lifecycle"
+        ],
+        [
+          "normalization",
+          "n-plus-one",
+          "isolation-levels"
+        ]
       ]
     },
     {
@@ -344,6 +526,15 @@
           "3f261882-09d5-51ad-a540-61514cb30248",
           "38a1f594-7ce1-5cf1-84d4-44d3045d7b65",
           "ff9f9863-7170-5279-a51c-07edc073f195"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "consistent-hashing",
+          "base62",
+          "idempotency-key",
+          "blast-radius",
+          "postmortem"
         ]
       ]
     },
@@ -374,6 +565,218 @@
           "53f9ee94-a0cb-5997-ac79-ef1d9e00c05b",
           "ddc2acfb-b632-5ec8-ad5a-c30ee03dc7c0",
           "8d813418-1445-5601-8ca2-01b2e8bdc0c7"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "twos-complement",
+          "union-find",
+          "master-theorem",
+          "heisenbug"
+        ],
+        [
+          "raii",
+          "atomics",
+          "kernel-bypass",
+          "thundering-herd"
+        ],
+        [
+          "mvcc",
+          "consensus",
+          "conways-law"
+        ]
+      ]
+    },
+    {
+      "id": "linux-cli",
+      "title": "Linux and the Shell",
+      "icon": "🐧",
+      "summary": "Side quest: live in the terminal. Pipes, grep, permissions and signals.",
+      "row": 1,
+      "col": 1,
+      "requires": [
+        "hello-code"
+      ],
+      "lessons": [
+        [
+          "4a2e0b2d-e530-5b81-b1d3-4042358e81f8",
+          "b0ead3c6-8eb5-5c00-9041-d1eb8bd6ed6d",
+          "3e518eb8-84d1-5e2a-a30c-587cecb93369",
+          "e505430d-32dd-5cdf-9bbe-8baa7a518614"
+        ],
+        [
+          "a9a375e4-ffdd-5f55-8086-017b29716a5a",
+          "518bfd1b-2231-5983-98af-761e3cbf0994",
+          "fe317ca0-e4d7-517d-bc46-1bb912b2906e",
+          "425b6acb-ad92-5ae1-80b4-a00e6e0b665c"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "shell-navigation",
+          "grep",
+          "pipes",
+          "sudo-root"
+        ],
+        [
+          "file-permissions",
+          "pipes",
+          "redirection",
+          "signals"
+        ]
+      ]
+    },
+    {
+      "id": "full-stack",
+      "title": "Full-Stack Web",
+      "icon": "🖥️",
+      "summary": "REST, JSON, auth and rendering: the words in every web dev job post.",
+      "row": 2,
+      "col": 1,
+      "requires": [
+        "linux-cli"
+      ],
+      "lessons": [
+        [
+          "07bf4edf-2e5f-538b-9cc5-10eb261fadf0",
+          "3a738dd1-fb59-57c6-ac64-502bbb9b26c6",
+          "411c90cf-945f-5ed4-b04c-abb42a33da7e",
+          "a1204aa0-ed3d-5f2c-82ec-e70fb3c03d16"
+        ],
+        [
+          "4cecfe27-99ee-501c-9ab8-886001772752",
+          "b0d0778f-164b-5668-b4e3-e4cfccf979ac",
+          "baa168ea-8aa3-5a4d-956f-5a55f26e7e44",
+          "aa7ba4f8-431f-570e-8890-771d3011484e"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "rest",
+          "json",
+          "authn-authz"
+        ],
+        [
+          "secrets",
+          "orm",
+          "ssr-csr",
+          "jwt"
+        ]
+      ]
+    },
+    {
+      "id": "frameworks",
+      "title": "Frameworks",
+      "icon": "⚛️",
+      "summary": "React, Node, Django and friends, and when to reach for each.",
+      "row": 3,
+      "col": 1,
+      "requires": [
+        "full-stack"
+      ],
+      "lessons": [
+        [
+          "a276ae8d-ff8c-5864-a419-2970ad2427f6",
+          "7d06b343-7f4b-5a6e-b83d-9553a8a63c80",
+          "c807e893-5515-5da0-a726-5db4f666759b",
+          "9cf4c5eb-3a80-556d-a722-65c11ab5f6e5"
+        ],
+        [
+          "932fad3f-0603-5b13-8cf7-c4075d6881a3",
+          "5c351276-b281-5605-9686-54f795a286cd",
+          "2ff5ed0e-0320-540b-980a-119d310aa7f6",
+          "03df03c3-b8fe-570d-84f2-c286a3216abb"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "framework-library",
+          "react-state",
+          "backend-frameworks",
+          "cross-platform"
+        ],
+        [
+          "meta-frameworks",
+          "mvc",
+          "node-event-loop"
+        ]
+      ]
+    },
+    {
+      "id": "distributed",
+      "title": "Distributed Systems",
+      "icon": "🕸️",
+      "summary": "Replication, quorums, clocks and failure across many machines.",
+      "row": 7,
+      "col": 1,
+      "requires": [
+        "databases"
+      ],
+      "lessons": [
+        [
+          "71c98c94-e33d-59f3-8dd1-e156c994fb94",
+          "0428a22b-4a79-580b-a3fe-b2efbbf01294",
+          "6995f988-66a8-5695-88e6-77ebcc81f88a",
+          "e03220de-84ef-50fe-828d-4e913ee622d9"
+        ],
+        [
+          "cec12d1d-3639-533a-8977-91b19f89a33a",
+          "9774dff5-6676-50a0-98fb-4569a913d602",
+          "e4a70108-3a0f-56ba-aa10-82ce8bd99140",
+          "d42ed77e-8448-5a44-824c-84cdc84b5d8b"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "replication",
+          "eventual-consistency",
+          "quorum",
+          "failure-detection"
+        ],
+        [
+          "circuit-breaker",
+          "delivery-semantics",
+          "logical-clocks",
+          "two-phase-commit"
+        ]
+      ]
+    },
+    {
+      "id": "quant-desk",
+      "title": "Quant Desk",
+      "icon": "💹",
+      "summary": "Spreads, expected value, arbitrage and Sharpe. Talk like the trading floor.",
+      "row": 10,
+      "col": -1,
+      "requires": [
+        "low-level-deep"
+      ],
+      "lessons": [
+        [
+          "0e931c35-39ab-539b-9d19-08031afd7a06",
+          "237db164-3932-5641-8a03-1756fe5c4a93",
+          "6ab1b5cc-02bc-56c2-a58e-767e8978425f",
+          "2d7a83dc-243b-506a-b2a9-7ee3b16bcbdb"
+        ],
+        [
+          "cbebb7bd-984f-571a-befa-5b47ae363977",
+          "b5c062fd-d306-5c72-a6a2-867cec144aea",
+          "b80305c4-2a38-5020-92e3-c40199d1d1e0",
+          "37daa326-2318-5497-8b7a-656439162c0f"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "bid-ask",
+          "expected-value",
+          "long-short",
+          "basis-point"
+        ],
+        [
+          "arbitrage",
+          "market-making",
+          "sharpe",
+          "options"
         ]
       ]
     }

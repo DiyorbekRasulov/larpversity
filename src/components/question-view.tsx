@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { ConceptCard } from '@/components/concept-card';
 import { colors } from '@/constants/theme';
+import { conceptForQuestion } from '@/lib/concepts';
 import { goBack } from '@/lib/nav';
 import type { LessonRunner } from '@/lib/use-lesson-runner';
 
@@ -9,7 +12,11 @@ import type { LessonRunner } from '@/lib/use-lesson-runner';
 // server's verdict and explanation.
 export function QuestionView({ runner, label }: { runner: LessonRunner; label?: string }) {
   const { question, result, response, submitting, saveError, submit, next } = runner;
+  // Which question's card is open after a correct answer (wrong answers always show it).
+  const [cardOpenFor, setCardOpenFor] = useState<string | null>(null);
   if (!question) return null;
+  const concept = conceptForQuestion(question.id);
+  const showCard = !!result && !!concept && (!result.is_correct || cardOpenFor === question.id);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
@@ -101,7 +108,19 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
               : `Not quite. Answer: ${result.correct_answer}`}
           </Text>
           <Text style={styles.explanation}>{result.explanation}</Text>
+          {/* Next stays above the card so it never lands below the fold. */}
           <Button label={runner.isLast ? 'Finish' : 'Next'} onPress={next} />
+          {showCard && concept ? (
+            <ConceptCard concept={concept} compact />
+          ) : concept ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => setCardOpenFor(question.id)}
+              style={styles.cardToggle}
+            >
+              <Text style={styles.cardToggleText}>📖 Show the {concept.term} card</Text>
+            </Pressable>
+          ) : null}
         </View>
       )}
     </ScrollView>
@@ -190,6 +209,13 @@ const styles = StyleSheet.create({
   },
   muted: {
     color: colors.muted,
+  },
+  cardToggle: {
+    paddingVertical: 8,
+  },
+  cardToggleText: {
+    color: colors.primary,
+    fontWeight: '600',
   },
   error: {
     color: colors.danger,

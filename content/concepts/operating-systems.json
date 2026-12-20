@@ -1,0 +1,75 @@
+{
+  "concepts": [
+    {
+      "id": "process-thread",
+      "term": "Process vs thread",
+      "definition": "A process is a running program with its own memory. Threads are units of execution inside a process that share its memory, which makes them cheaper but riskier.",
+      "example": "Chrome runs each tab as a separate process so one crash does not take down the others.",
+      "sayIt": "Use processes for isolation, threads when you need shared memory and cheap switching."
+    },
+    {
+      "id": "kernel-syscall",
+      "term": "Kernel and system calls",
+      "definition": "The kernel is the core of the OS: it manages the CPU, memory and devices. Programs ask it for help through system calls, which switch the CPU from user mode to kernel mode.",
+      "example": "read(), write(), open() and fork() are system calls.",
+      "sayIt": "Every syscall is a mode switch, so batch your writes instead of calling write per byte."
+    },
+    {
+      "id": "race-condition",
+      "term": "Race condition",
+      "definition": "A bug where the result depends on the timing of threads. Classic case: two threads read a counter, both add one, both write back, and one update is lost.",
+      "example": "counter++ is really load, add, store, so two threads can interleave between the steps.",
+      "sayIt": "That's a data race. Guard it with a mutex or make it an atomic."
+    },
+    {
+      "id": "context-switch",
+      "term": "Context switch",
+      "definition": "The CPU saves one task's registers and state and loads another's so they can take turns. Each switch costs time and pollutes caches.",
+      "example": "Running 10,000 threads on 8 cores means constant switching.",
+      "sayIt": "Too many threads means we're paying for context switches instead of doing work."
+    },
+    {
+      "id": "mutex-semaphore",
+      "term": "Mutex vs semaphore",
+      "definition": "A mutex lets exactly one thread into a critical section and is unlocked by its owner. A counting semaphore lets up to N threads in, which is good for limiting access to a pool.",
+      "example": "A semaphore of 10 caps a database connection pool at 10 concurrent users.",
+      "sayIt": "Use a semaphore to cap concurrency, and a mutex to protect shared state."
+    },
+    {
+      "id": "deadlock",
+      "term": "Deadlock",
+      "definition": "Threads wait on each other forever. It needs all four Coffman conditions: mutual exclusion, hold and wait, no preemption, and circular wait. Break any one to prevent it.",
+      "example": "Thread A holds lock 1 and wants lock 2; thread B holds lock 2 and wants lock 1.",
+      "sayIt": "Always grab the locks in the same global order and the circular wait goes away."
+    },
+    {
+      "id": "fork",
+      "term": "fork()",
+      "definition": "fork() clones the current process. Both the parent and the child continue from the next line, so n forks in a row create 2^n processes.",
+      "example": "Two fork() calls followed by printf(\"hi\") print hi four times.",
+      "code": "fork();\nfork();\nprintf(\"hi\\n\");  // printed 4 times",
+      "sayIt": "Remember, after fork both processes keep running the same code."
+    },
+    {
+      "id": "thrashing",
+      "term": "Thrashing",
+      "definition": "When processes need more memory than RAM holds, the OS spends most of its time swapping pages to and from disk instead of doing useful work.",
+      "example": "A laptop with too many tabs that grinds to a halt while the disk light stays on.",
+      "sayIt": "It's not CPU-bound, it's thrashing. The working set doesn't fit in RAM."
+    },
+    {
+      "id": "priority-inversion",
+      "term": "Priority inversion",
+      "definition": "A high-priority task waits for a lock held by a low-priority task, which keeps getting preempted by medium-priority work. The usual fix is priority inheritance.",
+      "example": "NASA's Mars Pathfinder kept rebooting in 1997 because of this, until engineers enabled priority inheritance remotely.",
+      "sayIt": "Sounds like priority inversion. Turn on priority inheritance for that mutex."
+    },
+    {
+      "id": "atomics",
+      "term": "Atomics and memory ordering",
+      "definition": "CPUs and compilers reorder memory operations. Atomics plus ordering rules, such as a release store paired with an acquire load, guarantee other threads see writes in the right order. volatile does not do this.",
+      "example": "Writer: data = 42; ready.store(true, release). Reader: if ready.load(acquire), it is guaranteed to see 42.",
+      "sayIt": "volatile isn't a synchronization primitive. Use an atomic with acquire-release semantics."
+    }
+  ]
+}

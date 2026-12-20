@@ -18,7 +18,8 @@
       "explanation": "Vertical scaling means a bigger machine. Horizontal scaling means more machines, which has no hard ceiling but requires the app to work across servers.",
       "tags": [
         "scaling"
-      ]
+      ],
+      "concept": "horizontal-scaling"
     },
     {
       "id": "sd-load-balancer",
@@ -35,7 +36,8 @@
       "explanation": "It improves throughput and availability. If one server dies, the load balancer stops sending it traffic.",
       "tags": [
         "load-balancing"
-      ]
+      ],
+      "concept": "load-balancer"
     },
     {
       "id": "sd-cache",
@@ -46,7 +48,8 @@
       "explanation": "Caches such as Redis or a CDN trade freshness for speed. The hard part is knowing when to invalidate stale data.",
       "tags": [
         "caching"
-      ]
+      ],
+      "concept": "caching"
     },
     {
       "id": "sd-cdn",
@@ -63,7 +66,8 @@
       "explanation": "A content delivery network copies images, scripts and videos to edge servers worldwide, which cuts latency and takes load off your origin server.",
       "tags": [
         "cdn"
-      ]
+      ],
+      "concept": "cdn"
     },
     {
       "id": "sd-cap",
@@ -81,7 +85,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "distributed-systems"
-      ]
+      ],
+      "concept": "cap"
     },
     {
       "id": "sd-message-queue",
@@ -99,7 +104,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "queues"
-      ]
+      ],
+      "concept": "message-queue"
     },
     {
       "id": "sd-rate-limiting",
@@ -117,7 +123,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "rate-limiting"
-      ]
+      ],
+      "concept": "rate-limiting"
     },
     {
       "id": "sd-sharding",
@@ -133,7 +140,8 @@
       "tags": [
         "databases",
         "scaling"
-      ]
+      ],
+      "concept": "sharding"
     },
     {
       "id": "sd-consistent-hashing",
@@ -152,7 +160,8 @@
       "tags": [
         "hashing",
         "distributed-systems"
-      ]
+      ],
+      "concept": "consistent-hashing"
     },
     {
       "id": "sd-url-shortener",
@@ -170,7 +179,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "design-problems"
-      ]
+      ],
+      "concept": "base62"
     },
     {
       "id": "sd-idempotency-key",
@@ -189,7 +199,8 @@
       "tags": [
         "payments",
         "reliability"
-      ]
+      ],
+      "concept": "idempotency-key"
     },
     {
       "id": "sd-raft",
@@ -208,7 +219,8 @@
       "tags": [
         "consensus",
         "distributed-systems"
-      ]
+      ],
+      "concept": "consensus"
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "concepts": [
+    {
+      "id": "rest",
+      "term": "REST and CRUD",
+      "definition": "REST is a style for web APIs: resources live at URLs, and HTTP methods act on them. The four basic operations are CRUD: Create (POST), Read (GET), Update (PUT/PATCH), Delete (DELETE).",
+      "example": "GET /users/7 reads a user; POST /users creates one; DELETE /users/7 removes it.",
+      "sayIt": "It's basically a CRUD app with a REST API in front. The interesting part is the data model."
+    },
+    {
+      "id": "json",
+      "term": "JSON",
+      "definition": "JavaScript Object Notation: a text format of key-value pairs and lists that almost every web API uses to send data.",
+      "example": "{\"name\": \"Ada\", \"skills\": [\"C\", \"math\"], \"admin\": false}",
+      "sayIt": "The API returns JSON, so we can just parse it and render the list.",
+      "daily": false
+    },
+    {
+      "id": "authn-authz",
+      "term": "Authentication vs authorization",
+      "definition": "Authentication (authn) proves who you are. Authorization (authz) decides what you are allowed to do.",
+      "example": "Logging in with a password is authentication. Only admins seeing the delete button is authorization.",
+      "analogy": "Authentication is showing your ID at the door; authorization is which rooms your badge opens.",
+      "sayIt": "Authn works fine. This is an authz bug: regular users can hit the admin endpoint."
+    },
+    {
+      "id": "jwt",
+      "term": "JWT (JSON Web Token)",
+      "definition": "A signed token that carries claims, like a user ID and an expiry. The server checks the signature instead of looking up a session, so any server can verify it. It is signed, not encrypted, so never put secrets in it.",
+      "example": "After login, the browser sends Authorization: Bearer eyJhbGci... on each request.",
+      "sayIt": "JWTs are signed, not encrypted. Anyone can base64-decode the payload."
+    },
+    {
+      "id": "ssr-csr",
+      "term": "SSR vs CSR",
+      "definition": "Server-side rendering builds the HTML on the server for each request, so the first paint is fast and SEO-friendly. Client-side rendering sends JavaScript that builds the page in the browser. Static generation renders at build time.",
+      "example": "A news site uses SSR so articles show instantly; a dashboard behind a login is fine as CSR.",
+      "sayIt": "For SEO we want SSR or static generation. A client-rendered SPA ships an empty div."
+    },
+    {
+      "id": "orm",
+      "term": "ORM",
+      "definition": "Object-relational mapper: a library that maps database rows to objects in your language, so you write code instead of raw SQL. Convenient, but it can hide slow queries like N+1.",
+      "example": "Prisma, SQLAlchemy, Django ORM, Hibernate. User.objects.filter(age__gt=18) becomes a SELECT.",
+      "sayIt": "The ORM's fine for CRUD, but drop to raw SQL for that report query."
+    },
+    {
+      "id": "secrets",
+      "term": "Environment variables and secrets",
+      "definition": "Config and secrets (API keys, database passwords) live in environment variables or a secret manager on the server. Anything shipped to the browser is public, so frontend code can only hold public keys.",
+      "example": "A Supabase publishable key can go in the app; the secret key must only live on a server.",
+      "sayIt": "Rotate that key now. It was committed, so assume it's compromised."
+    }
+  ]
+}

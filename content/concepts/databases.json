@@ -1,0 +1,83 @@
+{
+  "concepts": [
+    {
+      "id": "primary-key",
+      "term": "Primary key",
+      "definition": "A column, or set of columns, that uniquely identifies each row in a table. It can't be null or repeated.",
+      "example": "users.id = 42 always means exactly one user.",
+      "sayIt": "Use a surrogate primary key; emails change."
+    },
+    {
+      "id": "sql-basics",
+      "term": "SQL basics: SELECT, WHERE, GROUP BY",
+      "definition": "SELECT picks columns, WHERE filters rows, GROUP BY collapses rows into groups so you can aggregate them with SUM, COUNT or AVG.",
+      "example": "SELECT customer, SUM(amount) FROM orders GROUP BY customer totals each customer's orders.",
+      "code": "SELECT customer, SUM(amount)\nFROM orders\nWHERE amount > 0\nGROUP BY customer;",
+      "sayIt": "Push that filter into the WHERE clause so the database does the work, not the app."
+    },
+    {
+      "id": "joins",
+      "term": "Joins",
+      "definition": "Combine rows from two tables on a matching column. INNER JOIN keeps only rows that match in both; LEFT JOIN keeps every row from the left table.",
+      "example": "Join orders to users on orders.user_id = users.id to show names next to orders.",
+      "sayIt": "Make it a LEFT JOIN, or users with no orders disappear from the report."
+    },
+    {
+      "id": "sql-nosql",
+      "term": "SQL vs NoSQL",
+      "definition": "Relational (SQL) databases use tables with a fixed schema and joins. NoSQL databases (document, key-value, wide-column) trade some of that for flexible schemas and easier horizontal scaling.",
+      "example": "Postgres for orders and payments; MongoDB or DynamoDB for flexible or massive key-based data.",
+      "sayIt": "Our data is relational, so Postgres. NoSQL isn't automatically more scalable."
+    },
+    {
+      "id": "index",
+      "term": "Index",
+      "definition": "A separate data structure, usually a B-tree, that lets the database find rows without scanning the whole table. Reads get faster; writes get slower and storage grows.",
+      "example": "An index on users(email) turns a login lookup from a full scan into a few page reads.",
+      "sayIt": "That query's doing a sequential scan. Add an index on the filter column."
+    },
+    {
+      "id": "acid",
+      "term": "ACID transactions",
+      "definition": "Atomicity (all or nothing), Consistency (rules always hold), Isolation (concurrent transactions don't step on each other), Durability (committed data survives crashes).",
+      "example": "A bank transfer debits one account and credits another. Atomicity means you never get only half.",
+      "sayIt": "Wrap both writes in a transaction so it's atomic."
+    },
+    {
+      "id": "sql-injection",
+      "term": "SQL injection",
+      "definition": "An attack where user input is pasted into a SQL string and runs as code. The fix is parameterized queries (prepared statements), never string concatenation.",
+      "example": "Typing ' OR '1'='1 into a login box to make WHERE always true.",
+      "code": "# Bad\ncur.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n# Good\ncur.execute(\"SELECT * FROM users WHERE name = %s\", (name,))",
+      "sayIt": "Never concatenate user input into SQL. Use parameterized queries."
+    },
+    {
+      "id": "normalization",
+      "term": "Normalization",
+      "definition": "Organizing tables so each fact is stored once, which avoids update anomalies. Denormalizing on purpose trades that for faster reads.",
+      "example": "Store a customer's address in a customers table, not copied into every order row.",
+      "sayIt": "We can denormalize that for read speed, but then we own keeping it in sync."
+    },
+    {
+      "id": "n-plus-one",
+      "term": "N+1 query problem",
+      "definition": "Running one query to get a list, then one more query per item. 100 posts become 101 round trips. Fix it with a join or a batched IN query.",
+      "example": "An ORM loading each post's author lazily inside a loop.",
+      "sayIt": "That page is slow because of an N+1. Eager-load the authors in one query."
+    },
+    {
+      "id": "isolation-levels",
+      "term": "Isolation levels",
+      "definition": "How much concurrent transactions can see of each other: read uncommitted, read committed, repeatable read, serializable. Higher is safer but slower. Only serializable prevents phantom reads in the SQL standard.",
+      "example": "A phantom read: re-running a range query inside one transaction returns a new row someone else inserted.",
+      "sayIt": "Read committed allows that anomaly. We'd need serializable, or an explicit lock."
+    },
+    {
+      "id": "mvcc",
+      "term": "MVCC",
+      "definition": "Multi-version concurrency control: the database keeps old versions of rows, so each transaction reads a consistent snapshot. Readers don't block writers, and writers don't block readers.",
+      "example": "Postgres and MySQL InnoDB both use MVCC; vacuuming cleans up the old versions.",
+      "sayIt": "Postgres uses MVCC, so that long report won't block writes, but watch the table bloat."
+    }
+  ]
+}

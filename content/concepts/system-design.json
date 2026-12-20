@@ -1,0 +1,88 @@
+{
+  "concepts": [
+    {
+      "id": "horizontal-scaling",
+      "term": "Horizontal vs vertical scaling",
+      "definition": "Vertical scaling means a bigger machine. Horizontal scaling means more machines sharing the load, which needs stateless servers or partitioned data.",
+      "example": "Going from one server to ten behind a load balancer is horizontal.",
+      "sayIt": "Keep the service stateless so we can scale horizontally."
+    },
+    {
+      "id": "load-balancer",
+      "term": "Load balancer",
+      "definition": "Spreads incoming requests across servers (round robin, least connections, hashing) and stops sending traffic to unhealthy ones.",
+      "example": "NGINX or AWS ALB in front of a fleet of web servers.",
+      "sayIt": "Put it behind a load balancer with health checks so one bad box doesn't matter."
+    },
+    {
+      "id": "caching",
+      "term": "Caching",
+      "definition": "Store results of expensive work in fast storage (memory, Redis) so repeated requests are quick. The hard parts are invalidation and staleness.",
+      "example": "Caching a user's profile in Redis for 60 seconds instead of hitting the database on every page view.",
+      "sayIt": "There are two hard problems in computer science: cache invalidation and naming things."
+    },
+    {
+      "id": "cdn",
+      "term": "CDN",
+      "definition": "A Content Delivery Network: servers around the world that cache static files close to users, cutting latency and load on your origin.",
+      "example": "Images and JavaScript served from Cloudflare's edge in Tokyo for a user in Tokyo.",
+      "sayIt": "Put static assets on a CDN. Users in Asia shouldn't wait for a round trip to Virginia."
+    },
+    {
+      "id": "cap",
+      "term": "CAP theorem",
+      "definition": "When a network partition splits a distributed system, it must choose between consistency (every read sees the latest write) and availability (every request gets an answer).",
+      "example": "A bank picks consistency and refuses writes during a partition; a shopping cart may pick availability and merge later.",
+      "sayIt": "Partitions happen, so the real question is CP or AP when they do."
+    },
+    {
+      "id": "message-queue",
+      "term": "Message queue",
+      "definition": "A buffer between services (Kafka, SQS, RabbitMQ). Producers drop messages in, consumers process them at their own pace. That decouples the services and absorbs spikes.",
+      "example": "An upload service enqueues \"resize this image\" jobs instead of resizing during the request.",
+      "sayIt": "Put a queue in between so a traffic spike becomes a backlog, not an outage."
+    },
+    {
+      "id": "rate-limiting",
+      "term": "Rate limiting",
+      "definition": "Capping how many requests a client can make. A token bucket refills at a steady rate and allows short bursts up to the bucket size.",
+      "example": "100 requests per minute per API key, returning 429 Too Many Requests beyond that.",
+      "sayIt": "Token bucket gives us burst tolerance with a hard average rate."
+    },
+    {
+      "id": "sharding",
+      "term": "Sharding",
+      "definition": "Splitting one database's data across several machines by a shard key, so each holds part of it. A bad key creates hot shards.",
+      "example": "Users with IDs 0 to 1M on shard A, the next million on shard B.",
+      "sayIt": "Shard by user ID so a user's data lives together and we avoid cross-shard joins."
+    },
+    {
+      "id": "consistent-hashing",
+      "term": "Consistent hashing",
+      "definition": "Places servers and keys on a ring, so adding or removing a server only moves about 1/n of the keys instead of nearly all of them.",
+      "example": "Adding a 5th cache server remaps about 20% of keys, not 80%.",
+      "sayIt": "With mod-N hashing, adding a node reshuffles everything. Consistent hashing fixes that."
+    },
+    {
+      "id": "base62",
+      "term": "ID encoding (base62)",
+      "definition": "Turning a unique number into a short string using 62 characters (0-9, a-z, A-Z). Seven characters cover about 3.5 trillion IDs.",
+      "example": "A URL shortener turns database ID 125 into \"21\" and builds short.ly/21.",
+      "sayIt": "Generate a unique ID and base62 it. No collisions to check."
+    },
+    {
+      "id": "idempotency-key",
+      "term": "Idempotency key",
+      "definition": "A unique key the client sends with a request, so the server can recognize retries and return the first result instead of acting twice.",
+      "example": "Stripe's Idempotency-Key header: retrying a timed-out charge never bills the customer twice.",
+      "sayIt": "Retries are inevitable, so require an idempotency key on payments."
+    },
+    {
+      "id": "consensus",
+      "term": "Consensus (Raft, Paxos)",
+      "definition": "Algorithms that let a cluster agree on one ordered log despite failures. In Raft, a leader replicates entries, and an entry is committed once a majority has stored it.",
+      "example": "etcd and Consul use Raft. A 5-node cluster keeps working with 2 nodes down.",
+      "sayIt": "Run 3 or 5 nodes. Raft needs a majority, so an even count buys you nothing."
+    }
+  ]
+}

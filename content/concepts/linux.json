@@ -1,0 +1,57 @@
+{
+  "concepts": [
+    {
+      "id": "shell-navigation",
+      "term": "Shell navigation",
+      "definition": "The shell is a text interface to the OS. pwd prints where you are, ls lists files, cd changes directory, and ~ means your home folder.",
+      "example": "cd ~/projects/larpversity, then ls -la shows every file there, hidden ones included.",
+      "code": "pwd          # /home/you\nls -la       # list everything, with details\ncd ..        # up one level",
+      "sayIt": "Just SSH in and check the logs from the shell. It's faster than the dashboard."
+    },
+    {
+      "id": "file-permissions",
+      "term": "File permissions",
+      "definition": "Every file has read (4), write (2) and execute (1) bits for the owner, the group and everyone else. chmod 755 means owner rwx (7), group and others r-x (5).",
+      "example": "chmod +x deploy.sh makes a script runnable. chmod 600 ~/.ssh/id_rsa keeps a private key private.",
+      "code": "$ ls -l deploy.sh\n-rwxr-xr-x 1 you staff 120 deploy.sh   # 755",
+      "sayIt": "Permission denied? Check the mode bits before you reach for sudo."
+    },
+    {
+      "id": "pipes",
+      "term": "Pipes and filters",
+      "definition": "| sends one command's output into the next command's input, so small tools chain into powerful one-liners: sort, uniq, wc, head, tr, cut.",
+      "example": "cat access.log | cut -d\" \" -f1 | sort | uniq -c | sort -rn | head shows the top IP addresses.",
+      "analogy": "An assembly line where each station does one small job.",
+      "sayIt": "You don't need a script for that. It's a one-liner with a few pipes."
+    },
+    {
+      "id": "grep",
+      "term": "grep",
+      "definition": "Searches text for lines matching a pattern. -i ignores case, -r searches folders recursively, -c counts matches, -v inverts the match.",
+      "example": "grep -rn \"TODO\" src/ lists every TODO with its file and line number.",
+      "sayIt": "Grep the logs for the request ID and we'll see exactly where it failed."
+    },
+    {
+      "id": "sudo-root",
+      "term": "root and sudo",
+      "definition": "root is the all-powerful admin account. sudo runs a single command as root (or another user), after checking you're allowed to.",
+      "example": "sudo apt install nginx installs software system-wide.",
+      "sayIt": "Don't run the app as root. Give it its own user with least privilege."
+    },
+    {
+      "id": "signals",
+      "term": "Processes and signals",
+      "definition": "ps and top list running processes. kill sends a signal: SIGTERM (15) asks a process to exit cleanly, SIGKILL (9) ends it immediately and can't be caught.",
+      "example": "kill 4242 sends SIGTERM; kill -9 4242 is the last resort. Ctrl+C sends SIGINT.",
+      "sayIt": "Send SIGTERM first so it can drain connections. kill -9 is the last resort."
+    },
+    {
+      "id": "redirection",
+      "term": "Redirection and file descriptors",
+      "definition": "Every process starts with stdin (0), stdout (1) and stderr (2). > sends stdout to a file, >> appends, and 2>&1 sends stderr to wherever stdout is going.",
+      "example": "cmd > out.log 2>&1 captures both normal output and errors in one file.",
+      "code": "make > build.log 2>&1   # both streams in build.log",
+      "sayIt": "Redirect stderr too, or the errors never make it into the log file."
+    }
+  ]
+}

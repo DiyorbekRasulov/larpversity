@@ -99,3 +99,26 @@ test('a failed load offers a way back', async () => {
   expect(await screen.findByText("Couldn't load this lesson")).toBeTruthy();
   expect(screen.getByText('Back')).toBeTruthy();
 });
+
+test('a wrong answer teaches the concept card; a right one offers it', async () => {
+  // Real question id, so the bundled concept card is found.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { slugToUuid } = require('../../scripts/content-utils');
+  const real = { ...question, id: slugToUuid('algo-binary-search') };
+  mockLoadLesson.mockResolvedValue([real, { ...real }]);
+  mockRecordAttempt
+    .mockResolvedValueOnce({ ...right, is_correct: false, xp_gained: 0 })
+    .mockResolvedValueOnce(right);
+  await render(<Practice />);
+
+  await fireEvent.press(await screen.findByText('O(n)'));
+  expect(await screen.findByText('🎭 Say it like this')).toBeTruthy();
+  expect(screen.getByText('Binary search')).toBeTruthy();
+
+  await fireEvent.press(screen.getByText('Next'));
+  await fireEvent.press(await screen.findByText('O(log n)'));
+  expect(await screen.findByText('📖 Show the Binary search card')).toBeTruthy();
+  expect(screen.queryByText('🎭 Say it like this')).toBeNull();
+  await fireEvent.press(screen.getByText('📖 Show the Binary search card'));
+  expect(screen.getByText('🎭 Say it like this')).toBeTruthy();
+});

@@ -19,7 +19,8 @@
       "tags": [
         "searching",
         "big-o"
-      ]
+      ],
+      "concept": "binary-search"
     },
     {
       "id": "algo-big-o-meaning",
@@ -36,7 +37,8 @@
       "explanation": "Big-O gives an upper bound on growth rate and ignores constants. O(n) means doubling the input roughly doubles the work.",
       "tags": [
         "big-o"
-      ]
+      ],
+      "concept": "big-o"
     },
     {
       "id": "algo-nested-loops",
@@ -54,7 +56,8 @@
       "explanation": "For each of the n outer iterations, the inner loop runs n times, giving n * n operations.",
       "tags": [
         "big-o"
-      ]
+      ],
+      "concept": "big-o"
     },
     {
       "id": "algo-stable-sort",
@@ -65,7 +68,8 @@
       "explanation": "Merge sort and insertion sort are stable. Quicksort and heapsort usually are not. Stability matters when you sort by one key after another.",
       "tags": [
         "sorting"
-      ]
+      ],
+      "concept": "stable-sort"
     },
     {
       "id": "algo-merge-sort",
@@ -82,7 +86,8 @@
       "explanation": "Merge sort always splits in half (log n levels) and merges each level in O(n), so even the worst case is O(n log n). The trade-off is O(n) extra space.",
       "tags": [
         "sorting"
-      ]
+      ],
+      "concept": "merge-sort"
     },
     {
       "id": "algo-quicksort-worst",
@@ -100,7 +105,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "sorting"
-      ]
+      ],
+      "concept": "quicksort"
     },
     {
       "id": "algo-fib-memo",
@@ -118,7 +124,8 @@
       "tags": [
         "dynamic-programming",
         "recursion"
-      ]
+      ],
+      "concept": "memoization"
     },
     {
       "id": "algo-two-pointers",
@@ -137,7 +144,8 @@
       "tags": [
         "two-pointers",
         "arrays"
-      ]
+      ],
+      "concept": "two-pointers"
     },
     {
       "id": "algo-dijkstra-negative",
@@ -154,7 +162,8 @@
       "tags": [
         "graphs",
         "shortest-path"
-      ]
+      ],
+      "concept": "dijkstra"
     },
     {
       "id": "algo-topological-sort",
@@ -172,7 +181,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "graphs"
-      ]
+      ],
+      "concept": "topological-sort"
     },
     {
       "id": "algo-comparison-lower-bound",
@@ -191,7 +201,8 @@
       "tags": [
         "sorting",
         "theory"
-      ]
+      ],
+      "concept": "merge-sort"
     },
     {
       "id": "algo-master-theorem",
@@ -210,7 +221,8 @@
       "tags": [
         "recurrences",
         "theory"
-      ]
+      ],
+      "concept": "master-theorem"
     }
   ]
 }

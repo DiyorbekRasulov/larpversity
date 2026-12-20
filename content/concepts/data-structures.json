@@ -1,0 +1,84 @@
+{
+  "concepts": [
+    {
+      "id": "array",
+      "term": "Array",
+      "definition": "Elements stored side by side in one block of memory, so reading any index is O(1): the address is just start + index * size.",
+      "example": "Reading arr[500000] is as fast as reading arr[0].",
+      "sayIt": "Arrays give O(1) random access, but inserting in the middle is O(n) because everything shifts.",
+      "daily": false
+    },
+    {
+      "id": "dynamic-array",
+      "term": "Dynamic array and amortized cost",
+      "definition": "A resizable array (Python list, C++ vector, Java ArrayList). When full, it allocates a bigger block (often 1.5x to 2x) and copies everything over. Because the growth is geometric, copies get rarer as it grows, so append averages O(1): amortized constant time.",
+      "example": "With doubling, a million appends trigger only about 20 resizes. CPython grows lists by about 1.125x, Java ArrayList by 1.5x.",
+      "sayIt": "Append is amortized O(1). One push is slow now and then, but the average is constant."
+    },
+    {
+      "id": "stack",
+      "term": "Stack",
+      "definition": "A last-in, first-out (LIFO) collection: push adds to the top, pop removes from the top.",
+      "example": "The undo button, the browser back button, and the call stack that tracks function calls.",
+      "analogy": "A stack of plates: you take the one you put on last.",
+      "sayIt": "Use a stack. Matching brackets is the textbook LIFO problem."
+    },
+    {
+      "id": "queue",
+      "term": "Queue",
+      "definition": "A first-in, first-out (FIFO) collection: add at the back, remove from the front. Breadth-first search uses one to visit nodes level by level.",
+      "example": "A printer queue, a task queue of background jobs, or BFS through a social graph.",
+      "analogy": "A line at a coffee shop.",
+      "sayIt": "BFS is just a queue. Push the neighbors, pop the oldest."
+    },
+    {
+      "id": "hash-map",
+      "term": "Hash map",
+      "definition": "Stores key-value pairs. A hash function turns each key into a bucket index, so lookups average O(1). Two keys landing in the same bucket is a collision, handled by chaining or probing.",
+      "example": "Python dict, JavaScript Map, Java HashMap. counts['apple'] += 1 is O(1) on average.",
+      "sayIt": "Throw it in a hash map and the lookup goes from O(n) to O(1)."
+    },
+    {
+      "id": "linked-list",
+      "term": "Linked list",
+      "definition": "Nodes that each hold a value and a pointer to the next node. Inserting at the head is O(1), but reaching the i-th item is O(n).",
+      "example": "Adding to the front just points a new node at the old head.",
+      "sayIt": "A linked list wins on inserts but kills cache locality, so measure first."
+    },
+    {
+      "id": "bst",
+      "term": "Binary search tree (BST)",
+      "definition": "A tree where each node's left subtree holds smaller values and the right subtree holds larger ones. Balanced, lookups are O(log n); unbalanced, it can degrade to O(n).",
+      "example": "Insert 5, 3, 8: 3 goes left of 5, 8 goes right.",
+      "sayIt": "Use a balanced BST, like a red-black tree, if you need sorted order plus log n lookups."
+    },
+    {
+      "id": "heap",
+      "term": "Heap (priority queue)",
+      "definition": "A tree where every parent is less than or equal to (min-heap) or greater than or equal to (max-heap) its children. Peeking at the top is O(1); inserting or removing the top is O(log n).",
+      "example": "Python's heapq, used for task schedulers, Dijkstra's algorithm, and finding the top K items.",
+      "sayIt": "Top K? Keep a min-heap of size K. That's O(n log K)."
+    },
+    {
+      "id": "trie",
+      "term": "Trie (prefix tree)",
+      "definition": "A tree where each edge is a character, so all words that share a prefix share a path. Prefix search takes time proportional to the prefix length.",
+      "example": "Autocomplete: typing \"ca\" walks two edges and lists everything below, like \"cat\" and \"car\".",
+      "sayIt": "For autocomplete I'd reach for a trie, not a hash map."
+    },
+    {
+      "id": "lru-cache",
+      "term": "LRU cache",
+      "definition": "A fixed-size cache that evicts the Least Recently Used item when full. A hash map plus a doubly linked list gives O(1) get and put.",
+      "example": "The map finds a node instantly; the list keeps usage order, so you move nodes to the front and evict from the back.",
+      "sayIt": "Classic LRU: hash map for lookup, doubly linked list for recency, both O(1)."
+    },
+    {
+      "id": "union-find",
+      "term": "Union-find (disjoint set)",
+      "definition": "Tracks which items are in the same group. With path compression and union by rank, each operation is nearly O(1): O(α(n)), where α is the inverse Ackermann function.",
+      "example": "Kruskal's minimum spanning tree, and counting connected components or friend circles.",
+      "sayIt": "That's union-find. With path compression it's basically constant time."
+    }
+  ]
+}

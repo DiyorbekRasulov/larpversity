@@ -4,7 +4,7 @@ import path from 'path';
 import appPath from '@/constants/path.generated.json';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { buildPathForApp } = require('../../scripts/content-utils');
+const { buildPathForApp, loadContent } = require('../../scripts/content-utils');
 
 type PathNode = { id: string; row: number; col: number; requires: string[]; lessons: string[][] };
 
@@ -57,5 +57,41 @@ test('columns are left, center or right and lessons are short', () => {
 });
 
 test('the app copy of the path is up to date (run npm run seed)', () => {
-  expect(appPath).toEqual(buildPathForApp(learningPath));
+  expect(appPath).toEqual(buildPathForApp(learningPath, loadContent(root).conceptOfQuestion));
+});
+
+test('every lesson teaches at least one concept card', () => {
+  for (const node of appPath.nodes) {
+    expect(node.lessonConcepts).toHaveLength(node.lessons.length);
+    for (const concepts of node.lessonConcepts) expect(concepts.length).toBeGreaterThan(0);
+  }
+});
+
+// Completions are stored per (node, lesson index), so changing an existing
+// node's lesson count or prerequisites would silently re-lock or un-finish
+// nodes for people who already started. New nodes are fine.
+const SHIPPED_NODES: Record<string, { requires: string[]; lessons: number }> = {
+  'hello-code': { requires: [], lessons: 2 },
+  fundamentals: { requires: ['hello-code'], lessons: 3 },
+  'data-structures': { requires: ['fundamentals'], lessons: 2 },
+  'big-o': { requires: ['data-structures'], lessons: 2 },
+  'dsa-deep-dive': { requires: ['big-o'], lessons: 2 },
+  memory: { requires: ['dsa-deep-dive'], lessons: 2 },
+  networking: { requires: ['dsa-deep-dive'], lessons: 2 },
+  'os-threads': { requires: ['memory'], lessons: 2 },
+  databases: { requires: ['networking'], lessons: 2 },
+  'system-design': { requires: ['os-threads', 'databases'], lessons: 2 },
+  'team-talk': { requires: ['system-design'], lessons: 2 },
+  'low-level-deep': { requires: ['team-talk'], lessons: 2 },
+  'backend-deep': { requires: ['team-talk'], lessons: 2 },
+  scale: { requires: ['low-level-deep', 'backend-deep'], lessons: 1 },
+  'master-gauntlet': { requires: ['scale'], lessons: 3 },
+};
+
+test('nodes that already shipped keep their prerequisites and lesson count', () => {
+  for (const [id, shipped] of Object.entries(SHIPPED_NODES)) {
+    const node = byId.get(id);
+    expect(node).toBeDefined();
+    expect({ requires: node!.requires, lessons: node!.lessons.length }).toEqual(shipped);
+  }
 });

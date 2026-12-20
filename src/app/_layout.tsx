@@ -46,6 +46,7 @@ function RootNavigator() {
         <Stack.Screen name="practice/[track]" />
         <Stack.Screen name="lesson/[node]/[index]" />
         <Stack.Screen name="edit-profile" />
+        <Stack.Screen name="library" />
       </Stack.Protected>
       <Stack.Protected guard={signedIn && !onboarded}>
         <Stack.Screen name="onboarding" />

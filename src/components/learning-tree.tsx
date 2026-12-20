@@ -11,7 +11,8 @@ const TOP_PADDING = 32;
 const LABEL_HEIGHT = 62;
 
 // Horizontal position of a column, as a percentage of the tree's width.
-const colX = (col: number) => 50 + col * 28;
+// Wide enough that two-line labels in side-by-side columns never touch.
+const colX = (col: number) => 50 + col * 32;
 
 type Props = {
   progress: NodeProgress[];
@@ -163,8 +164,8 @@ const styles = StyleSheet.create({
   },
   nodeWrap: {
     position: 'absolute',
-    width: 120,
-    marginLeft: -60,
+    width: 110,
+    marginLeft: -55,
     alignItems: 'center',
   },
   startBubble: {

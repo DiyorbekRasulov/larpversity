@@ -1,0 +1,146 @@
+{
+  "name": "Linux and the Command Line",
+  "description": "Navigate, pipe, grep and kill like you have lived in a terminal for years.",
+  "sortOrder": 9,
+  "questions": [
+    {
+      "id": "linux-pwd",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "Which command prints the full path of the directory you are currently in? (3 letters)",
+      "answer": "pwd",
+      "explanation": "pwd stands for print working directory. Pair it with ls to see what is there and cd to move.",
+      "tags": [
+        "shell"
+      ],
+      "concept": "shell-navigation"
+    },
+    {
+      "id": "linux-grep",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "Which command searches the contents of files for lines matching a pattern?",
+      "choices": [
+        "grep",
+        "find",
+        "cat",
+        "touch"
+      ],
+      "answer": "grep",
+      "explanation": "grep (global regular expression print) prints matching lines. find searches for files by name or attributes, not contents.",
+      "tags": [
+        "grep"
+      ],
+      "concept": "grep"
+    },
+    {
+      "id": "linux-pipe-sort",
+      "difficulty": "beginner",
+      "kind": "code_output",
+      "prompt": "What does this command print?",
+      "code": "echo \"b a c\" | tr \" \" \"\\n\" | sort | head -1",
+      "choices": [
+        "a",
+        "b",
+        "c",
+        "b a c"
+      ],
+      "answer": "a",
+      "explanation": "tr turns spaces into newlines, sort orders the lines alphabetically, and head -1 keeps only the first: a.",
+      "tags": [
+        "pipes"
+      ],
+      "concept": "pipes"
+    },
+    {
+      "id": "linux-sudo",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does sudo do?",
+      "choices": [
+        "Runs a command with another user's privileges, usually root's",
+        "Switches the shell to a faster mode",
+        "Deletes a file permanently",
+        "Shows system information"
+      ],
+      "answer": "Runs a command with another user's privileges, usually root's",
+      "explanation": "sudo means \"superuser do\". It checks /etc/sudoers to decide whether you are allowed, then runs that one command as root.",
+      "tags": [
+        "permissions"
+      ],
+      "concept": "sudo-root"
+    },
+    {
+      "id": "linux-chmod",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "After chmod 754 script.sh, what can the group do with the file?",
+      "choices": [
+        "Read and execute it",
+        "Read, write and execute it",
+        "Only read it",
+        "Nothing"
+      ],
+      "answer": "Read and execute it",
+      "explanation": "Each digit is owner, group, others. 5 = 4 (read) + 1 (execute), so the group can read and execute it but not write.",
+      "tags": [
+        "permissions"
+      ],
+      "concept": "file-permissions"
+    },
+    {
+      "id": "linux-wc",
+      "difficulty": "intermediate",
+      "kind": "code_output",
+      "prompt": "What does this command print?",
+      "code": "printf 'a\\nb\\nc\\n' | wc -l",
+      "choices": [
+        "3",
+        "1",
+        "6",
+        "a b c"
+      ],
+      "answer": "3",
+      "explanation": "printf writes three lines, and wc -l counts newline characters, so it prints 3.",
+      "tags": [
+        "pipes"
+      ],
+      "concept": "pipes"
+    },
+    {
+      "id": "linux-redirect",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "In bash, what does 2>&1 at the end of a command do?",
+      "choices": [
+        "Sends stderr to wherever stdout is going",
+        "Runs the command twice",
+        "Runs the command in the background",
+        "Discards all output"
+      ],
+      "answer": "Sends stderr to wherever stdout is going",
+      "explanation": "File descriptor 2 is stderr and 1 is stdout. 2>&1 makes fd 2 point wherever fd 1 points right now, so order matters: cmd > log 2>&1 puts both in the log, but cmd 2>&1 > log leaves errors on the terminal.",
+      "tags": [
+        "shell"
+      ],
+      "concept": "redirection"
+    },
+    {
+      "id": "linux-sigkill",
+      "difficulty": "advanced",
+      "kind": "true_false",
+      "prompt": "A process can catch SIGKILL (kill -9) and run cleanup code before exiting.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "explanation": "SIGKILL and SIGSTOP can't be caught, blocked or ignored. That is why you send SIGTERM first: it can be handled so the program shuts down cleanly.",
+      "tags": [
+        "signals",
+        "processes"
+      ],
+      "concept": "signals"
+    }
+  ]
+}

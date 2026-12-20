@@ -18,7 +18,8 @@
       "explanation": "A variable gives a name to a value so your code can read or change it later.",
       "tags": [
         "variables"
-      ]
+      ],
+      "concept": "variable"
     },
     {
       "id": "fund-compiled-vs-interpreted",
@@ -36,7 +37,8 @@
       "tags": [
         "compilers",
         "languages"
-      ]
+      ],
+      "concept": "compiled-interpreted"
     },
     {
       "id": "fund-integer-division",
@@ -55,7 +57,8 @@
       "tags": [
         "python",
         "operators"
-      ]
+      ],
+      "concept": "integer-division"
     },
     {
       "id": "fund-boolean",
@@ -66,7 +69,8 @@
       "explanation": "Booleans are named after George Boole and drive every if statement and loop condition.",
       "tags": [
         "types"
-      ]
+      ],
+      "concept": "data-types"
     },
     {
       "id": "fund-pass-by-reference",
@@ -85,7 +89,8 @@
       "tags": [
         "python",
         "mutability"
-      ]
+      ],
+      "concept": "references"
     },
     {
       "id": "fund-short-circuit",
@@ -100,7 +105,8 @@
       "explanation": "This is called short-circuit evaluation. Since false && anything is false, the right side is skipped, which is why `ptr && ptr->value` is safe in C.",
       "tags": [
         "operators"
-      ]
+      ],
+      "concept": "short-circuit"
     },
     {
       "id": "fund-recursion-base-case",
@@ -117,7 +123,8 @@
       "explanation": "Each call adds a stack frame. Without a base case the frames pile up until the program hits a stack overflow, or a RecursionError in Python.",
       "tags": [
         "recursion"
-      ]
+      ],
+      "concept": "recursion"
     },
     {
       "id": "fund-static-typing",
@@ -128,7 +135,8 @@
       "explanation": "Static typing (Java, C++, TypeScript, Rust) catches type errors before the program runs. Dynamic typing (Python, JavaScript) checks them while it runs.",
       "tags": [
         "types"
-      ]
+      ],
+      "concept": "static-dynamic-typing"
     },
     {
       "id": "fund-float-equality",
@@ -147,7 +155,8 @@
       "interviewStyle": "quant",
       "tags": [
         "floating-point"
-      ]
+      ],
+      "concept": "floating-point"
     },
     {
       "id": "fund-closure",
@@ -167,7 +176,8 @@
       "tags": [
         "python",
         "closures"
-      ]
+      ],
+      "concept": "closures"
     },
     {
       "id": "fund-twos-complement",
@@ -186,7 +196,8 @@
       "tags": [
         "binary",
         "integers"
-      ]
+      ],
+      "concept": "twos-complement"
     },
     {
       "id": "fund-integer-overflow",
@@ -206,7 +217,8 @@
         "c",
         "integers",
         "undefined-behavior"
-      ]
+      ],
+      "concept": "twos-complement"
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "concepts": [
+    {
+      "id": "bid-ask",
+      "term": "Bid, ask and spread",
+      "definition": "The bid is the highest price someone will pay; the ask (offer) is the lowest price someone will sell for. The spread is ask minus bid, and it is the cost of trading right now.",
+      "example": "Bid 49.98, ask 50.01: buying and instantly selling loses the 0.03 spread.",
+      "sayIt": "The spread's wide on that name, so cross it carefully or work the order."
+    },
+    {
+      "id": "market-making",
+      "term": "Market making",
+      "definition": "A market maker continuously quotes both a bid and an ask, earning the spread while providing liquidity, and manages the inventory risk that builds up.",
+      "example": "Quoting 99.98 / 100.02 thousands of times a second and staying close to flat.",
+      "sayIt": "We're not betting on direction. We make markets and earn the spread."
+    },
+    {
+      "id": "expected-value",
+      "term": "Expected value",
+      "definition": "The probability-weighted average outcome: the sum of each outcome times its probability. Quant interviews use it constantly for games and bets.",
+      "example": "A fair coin that pays $10 on heads and $0 on tails: 0.5 × 10 + 0.5 × 0 = $5.",
+      "code": "EV = sum(p_i * x_i)\n   = 0.5 * 10 + 0.5 * 0 = 5",
+      "sayIt": "Positive EV, small edge. Size it right and take the bet over and over."
+    },
+    {
+      "id": "arbitrage",
+      "term": "Arbitrage",
+      "definition": "Profiting from the same asset priced differently in two places by buying the cheap one and selling the expensive one at the same time. Pure arbitrage is risk-free, so it disappears fast.",
+      "example": "A stock trades at 50.00 in New York and the equivalent of 50.10 in London.",
+      "sayIt": "That's not arb if there's execution risk. It's a spread trade."
+    },
+    {
+      "id": "basis-point",
+      "term": "Basis point",
+      "definition": "One hundredth of a percent: 1 bp = 0.01% = 0.0001. Used for interest rates, fees and returns.",
+      "example": "The Fed raising rates by 25 bps means a 0.25 percentage point increase.",
+      "sayIt": "We're talking a couple of bips of edge per trade, so fees matter."
+    },
+    {
+      "id": "sharpe",
+      "term": "Sharpe ratio",
+      "definition": "Risk-adjusted return: (portfolio return minus the risk-free rate) divided by the volatility of returns. Higher means more return per unit of risk.",
+      "example": "A 15% return with 8% volatility and a 3% risk-free rate gives a Sharpe of (15 - 3) / 8 = 1.5.",
+      "sayIt": "The returns look great, but what's the Sharpe? High returns with huge vol aren't impressive."
+    },
+    {
+      "id": "long-short",
+      "term": "Long and short",
+      "definition": "Long means you own the asset and profit if it rises. Short means you sold something you borrowed and profit if it falls, with theoretically unlimited loss.",
+      "example": "Short 100 shares at $50, buy back at $40: profit $1,000 before borrowing costs.",
+      "sayIt": "We're long the stock and short the index, so we're betting on the company, not the market."
+    },
+    {
+      "id": "options",
+      "term": "Options (calls and puts)",
+      "definition": "A call gives the right, not the obligation, to buy at the strike price by expiry (American style) or at expiry (European style). A put gives the right to sell. The buyer pays a premium; the most they can lose is that premium.",
+      "example": "A put with a $50 strike when the stock is at $42: you can sell at 50 something worth 42, so it is worth $8.",
+      "sayIt": "Buy puts as insurance: you pay the premium to cap the downside."
+    }
+  ]
+}

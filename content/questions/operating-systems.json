@@ -19,7 +19,8 @@
       "tags": [
         "processes",
         "threads"
-      ]
+      ],
+      "concept": "process-thread"
     },
     {
       "id": "os-kernel",
@@ -30,7 +31,8 @@
       "explanation": "The kernel runs in privileged mode. Programs ask it to do things, like open files or allocate memory, through system calls.",
       "tags": [
         "kernel"
-      ]
+      ],
+      "concept": "kernel-syscall"
     },
     {
       "id": "os-race-condition",
@@ -47,7 +49,8 @@
       "explanation": "For example, two threads doing count++ at the same time can both read the old value, so one increment is lost. Locks or atomic operations prevent it.",
       "tags": [
         "concurrency"
-      ]
+      ],
+      "concept": "race-condition"
     },
     {
       "id": "os-context-switch",
@@ -64,7 +67,8 @@
       "explanation": "The OS saves registers and the program counter of the running task and restores another task's. It is what makes multitasking possible, but each switch costs time.",
       "tags": [
         "scheduling"
-      ]
+      ],
+      "concept": "context-switch"
     },
     {
       "id": "os-mutex-vs-semaphore",
@@ -82,7 +86,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "synchronization"
-      ]
+      ],
+      "concept": "mutex-semaphore"
     },
     {
       "id": "os-deadlock-conditions",
@@ -100,7 +105,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "deadlock"
-      ]
+      ],
+      "concept": "deadlock"
     },
     {
       "id": "os-system-call",
@@ -116,7 +122,8 @@
       "tags": [
         "kernel",
         "syscalls"
-      ]
+      ],
+      "concept": "kernel-syscall"
     },
     {
       "id": "os-fork-output",
@@ -136,7 +143,8 @@
       "tags": [
         "fork",
         "processes"
-      ]
+      ],
+      "concept": "fork"
     },
     {
       "id": "os-thrashing",
@@ -147,7 +155,8 @@
       "explanation": "Thrashing happens when the combined working sets of running processes exceed physical RAM. The fix is to run fewer processes at once or add memory.",
       "tags": [
         "virtual-memory"
-      ]
+      ],
+      "concept": "thrashing"
     },
     {
       "id": "os-priority-inversion",
@@ -165,7 +174,8 @@
       "tags": [
         "scheduling",
         "synchronization"
-      ]
+      ],
+      "concept": "priority-inversion"
     },
     {
       "id": "os-volatile",
@@ -183,7 +193,8 @@
         "c",
         "cpp",
         "concurrency"
-      ]
+      ],
+      "concept": "atomics"
     },
     {
       "id": "os-memory-order",
@@ -203,7 +214,8 @@
         "cpp",
         "atomics",
         "lock-free"
-      ]
+      ],
+      "concept": "atomics"
     }
   ]
 }

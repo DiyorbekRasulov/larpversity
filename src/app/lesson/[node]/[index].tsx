@@ -4,8 +4,10 @@ import { StyleSheet, Text } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Centered, Loading } from '@/components/centered';
+import { LearnCards } from '@/components/learn-cards';
 import { QuestionView } from '@/components/question-view';
 import { colors } from '@/constants/theme';
+import { conceptsByIds } from '@/lib/concepts';
 import { goBack } from '@/lib/nav';
 import {
   completeLesson,
@@ -52,6 +54,7 @@ function LessonScreen({ node, lessonIndex }: { node: PathNode; lessonIndex: numb
   const [completion, setCompletion] = useState<CompleteLessonResult | null>(null);
   const [completeError, setCompleteError] = useState<string | null>(null);
   const [completing, setCompleting] = useState(false);
+  const [phase, setPhase] = useState<'learn' | 'quiz'>('learn');
   const completingRef = useRef(false);
   const runner = useLessonRunner(questions ?? []);
 
@@ -171,7 +174,14 @@ function LessonScreen({ node, lessonIndex }: { node: PathNode; lessonIndex: numb
     );
   }
 
-  return <QuestionView runner={runner} label={`${node.title} ${lessonIndex + 1}/${node.lessons.length}`} />;
+  const label = `${node.title} ${lessonIndex + 1}/${node.lessons.length}`;
+  const concepts = conceptsByIds(node.lessonConcepts[lessonIndex] ?? []);
+  if (phase === 'learn' && concepts.length > 0) {
+    const doneBefore = completions.some((c) => c.node_id === node.id && c.lesson_index === lessonIndex);
+    return <LearnCards concepts={concepts} label={label} canSkip={doneBefore} onDone={() => setPhase('quiz')} />;
+  }
+
+  return <QuestionView runner={runner} label={label} />;
 }
 
 const styles = StyleSheet.create({

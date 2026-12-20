@@ -1,0 +1,147 @@
+{
+  "name": "Frameworks",
+  "description": "React, Node, Django, Spring and friends: what each one is for and how to talk about them.",
+  "sortOrder": 11,
+  "questions": [
+    {
+      "id": "fw-library",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What is the usual difference between a framework and a library?",
+      "choices": [
+        "A framework calls your code; you call a library",
+        "A library is always bigger",
+        "Frameworks only exist for Python",
+        "There is no difference"
+      ],
+      "answer": "A framework calls your code; you call a library",
+      "explanation": "This is inversion of control. A framework sets the structure and decides when your code runs, such as when a request arrives.",
+      "tags": [
+        "architecture"
+      ],
+      "concept": "framework-library"
+    },
+    {
+      "id": "fw-usestate",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "In React, which hook stores a value in a component and re-renders it when the value changes? (8 characters)",
+      "answer": "useState",
+      "explanation": "const [value, setValue] = useState(initial). Calling setValue schedules a re-render with the new value.",
+      "tags": [
+        "react"
+      ],
+      "concept": "react-state"
+    },
+    {
+      "id": "fw-python-framework",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "Which of these is a Python web framework?",
+      "choices": [
+        "Django",
+        "Spring Boot",
+        "Express",
+        "Ruby on Rails"
+      ],
+      "answer": "Django",
+      "explanation": "Django and FastAPI are Python. Spring Boot is Java, Express is Node.js, and Rails is Ruby.",
+      "tags": [
+        "backend"
+      ],
+      "concept": "backend-frameworks"
+    },
+    {
+      "id": "fw-react-native",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does React Native let you do?",
+      "choices": [
+        "Build native iOS and Android apps with React and JavaScript",
+        "Run React inside a database",
+        "Compile Python to mobile apps",
+        "Speed up CSS animations"
+      ],
+      "answer": "Build native iOS and Android apps with React and JavaScript",
+      "explanation": "React Native renders real native UI components, not a web page in a wrapper. Expo adds tooling and libraries on top.",
+      "tags": [
+        "mobile"
+      ],
+      "concept": "cross-platform"
+    },
+    {
+      "id": "fw-nextjs",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What does Next.js add on top of React?",
+      "choices": [
+        "Routing, server rendering and build tooling",
+        "A new programming language",
+        "A database",
+        "A CSS replacement"
+      ],
+      "answer": "Routing, server rendering and build tooling",
+      "explanation": "React only handles UI components. Next.js adds file-based routing, server-side and static rendering, API routes, and bundling.",
+      "tags": [
+        "react",
+        "rendering"
+      ],
+      "concept": "meta-frameworks"
+    },
+    {
+      "id": "fw-mvc",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "In MVC, which part receives user input and coordinates the model and the view?",
+      "choices": [
+        "The controller",
+        "The model",
+        "The view",
+        "The router"
+      ],
+      "answer": "The controller",
+      "explanation": "The model holds data and rules, the view displays it, and the controller handles requests and connects them.",
+      "tags": [
+        "architecture"
+      ],
+      "concept": "mvc"
+    },
+    {
+      "id": "fw-node-loop",
+      "difficulty": "intermediate",
+      "kind": "true_false",
+      "prompt": "Node.js can serve many concurrent connections on a single thread because I/O like database calls does not block the event loop.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "While one request waits on I/O, the event loop runs others. That is also why a long CPU-bound loop freezes every request.",
+      "tags": [
+        "node",
+        "concurrency"
+      ],
+      "concept": "node-event-loop"
+    },
+    {
+      "id": "fw-node-cpu",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "An Express server becomes unresponsive for everyone while one request resizes a large image in JavaScript. Why?",
+      "choices": [
+        "The CPU-heavy work blocks the single event loop thread",
+        "Express limits servers to one request at a time",
+        "Images must be resized in the browser",
+        "The database is locked"
+      ],
+      "answer": "The CPU-heavy work blocks the single event loop thread",
+      "explanation": "Node runs your JavaScript on one thread. CPU-bound work holds it, so no other callbacks run. Move it to a worker thread, a queue, or another service.",
+      "interviewStyle": "startup",
+      "tags": [
+        "node",
+        "performance"
+      ],
+      "concept": "node-event-loop"
+    }
+  ]
+}

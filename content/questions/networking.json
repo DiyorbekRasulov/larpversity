@@ -19,7 +19,8 @@
       "tags": [
         "tcp",
         "udp"
-      ]
+      ],
+      "concept": "tcp-udp"
     },
     {
       "id": "net-dns",
@@ -36,7 +37,8 @@
       "explanation": "DNS is the internet's phone book. Your computer asks a resolver for the IP address of example.com, and it gets cached at several levels.",
       "tags": [
         "dns"
-      ]
+      ],
+      "concept": "dns"
     },
     {
       "id": "net-http-404",
@@ -47,7 +49,8 @@
       "explanation": "4xx codes mean the client made an error (404 Not Found, 401 Unauthorized, 403 Forbidden). 5xx codes mean the server failed.",
       "tags": [
         "http"
-      ]
+      ],
+      "concept": "http-status"
     },
     {
       "id": "net-https",
@@ -65,7 +68,8 @@
       "tags": [
         "http",
         "tls"
-      ]
+      ],
+      "concept": "https-tls"
     },
     {
       "id": "net-tcp-handshake",
@@ -83,7 +87,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "tcp"
-      ]
+      ],
+      "concept": "tcp-lifecycle"
     },
     {
       "id": "net-get-idempotent",
@@ -100,7 +105,8 @@
       "tags": [
         "http",
         "apis"
-      ]
+      ],
+      "concept": "http-methods"
     },
     {
       "id": "net-osi-layer",
@@ -117,7 +123,8 @@
       "explanation": "Layer 3 (IP) handles routing between networks. Layer 4 (TCP and UDP) handles end-to-end transport, and layer 7 holds application protocols like HTTP.",
       "tags": [
         "osi"
-      ]
+      ],
+      "concept": "osi-model"
     },
     {
       "id": "net-cors",
@@ -135,7 +142,8 @@
       "tags": [
         "http",
         "security"
-      ]
+      ],
+      "concept": "cors"
     },
     {
       "id": "net-head-of-line",
@@ -154,7 +162,8 @@
       "tags": [
         "http",
         "quic"
-      ]
+      ],
+      "concept": "http3-quic"
     },
     {
       "id": "net-websocket",
@@ -172,7 +181,8 @@
       "tags": [
         "websockets",
         "real-time"
-      ]
+      ],
+      "concept": "websockets"
     },
     {
       "id": "net-tcp-time-wait",
@@ -184,7 +194,8 @@
       "interviewStyle": "quant",
       "tags": [
         "tcp"
-      ]
+      ],
+      "concept": "tcp-lifecycle"
     },
     {
       "id": "net-kernel-bypass",
@@ -203,7 +214,8 @@
       "tags": [
         "latency",
         "hft"
-      ]
+      ],
+      "concept": "kernel-bypass"
     }
   ]
 }

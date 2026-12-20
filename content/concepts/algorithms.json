@@ -1,0 +1,75 @@
+{
+  "concepts": [
+    {
+      "id": "big-o",
+      "term": "Big-O notation",
+      "definition": "Describes how running time or memory grows as the input grows, ignoring constants. Common classes, fastest first: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n).",
+      "example": "One loop over n items is O(n). A loop inside a loop over the same items is O(n^2).",
+      "sayIt": "That nested loop is O(n squared). With a hash set we can get it to O(n)."
+    },
+    {
+      "id": "binary-search",
+      "term": "Binary search",
+      "definition": "Find a value in a sorted array by checking the middle and throwing away half each step. O(log n): a billion items take about 30 steps.",
+      "example": "Guessing a number from 1 to 100 by always guessing the middle.",
+      "sayIt": "The input's sorted, so binary search gets us log n instead of a linear scan."
+    },
+    {
+      "id": "stable-sort",
+      "term": "Stable sort",
+      "definition": "A sort that keeps equal elements in their original relative order. Merge sort and Timsort (Python's sort) are stable; quicksort and heapsort usually are not.",
+      "example": "Sort people by name, then stably by age: people of the same age stay alphabetical.",
+      "sayIt": "Python's sort is stable, so we can sort by the secondary key first, then the primary."
+    },
+    {
+      "id": "merge-sort",
+      "term": "Merge sort and the sorting lower bound",
+      "definition": "Split in half, sort each half, merge. Always O(n log n). No comparison-based sort can beat Ω(n log n) comparisons in the worst case; only non-comparison sorts like counting sort can.",
+      "example": "Sorting 8 items: 3 levels of splitting, n work to merge at each level.",
+      "sayIt": "You can't beat n log n with comparisons. If you need faster, it has to be something like radix sort."
+    },
+    {
+      "id": "quicksort",
+      "term": "Quicksort",
+      "definition": "Pick a pivot, put smaller items left and larger right, recurse. Averages O(n log n) and is fast in practice, but degrades to O(n^2) when the pivot is always the smallest or largest item, as with a naive pivot on sorted input.",
+      "example": "Picking the first element as the pivot on an already-sorted array.",
+      "sayIt": "Randomize the pivot so adversarial input can't push quicksort to n squared."
+    },
+    {
+      "id": "memoization",
+      "term": "Memoization and dynamic programming",
+      "definition": "Cache the result of each subproblem so it is computed once. Problems with overlapping subproblems drop from exponential time to polynomial.",
+      "example": "Naive Fibonacci recomputes fib(3) many times: O(2^n). With a cache it is O(n).",
+      "code": "from functools import cache\n\n@cache\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)",
+      "sayIt": "It's overlapping subproblems, so memoize it and it becomes linear."
+    },
+    {
+      "id": "two-pointers",
+      "term": "Two pointers",
+      "definition": "Walk two indexes through an array, often from both ends toward the middle, to solve in O(n) what looks like O(n^2).",
+      "example": "In a sorted array, find two numbers that sum to a target: if the sum is too small move the left pointer right, if too big move the right pointer left.",
+      "sayIt": "Since it's sorted, two pointers gets us O(n) with O(1) extra space."
+    },
+    {
+      "id": "dijkstra",
+      "term": "Dijkstra's algorithm",
+      "definition": "Finds shortest paths from one node in a graph with non-negative edge weights, using a priority queue. O((V + E) log V). With negative weights it can give wrong answers; use Bellman-Ford instead.",
+      "example": "Google Maps-style routing on a road network.",
+      "sayIt": "Negative edges break Dijkstra's greedy assumption, so that needs Bellman-Ford."
+    },
+    {
+      "id": "topological-sort",
+      "term": "Topological sort",
+      "definition": "Orders the nodes of a directed graph so every edge points forward. Only possible when the graph has no cycles: a directed acyclic graph (DAG).",
+      "example": "Course prerequisites, build systems compiling dependencies first, and spreadsheet recalculation.",
+      "sayIt": "It's a dependency graph, so topo sort it. If you can't, there's a cycle."
+    },
+    {
+      "id": "master-theorem",
+      "term": "Master theorem",
+      "definition": "A shortcut for solving divide-and-conquer recurrences of the form T(n) = aT(n/b) + f(n).",
+      "example": "Merge sort: T(n) = 2T(n/2) + O(n) solves to O(n log n). Binary search: T(n) = T(n/2) + O(1) solves to O(log n).",
+      "sayIt": "By the master theorem that recurrence is n log n, same as merge sort."
+    }
+  ]
+}

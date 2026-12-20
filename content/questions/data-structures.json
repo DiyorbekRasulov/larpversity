@@ -19,7 +19,8 @@
       "tags": [
         "arrays",
         "big-o"
-      ]
+      ],
+      "concept": "array"
     },
     {
       "id": "ds-stack-lifo",
@@ -30,7 +31,8 @@
       "explanation": "LIFO means last in, first out. Queues are the opposite: FIFO, first in, first out.",
       "tags": [
         "stacks"
-      ]
+      ],
+      "concept": "stack"
     },
     {
       "id": "ds-queue-use",
@@ -48,7 +50,8 @@
       "tags": [
         "queues",
         "graphs"
-      ]
+      ],
+      "concept": "queue"
     },
     {
       "id": "ds-hashmap-avg",
@@ -66,7 +69,8 @@
       "tags": [
         "hash-maps",
         "big-o"
-      ]
+      ],
+      "concept": "hash-map"
     },
     {
       "id": "ds-linked-list-insert",
@@ -81,7 +85,8 @@
       "explanation": "You create a node, point it at the current head, and update head. No elements shift, unlike inserting at the front of an array, which is O(n).",
       "tags": [
         "linked-lists"
-      ]
+      ],
+      "concept": "linked-list"
     },
     {
       "id": "ds-bst-property",
@@ -99,7 +104,8 @@
       "tags": [
         "trees",
         "bst"
-      ]
+      ],
+      "concept": "bst"
     },
     {
       "id": "ds-heap-top",
@@ -117,7 +123,8 @@
       "interviewStyle": "big_tech",
       "tags": [
         "heaps"
-      ]
+      ],
+      "concept": "heap"
     },
     {
       "id": "ds-collision",
@@ -128,13 +135,14 @@
       "explanation": "Collisions are handled with chaining (a list per bucket) or open addressing (probing for the next free slot).",
       "tags": [
         "hash-maps"
-      ]
+      ],
+      "concept": "hash-map"
     },
     {
       "id": "ds-dynamic-array-amortized",
       "difficulty": "advanced",
       "kind": "multiple_choice",
-      "prompt": "A dynamic array (like Python's list or C++'s vector) doubles its capacity when full. What is the amortized cost of append?",
+      "prompt": "A dynamic array (like Python's list or C++'s vector) grows its capacity by a constant factor, such as 2x, when full. What is the amortized cost of append?",
       "choices": [
         "O(1)",
         "O(log n)",
@@ -142,12 +150,13 @@
         "O(n^2)"
       ],
       "answer": "O(1)",
-      "explanation": "Most appends are O(1). An occasional resize copies n elements, but because capacity doubles, the total copying across n appends is about 2n, so each append averages O(1).",
+      "explanation": "Most appends are O(1). An occasional resize copies n elements, but because capacity grows geometrically, the total copying across n appends is a constant multiple of n (about 2n with doubling), so each append averages O(1).",
       "interviewStyle": "big_tech",
       "tags": [
         "arrays",
         "amortized"
-      ]
+      ],
+      "concept": "dynamic-array"
     },
     {
       "id": "ds-trie",
@@ -166,7 +175,8 @@
       "tags": [
         "tries",
         "strings"
-      ]
+      ],
+      "concept": "trie"
     },
     {
       "id": "ds-lru-cache",
@@ -186,7 +196,8 @@
         "design",
         "hash-maps",
         "linked-lists"
-      ]
+      ],
+      "concept": "lru-cache"
     },
     {
       "id": "ds-union-find",
@@ -205,7 +216,8 @@
       "tags": [
         "union-find",
         "graphs"
-      ]
+      ],
+      "concept": "union-find"
     }
   ]
 }

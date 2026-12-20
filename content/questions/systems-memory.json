@@ -20,7 +20,8 @@
       "tags": [
         "c",
         "pointers"
-      ]
+      ],
+      "concept": "pointer"
     },
     {
       "id": "mem-stack-vs-heap",
@@ -39,7 +40,8 @@
       "tags": [
         "stack",
         "heap"
-      ]
+      ],
+      "concept": "stack-heap"
     },
     {
       "id": "mem-address-of",
@@ -51,7 +53,8 @@
       "tags": [
         "c",
         "pointers"
-      ]
+      ],
+      "concept": "pointer"
     },
     {
       "id": "mem-memory-leak",
@@ -69,7 +72,8 @@
       "tags": [
         "heap",
         "c"
-      ]
+      ],
+      "concept": "memory-leak"
     },
     {
       "id": "mem-sizeof-pointer",
@@ -89,7 +93,8 @@
       "tags": [
         "c",
         "pointers"
-      ]
+      ],
+      "concept": "pointer"
     },
     {
       "id": "mem-pointer-arithmetic",
@@ -109,7 +114,8 @@
       "tags": [
         "c",
         "pointers"
-      ]
+      ],
+      "concept": "pointer-arithmetic"
     },
     {
       "id": "mem-dangling-pointer",
@@ -130,7 +136,8 @@
         "c",
         "pointers",
         "stack"
-      ]
+      ],
+      "concept": "dangling-pointer"
     },
     {
       "id": "mem-cache-locality",
@@ -149,7 +156,8 @@
       "tags": [
         "cache",
         "performance"
-      ]
+      ],
+      "concept": "cache-locality"
     },
     {
       "id": "mem-struct-padding",
@@ -169,7 +177,8 @@
       "tags": [
         "c",
         "alignment"
-      ]
+      ],
+      "concept": "struct-padding"
     },
     {
       "id": "mem-virtual-memory",
@@ -187,7 +196,8 @@
       "tags": [
         "os",
         "virtual-memory"
-      ]
+      ],
+      "concept": "virtual-memory"
     },
     {
       "id": "mem-false-sharing",
@@ -206,7 +216,8 @@
       "tags": [
         "cache",
         "concurrency"
-      ]
+      ],
+      "concept": "false-sharing"
     },
     {
       "id": "mem-unique-ptr",
@@ -226,7 +237,8 @@
         "cpp",
         "smart-pointers",
         "raii"
-      ]
+      ],
+      "concept": "raii"
     }
   ]
 }

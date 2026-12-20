@@ -376,6 +376,131 @@
           "term-conways-law"
         ]
       ]
+    },
+    {
+      "id": "linux-cli",
+      "title": "Linux and the Shell",
+      "icon": "🐧",
+      "summary": "Side quest: live in the terminal. Pipes, grep, permissions and signals.",
+      "row": 1,
+      "col": 1,
+      "requires": [
+        "hello-code"
+      ],
+      "lessons": [
+        [
+          "linux-pwd",
+          "linux-grep",
+          "linux-pipe-sort",
+          "linux-sudo"
+        ],
+        [
+          "linux-chmod",
+          "linux-wc",
+          "linux-redirect",
+          "linux-sigkill"
+        ]
+      ]
+    },
+    {
+      "id": "full-stack",
+      "title": "Full-Stack Web",
+      "icon": "🖥️",
+      "summary": "REST, JSON, auth and rendering: the words in every web dev job post.",
+      "row": 2,
+      "col": 1,
+      "requires": [
+        "linux-cli"
+      ],
+      "lessons": [
+        [
+          "fs-rest-post",
+          "fs-json",
+          "fs-crud",
+          "fs-authz"
+        ],
+        [
+          "fs-secrets",
+          "fs-orm",
+          "fs-ssr",
+          "fs-jwt"
+        ]
+      ]
+    },
+    {
+      "id": "frameworks",
+      "title": "Frameworks",
+      "icon": "⚛️",
+      "summary": "React, Node, Django and friends, and when to reach for each.",
+      "row": 3,
+      "col": 1,
+      "requires": [
+        "full-stack"
+      ],
+      "lessons": [
+        [
+          "fw-library",
+          "fw-usestate",
+          "fw-python-framework",
+          "fw-react-native"
+        ],
+        [
+          "fw-nextjs",
+          "fw-mvc",
+          "fw-node-loop",
+          "fw-node-cpu"
+        ]
+      ]
+    },
+    {
+      "id": "distributed",
+      "title": "Distributed Systems",
+      "icon": "🕸️",
+      "summary": "Replication, quorums, clocks and failure across many machines.",
+      "row": 7,
+      "col": 1,
+      "requires": [
+        "databases"
+      ],
+      "lessons": [
+        [
+          "dist-replication",
+          "dist-eventual",
+          "dist-quorum",
+          "dist-failure"
+        ],
+        [
+          "dist-circuit",
+          "dist-exactly-once",
+          "dist-clocks",
+          "dist-2pc"
+        ]
+      ]
+    },
+    {
+      "id": "quant-desk",
+      "title": "Quant Desk",
+      "icon": "💹",
+      "summary": "Spreads, expected value, arbitrage and Sharpe. Talk like the trading floor.",
+      "row": 10,
+      "col": -1,
+      "requires": [
+        "low-level-deep"
+      ],
+      "lessons": [
+        [
+          "quant-spread",
+          "quant-ev-die",
+          "quant-short",
+          "quant-bps"
+        ],
+        [
+          "quant-arbitrage",
+          "quant-market-maker",
+          "quant-sharpe",
+          "quant-call"
+        ]
+      ]
     }
   ]
 }

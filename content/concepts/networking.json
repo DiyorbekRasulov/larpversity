@@ -1,0 +1,81 @@
+{
+  "concepts": [
+    {
+      "id": "tcp-udp",
+      "term": "TCP vs UDP",
+      "definition": "TCP gives reliable, ordered delivery with retransmits and flow control. UDP just sends packets with no guarantees, which makes it lower latency.",
+      "example": "Web pages and email use TCP. Video calls and online games often use UDP, because late data is useless.",
+      "sayIt": "For real-time video we'd rather drop a frame than wait, so UDP."
+    },
+    {
+      "id": "dns",
+      "term": "DNS",
+      "definition": "The internet's phone book: it turns names like google.com into IP addresses, with caching at many levels.",
+      "example": "Your browser asks a resolver for github.com and gets back 140.82.112.3.",
+      "sayIt": "It's always DNS. Check whether the record has propagated yet."
+    },
+    {
+      "id": "http-status",
+      "term": "HTTP status codes",
+      "definition": "A three-digit code in every response. 2xx is success, 3xx is redirect, 4xx is the client's fault, 5xx is the server's fault.",
+      "example": "200 OK, 301 Moved, 401 Unauthorized, 404 Not Found, 500 Internal Server Error, 503 Unavailable.",
+      "sayIt": "That's a 4xx, so the bug is in how we're calling it, not on their side."
+    },
+    {
+      "id": "https-tls",
+      "term": "HTTPS and TLS",
+      "definition": "HTTPS is HTTP over TLS. TLS encrypts traffic and uses certificates so you know you are talking to the real server.",
+      "example": "The lock icon in the browser means the TLS certificate checked out for that domain.",
+      "sayIt": "Without TLS anyone on the coffee-shop Wi-Fi can read the traffic."
+    },
+    {
+      "id": "tcp-lifecycle",
+      "term": "TCP connection lifecycle",
+      "definition": "Opening takes a three-way handshake: SYN, SYN-ACK, ACK. The side that closes first waits in TIME_WAIT for a while so stray packets can't confuse a new connection.",
+      "example": "Each new connection costs a round trip before any data, which is why connection reuse matters.",
+      "sayIt": "Reuse connections. Each handshake is a full round trip before the first byte."
+    },
+    {
+      "id": "http-methods",
+      "term": "HTTP methods",
+      "definition": "GET reads, POST creates, PUT replaces, PATCH updates part, DELETE removes. GET, PUT and DELETE are meant to be idempotent; POST is not.",
+      "example": "PUT /users/7 with the same body twice leaves the same result. POST /orders twice makes two orders.",
+      "sayIt": "Use PUT there so retries are idempotent."
+    },
+    {
+      "id": "osi-model",
+      "term": "OSI model",
+      "definition": "A 7-layer model of networking. The ones people mention most: layer 3 network (IP), layer 4 transport (TCP/UDP), layer 7 application (HTTP).",
+      "example": "A layer 4 load balancer routes by IP and port; a layer 7 one can route by URL path.",
+      "sayIt": "We need an L7 load balancer if we want to route by path."
+    },
+    {
+      "id": "cors",
+      "term": "CORS",
+      "definition": "Cross-Origin Resource Sharing: browsers block a page from reading responses from another origin unless that server sends headers allowing it.",
+      "example": "Your site at localhost:3000 calling api.example.com fails until the API sends Access-Control-Allow-Origin.",
+      "sayIt": "It works in curl but not the browser? That's CORS, not the API."
+    },
+    {
+      "id": "http3-quic",
+      "term": "HTTP/3 and QUIC",
+      "definition": "HTTP/3 runs on QUIC over UDP. On TCP, one lost packet stalls every stream behind it (head-of-line blocking). QUIC keeps streams independent.",
+      "example": "On a flaky phone connection, HTTP/3 keeps loading other images while one waits for a retransmit.",
+      "sayIt": "QUIC fixes TCP head-of-line blocking, which matters a lot on lossy mobile networks."
+    },
+    {
+      "id": "websockets",
+      "term": "WebSockets",
+      "definition": "A long-lived, two-way connection between browser and server, so the server can push messages instantly instead of being polled.",
+      "example": "Chat apps, live sports scores, multiplayer games, collaborative editors.",
+      "sayIt": "Polling every second is wasteful. Let's push updates over a WebSocket."
+    },
+    {
+      "id": "kernel-bypass",
+      "term": "Kernel bypass",
+      "definition": "Letting an application talk to the network card directly from user space (DPDK, Solarflare), skipping kernel overhead such as syscalls, copies and interrupts. It cuts latency to microseconds.",
+      "example": "High-frequency trading firms busy-poll the NIC so market data reaches the strategy as fast as possible.",
+      "sayIt": "At that latency budget the kernel's too slow. We'd need kernel bypass."
+    }
+  ]
+}

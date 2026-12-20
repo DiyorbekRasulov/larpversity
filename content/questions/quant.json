@@ -1,0 +1,147 @@
+{
+  "name": "Quant and Trading",
+  "description": "Spreads, arbitrage, expected value and Sharpe: talk like you sit next to the trading desk.",
+  "sortOrder": 13,
+  "questions": [
+    {
+      "id": "quant-spread",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "The best bid is 100.00 and the best ask is 100.05. What is the spread?",
+      "choices": [
+        "0.05",
+        "100.025",
+        "200.05",
+        "0.5"
+      ],
+      "answer": "0.05",
+      "explanation": "Spread = ask − bid = 100.05 − 100.00 = 0.05. It is what you pay to buy and immediately sell.",
+      "interviewStyle": "quant",
+      "tags": [
+        "markets"
+      ],
+      "concept": "bid-ask"
+    },
+    {
+      "id": "quant-ev-die",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "You roll a fair six-sided die and win the number shown in dollars. What is the expected value? (Enter a number, like 2.5.)",
+      "answer": "3.5",
+      "explanation": "Each face has probability 1/6, so EV = (1+2+3+4+5+6)/6 = 21/6 = 3.5. A fair price to play this game is $3.50.",
+      "interviewStyle": "quant",
+      "tags": [
+        "probability"
+      ],
+      "concept": "expected-value"
+    },
+    {
+      "id": "quant-short",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "You are short a stock. When do you make money?",
+      "choices": [
+        "When the price falls",
+        "When the price rises",
+        "Only when dividends are paid",
+        "Never; shorting is only for hedging"
+      ],
+      "answer": "When the price falls",
+      "explanation": "Shorting means selling borrowed shares now and buying them back later. You profit if you buy back cheaper.",
+      "interviewStyle": "quant",
+      "tags": [
+        "markets"
+      ],
+      "concept": "long-short"
+    },
+    {
+      "id": "quant-bps",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "How much is one basis point?",
+      "choices": [
+        "0.01%",
+        "0.1%",
+        "1%",
+        "$0.01"
+      ],
+      "answer": "0.01%",
+      "explanation": "One basis point is a hundredth of a percent, or 0.0001. A 25 bp rate hike adds 0.25 percentage points.",
+      "interviewStyle": "quant",
+      "tags": [
+        "finance"
+      ],
+      "concept": "basis-point"
+    },
+    {
+      "id": "quant-arbitrage",
+      "difficulty": "intermediate",
+      "kind": "fill_blank",
+      "prompt": "Buying an asset in one market and simultaneously selling it for more in another, locking in a risk-free profit, is called ____.",
+      "answer": "arbitrage",
+      "explanation": "Pure arbitrage needs no view on direction. Fast traders compete away these gaps quickly, which keeps prices in line across markets.",
+      "interviewStyle": "quant",
+      "tags": [
+        "markets"
+      ],
+      "concept": "arbitrage"
+    },
+    {
+      "id": "quant-market-maker",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "How does a market maker mainly earn money?",
+      "choices": [
+        "By capturing the bid-ask spread while providing liquidity",
+        "By predicting long-term price direction",
+        "By charging account fees",
+        "By holding stocks for years"
+      ],
+      "answer": "By capturing the bid-ask spread while providing liquidity",
+      "explanation": "A market maker buys at the bid and sells at the ask many times over, aiming to stay roughly flat and earn the spread. The risk is getting run over by informed traders.",
+      "interviewStyle": "quant",
+      "tags": [
+        "markets"
+      ],
+      "concept": "market-making"
+    },
+    {
+      "id": "quant-sharpe",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "A strategy returns 12% a year with 6% volatility, and the risk-free rate is 2%. What is its Sharpe ratio, roughly?",
+      "choices": [
+        "1.67",
+        "2.0",
+        "0.5",
+        "6.0"
+      ],
+      "answer": "1.67",
+      "explanation": "Sharpe = (12% − 2%) / 6% = 10 / 6 ≈ 1.67.",
+      "interviewStyle": "quant",
+      "tags": [
+        "risk"
+      ],
+      "concept": "sharpe"
+    },
+    {
+      "id": "quant-call",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "You hold a call option with a $100 strike, and the stock is at $120 at expiry. What is the option worth (ignoring the premium you paid)?",
+      "choices": [
+        "$20",
+        "$120",
+        "$0",
+        "$100"
+      ],
+      "answer": "$20",
+      "explanation": "A call lets you buy at the strike. Buying at $100 something worth $120 is worth $20. If the stock were below $100, the call would expire worthless.",
+      "interviewStyle": "quant",
+      "tags": [
+        "options"
+      ],
+      "concept": "options"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "concepts": [
+    {
+      "id": "replication",
+      "term": "Replication",
+      "definition": "Keeping copies of data on several machines for durability and read scaling. In leader-follower replication, writes go to the leader, which streams changes to followers that serve reads.",
+      "example": "Postgres with one primary and two read replicas. Replicas can lag behind by a few milliseconds or more.",
+      "sayIt": "Reads from the replica might be stale, so read your own writes from the primary."
+    },
+    {
+      "id": "eventual-consistency",
+      "term": "Eventual consistency",
+      "definition": "If no new writes arrive, all replicas will eventually agree, but for a while different readers may see different values.",
+      "example": "You like a post, and your friend sees the old like count for a second.",
+      "sayIt": "It's eventually consistent, so the count can lag. That's fine for likes, not for balances."
+    },
+    {
+      "id": "quorum",
+      "term": "Quorum",
+      "definition": "Requiring a majority of nodes to agree before a read or write counts. With N replicas, a majority is floor(N/2) + 1, and any two majorities overlap. That stops a split brain, where two leaders each accept writes.",
+      "example": "With 7 replicas, a write needs 4 acknowledgments, so the cluster survives 3 failures.",
+      "sayIt": "If reads plus writes cover more than N replicas (R + W > N), a read normally overlaps the latest write."
+    },
+    {
+      "id": "delivery-semantics",
+      "term": "Delivery guarantees",
+      "definition": "At-most-once may lose messages. At-least-once may deliver duplicates. True exactly-once delivery is basically impossible over an unreliable network, so systems use at-least-once delivery plus idempotent processing to get exactly-once effects.",
+      "example": "A Kafka consumer stores the IDs of processed messages and skips any it has seen.",
+      "sayIt": "Exactly-once delivery is a myth; exactly-once effects are real. Make the consumer idempotent."
+    },
+    {
+      "id": "logical-clocks",
+      "term": "Clocks and ordering",
+      "definition": "Machine clocks drift and can jump, so timestamps from different machines can't be trusted to order events. Logical clocks (Lamport clocks, vector clocks) order events by causality instead.",
+      "example": "Two servers 50 ms apart in clock time could make \"last write wins\" keep the older write.",
+      "sayIt": "Don't use wall-clock timestamps for ordering across machines. Use a logical clock."
+    },
+    {
+      "id": "two-phase-commit",
+      "term": "Two-phase commit (2PC)",
+      "definition": "A protocol to commit a transaction across several databases: the coordinator asks everyone to prepare, then tells everyone to commit. If the coordinator dies after prepare, participants are stuck holding locks.",
+      "example": "Committing an order in the orders database and the inventory database together.",
+      "sayIt": "2PC blocks if the coordinator dies. A saga with compensating actions is usually easier to live with."
+    },
+    {
+      "id": "failure-detection",
+      "term": "Failure detection",
+      "definition": "Nodes send heartbeats; missing ones make a node suspected dead. Over a real network you can't tell a crashed node from a slow or cut-off one, so detectors use timeouts and can be wrong.",
+      "example": "A GC pause makes a healthy node miss heartbeats, and the cluster fails over to a new leader.",
+      "sayIt": "From the outside, a slow node and a dead node look identical. That's why timeouts are a trade-off."
+    },
+    {
+      "id": "circuit-breaker",
+      "term": "Circuit breaker",
+      "definition": "A wrapper around calls to a dependency that stops calling it for a while after repeated failures, failing fast instead of piling up waiting requests, then tests it again.",
+      "example": "If the recommendations service keeps timing out, show a default list instead of hanging the whole page.",
+      "analogy": "Like the breaker in your house: it trips to stop damage, and you reset it once things are safe.",
+      "sayIt": "Wrap that call in a circuit breaker so one slow service can't take the whole site down."
+    }
+  ]
+}

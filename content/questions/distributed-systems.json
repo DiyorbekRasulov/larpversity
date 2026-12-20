@@ -1,0 +1,145 @@
+{
+  "name": "Distributed Systems",
+  "description": "Replication, quorums, clocks and failure: the vocabulary of systems that run on many machines.",
+  "sortOrder": 12,
+  "questions": [
+    {
+      "id": "dist-replication",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "In leader-follower replication, where do writes go?",
+      "choices": [
+        "To the leader, which copies them to the followers",
+        "To any follower at random",
+        "Only to the newest follower",
+        "To every client"
+      ],
+      "answer": "To the leader, which copies them to the followers",
+      "explanation": "Followers serve reads and can be promoted if the leader fails. Because copying takes time, followers may briefly be behind.",
+      "tags": [
+        "replication"
+      ],
+      "concept": "replication"
+    },
+    {
+      "id": "dist-eventual",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does eventual consistency promise?",
+      "choices": [
+        "If writes stop, all replicas will converge to the same value",
+        "Every read returns the latest write",
+        "Data is never lost",
+        "Writes are rejected during failures"
+      ],
+      "answer": "If writes stop, all replicas will converge to the same value",
+      "explanation": "It makes no promise about how stale a read can be right now, only that replicas agree once updates settle.",
+      "tags": [
+        "consistency"
+      ],
+      "concept": "eventual-consistency"
+    },
+    {
+      "id": "dist-quorum",
+      "difficulty": "intermediate",
+      "kind": "fill_blank",
+      "prompt": "A cluster has 5 replicas. How many must acknowledge a write for a majority quorum? (Enter a number.)",
+      "answer": "3",
+      "explanation": "A majority of 5 is floor(5/2) + 1 = 3. Any two groups of 3 out of 5 share at least one node, so at least one node saw both.",
+      "tags": [
+        "quorum"
+      ],
+      "concept": "quorum"
+    },
+    {
+      "id": "dist-failure",
+      "difficulty": "intermediate",
+      "kind": "true_false",
+      "prompt": "Over an unreliable network, a node can always tell whether another node has crashed or is just slow.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "explanation": "A missing reply could be a crash, a slow node, a long GC pause, or a lost packet. Failure detectors guess using timeouts.",
+      "tags": [
+        "failures"
+      ],
+      "concept": "failure-detection"
+    },
+    {
+      "id": "dist-circuit",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What does a circuit breaker do when a downstream service keeps failing?",
+      "choices": [
+        "Stops calling it for a while and fails fast",
+        "Retries every request forever",
+        "Restarts the downstream service",
+        "Sends requests to a random server"
+      ],
+      "answer": "Stops calling it for a while and fails fast",
+      "explanation": "Failing fast stops threads from piling up while waiting on a dead dependency. After a cool-down, it lets a test request through.",
+      "tags": [
+        "resilience"
+      ],
+      "concept": "circuit-breaker"
+    },
+    {
+      "id": "dist-exactly-once",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "How do real systems usually achieve exactly-once processing of messages?",
+      "choices": [
+        "At-least-once delivery plus idempotent consumers",
+        "Sending every message exactly once over TCP",
+        "Using faster networks",
+        "Disabling retries"
+      ],
+      "answer": "At-least-once delivery plus idempotent consumers",
+      "explanation": "The network can always lose an acknowledgment, so the broker redelivers. If processing the same message twice has no extra effect, the result is exactly once.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "messaging"
+      ],
+      "concept": "delivery-semantics"
+    },
+    {
+      "id": "dist-clocks",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Why is \"last write wins by wall-clock timestamp\" risky across machines?",
+      "choices": [
+        "Clocks drift and jump, so a later write can carry an earlier timestamp",
+        "Timestamps use too much storage",
+        "Databases cannot store time",
+        "It is too slow to compare numbers"
+      ],
+      "answer": "Clocks drift and jump, so a later write can carry an earlier timestamp",
+      "explanation": "NTP keeps clocks close but not equal, and clocks can step backward. A slow clock's newer write can lose to an older one. Logical clocks track causality instead.",
+      "tags": [
+        "clocks"
+      ],
+      "concept": "logical-clocks"
+    },
+    {
+      "id": "dist-2pc",
+      "difficulty": "master",
+      "kind": "multiple_choice",
+      "prompt": "What is the classic weakness of two-phase commit?",
+      "choices": [
+        "If the coordinator fails after participants prepare, they block holding locks",
+        "It only works with two databases",
+        "It never commits anything",
+        "It requires UDP"
+      ],
+      "answer": "If the coordinator fails after participants prepare, they block holding locks",
+      "explanation": "Prepared participants have promised to commit if told to, so they can't decide alone. They wait, holding locks, until the coordinator recovers.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "transactions"
+      ],
+      "concept": "two-phase-commit"
+    }
+  ]
+}

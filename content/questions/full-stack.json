@@ -1,0 +1,141 @@
+{
+  "name": "Full-Stack Web",
+  "description": "REST, JSON, auth, rendering and the rest of the words in every web dev job posting.",
+  "sortOrder": 10,
+  "questions": [
+    {
+      "id": "fs-rest-post",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "In a REST API, which HTTP method is conventionally used to create a new resource?",
+      "choices": [
+        "POST",
+        "GET",
+        "DELETE",
+        "HEAD"
+      ],
+      "answer": "POST",
+      "explanation": "POST /users creates a user. GET reads, PUT or PATCH updates, and DELETE removes.",
+      "tags": [
+        "rest",
+        "http"
+      ],
+      "concept": "rest"
+    },
+    {
+      "id": "fs-json",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "The text format of key-value pairs in curly braces that most web APIs send and receive is ____. (4 letters)",
+      "answer": "JSON",
+      "explanation": "JSON (JavaScript Object Notation) is easy for humans to read and every language can parse it.",
+      "tags": [
+        "json"
+      ],
+      "concept": "json"
+    },
+    {
+      "id": "fs-crud",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "The four basic data operations, Create, Read, Update and Delete, are known by the acronym ____.",
+      "answer": "CRUD",
+      "explanation": "Most apps are CRUD at heart. In REST they map to POST, GET, PUT/PATCH and DELETE.",
+      "tags": [
+        "rest"
+      ],
+      "concept": "rest"
+    },
+    {
+      "id": "fs-authz",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "A logged-in user can open another user's private invoices by changing the ID in the URL. Which kind of bug is this?",
+      "choices": [
+        "An authorization bug",
+        "An authentication bug",
+        "A CORS bug",
+        "A DNS bug"
+      ],
+      "answer": "An authorization bug",
+      "explanation": "The user is correctly authenticated (we know who they are), but the server never checks whether they are allowed to see that invoice. This is called an IDOR (insecure direct object reference).",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "security",
+        "auth"
+      ],
+      "concept": "authn-authz"
+    },
+    {
+      "id": "fs-secrets",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Where should a secret API key for a payment provider live?",
+      "choices": [
+        "In a server-side environment variable or secret manager",
+        "In the React code, minified",
+        "In localStorage",
+        "In a public GitHub repo, if the repo is small"
+      ],
+      "answer": "In a server-side environment variable or secret manager",
+      "explanation": "Anything in frontend code or a mobile app can be extracted by users. Secret keys must stay on servers you control.",
+      "tags": [
+        "security"
+      ],
+      "concept": "secrets"
+    },
+    {
+      "id": "fs-orm",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What does an ORM such as Prisma or SQLAlchemy do?",
+      "choices": [
+        "Maps database rows to objects so you can query with code instead of raw SQL",
+        "Optimizes images for the web",
+        "Renders React components on the server",
+        "Balances load between servers"
+      ],
+      "answer": "Maps database rows to objects so you can query with code instead of raw SQL",
+      "explanation": "ORMs generate SQL for you. They speed up CRUD work but can hide expensive queries, so check what they actually run.",
+      "tags": [
+        "databases"
+      ],
+      "concept": "orm"
+    },
+    {
+      "id": "fs-ssr",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Why might a team choose server-side rendering (SSR) for a public blog?",
+      "choices": [
+        "The first HTML already contains the content, which helps first paint and SEO",
+        "It removes the need for a server",
+        "It makes the JavaScript bundle larger",
+        "It disables caching"
+      ],
+      "answer": "The first HTML already contains the content, which helps first paint and SEO",
+      "explanation": "With client-side rendering, the first response is mostly an empty shell plus JavaScript. SSR sends ready HTML, so users and search crawlers see content immediately.",
+      "tags": [
+        "rendering"
+      ],
+      "concept": "ssr-csr"
+    },
+    {
+      "id": "fs-jwt",
+      "difficulty": "advanced",
+      "kind": "true_false",
+      "prompt": "Because a JWT is signed, its payload is encrypted and safe for storing secrets.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "explanation": "Signing proves the token wasn't tampered with, but the payload is just base64url-encoded JSON that anyone can read. Keep secrets out of it.",
+      "tags": [
+        "auth",
+        "security"
+      ],
+      "concept": "jwt"
+    }
+  ]
+}

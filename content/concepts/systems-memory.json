@@ -1,0 +1,75 @@
+{
+  "concepts": [
+    {
+      "id": "pointer",
+      "term": "Pointer",
+      "definition": "A variable that stores the memory address of another value. In C, & gets an address and * follows one. On a 64-bit system, every pointer is 8 bytes, whatever it points to.",
+      "example": "int x = 5; int *p = &x; *p = 7; now x is 7.",
+      "code": "int x = 5;\nint *p = &x;   // p holds x's address\n*p = 7;        // x is now 7",
+      "sayIt": "Pass a pointer so the function can modify the caller's value instead of a copy."
+    },
+    {
+      "id": "pointer-arithmetic",
+      "term": "Pointer arithmetic",
+      "definition": "Adding n to a pointer moves it n elements, not n bytes. That is why arr[i] is the same as *(arr + i).",
+      "example": "With int arr[] = {10, 20, 30}, *(arr + 2) is 30.",
+      "sayIt": "Pointer arithmetic scales by the element size, so p + 1 skips 4 bytes for an int."
+    },
+    {
+      "id": "stack-heap",
+      "term": "Stack vs heap",
+      "definition": "The stack holds local variables and call frames. It is fast and freed automatically when a function returns. The heap holds memory you request at run time (malloc, new). It lives until it is freed.",
+      "example": "int x inside a function is on the stack. malloc(100) returns heap memory.",
+      "sayIt": "Don't allocate that on the heap in a hot loop. Keep it on the stack."
+    },
+    {
+      "id": "memory-leak",
+      "term": "Memory leak",
+      "definition": "Heap memory that is allocated but never freed, so a long-running program keeps growing until it slows down or crashes.",
+      "example": "Calling malloc in a request handler and never calling free.",
+      "sayIt": "Memory climbs every hour, so we're probably leaking. Let's run it under Valgrind."
+    },
+    {
+      "id": "dangling-pointer",
+      "term": "Dangling pointer",
+      "definition": "A pointer to memory that is no longer valid, such as a local variable whose function has returned, or memory that was freed. Using it is undefined behavior.",
+      "example": "Returning &local from a function: the stack frame is gone by the time the caller reads it.",
+      "sayIt": "That's a use-after-free waiting to happen. The pointer outlives the object."
+    },
+    {
+      "id": "cache-locality",
+      "term": "Cache locality",
+      "definition": "CPUs load memory in 64-byte cache lines. Touching data that sits next to what you just used is much faster than jumping around.",
+      "example": "C arrays are row-major, so looping row by row is fast, and column by column misses the cache constantly.",
+      "sayIt": "It's the same big-O, but the cache-friendly version is 10x faster in practice."
+    },
+    {
+      "id": "struct-padding",
+      "term": "Struct padding and alignment",
+      "definition": "Compilers add padding so each field starts at an address that is a multiple of its alignment (usually its size for basic types). Field order changes a struct's size.",
+      "example": "{char; double; char} is 24 bytes on x86-64, but {double; char; char} is 16.",
+      "sayIt": "Reorder the fields largest first and the struct shrinks from 24 bytes to 16."
+    },
+    {
+      "id": "virtual-memory",
+      "term": "Virtual memory",
+      "definition": "Each process gets its own private address space. The OS and the CPU's memory management unit map those virtual pages to physical RAM, or to disk when RAM is full.",
+      "example": "Two processes can both use address 0x1000 and never see each other's data.",
+      "sayIt": "Thanks to virtual memory, a bad pointer crashes your process, not the whole machine."
+    },
+    {
+      "id": "false-sharing",
+      "term": "False sharing",
+      "definition": "Two threads write different variables that happen to share a cache line, so the cores keep invalidating each other's caches and everything slows down.",
+      "example": "Two counters next to each other in an array, each updated by its own thread.",
+      "sayIt": "Pad those counters to 64 bytes. They're false sharing a cache line."
+    },
+    {
+      "id": "raii",
+      "term": "RAII and smart pointers",
+      "definition": "Resource Acquisition Is Initialization: tie a resource's lifetime to an object, so it is released automatically when the object goes away. std::unique_ptr owns its memory alone, so it can be moved but not copied.",
+      "example": "A unique_ptr frees its memory when it goes out of scope, so there is no manual delete.",
+      "sayIt": "Use a unique_ptr. Ownership is explicit and you can't forget to free it."
+    }
+  ]
+}

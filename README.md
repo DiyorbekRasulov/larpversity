@@ -6,7 +6,10 @@ Runs on the web, iOS and Android from one TypeScript codebase.
 
 ## Features
 
-- 9 tracks and 120 questions, from "Engineer Speak" jargon to systems and memory, OS, networking, databases and system design
+- 14 tracks and 160 questions, from "Engineer Speak" jargon to memory, OS, networking, databases, system design, Linux, full-stack web, frameworks, distributed systems and quant trading
+- **Teach, then test:** 147 concept cards, each with a plain-English definition, an example and a "say it like this" line. Every lesson opens with its cards, and a wrong answer shows the card again
+- **Larp of the day:** one phrase a day to drop in conversation, the same for everyone
+- **Library:** every card, searchable and filterable by track
 - Questions from beginner to master: multiple choice, true/false, fill in the blank and "what does this code print"
 - **Learn:** a scrollable skill tree of 15 nodes and 31 lessons, with branches, locked nodes, a Continue button and a bonus for each finished lesson
 - **Practice:** drill any track in any order, plus a mixed interview mode and a review-your-mistakes mode
@@ -18,6 +21,7 @@ Runs on the web, iOS and Android from one TypeScript codebase.
 
 - **Answers never reach the browser.** The questions API only exposes prompts and choices. A Postgres function (`record_attempt`) grades each answer, reveals the explanation, and awards XP inside one locked transaction, so XP can't be faked or double-counted.
 - **One request per screen.** Practice lessons come from `next_lesson` / `review_lesson`, and the practice and profile screens from `my_stats`, instead of downloading tables to the client.
+- **Cards cost nothing to serve.** Concept cards are bundled with the app (about 30 KB gzipped), so lessons, the library and Larp of the day need no extra requests or tables.
 - **The tree ships with the app.** `content/path.json` is bundled, so the tree draws instantly with no request. The database keeps its own copy of each lesson's question list (`path_lessons`, hidden from the API) so `complete_lesson` can check that every question was answered before paying the bonus.
 - **Free-tier friendly.** The web app is a static export on GitHub Pages, every lesson page is pre-rendered so links and refreshes work, and a scheduled workflow keeps the free Supabase project from pausing.
 
@@ -65,7 +69,7 @@ All tables use Postgres row level security. Learners can read and edit only thei
 ## Deploying changes
 
 - Pushing to `main` builds the web app and publishes it to GitHub Pages. The build reads `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the repository's Actions variables.
-- When a change includes a new migration, run it in Supabase right before pushing, then run `supabase/seed.sql`. The app and database must match.
+- When a change includes a new migration or new content, run the migration and then `supabase/seed.sql` in Supabase before pushing. The app and database must match.
 - The keep-alive workflow runs every 3 days. GitHub disables scheduled workflows after 60 days without commits, so re-enable it from the Actions tab if that happens.
 
 ## Question bank
@@ -78,7 +82,9 @@ To add or edit questions:
 2. Run `npm run seed` to regenerate `supabase/seed.sql`.
 3. Run `supabase/seed.sql` in the Supabase SQL Editor. It is safe to run again, because existing questions are updated in place.
 
-The learning tree lives in `content/path.json`: each node has an icon, a row and column, the nodes it requires, and lessons listed as question ids. Every question is used exactly once, and `npm test` checks this. Run `npm run seed` after editing it too.
+Concept cards live in `content/concepts/`, one file per track. Every question names the card that teaches it (`"concept": "idempotent"`), and `npm run seed` refuses to run if a question points to a missing card or a card is missing its term, definition, example or "say it" line. Set `"daily": false` on a card that is too basic for Larp of the day.
+
+The learning tree lives in `content/path.json`: each node has an icon, a row and column, the nodes it requires, and lessons listed as question ids. Every question is used exactly once, and `npm test` checks this. Don't change the prerequisites or lesson count of a node that has shipped, because learners' progress is stored per lesson; add new nodes instead. Run `npm run seed` after editing it too.
 
 ## Scripts
 
@@ -90,4 +96,4 @@ The learning tree lives in `content/path.json`: each node has an icon, a row and
 | `npm run typecheck` | Run the TypeScript compiler |
 | `npm test` | Run the tests |
 | `npm run build:web` | Export a static web build to `dist/` |
-| `npm run seed` | Regenerate `supabase/seed.sql` and the bundled tree from `content/` |
+| `npm run seed` | Regenerate `supabase/seed.sql`, the bundled tree and the concept cards from `content/` |

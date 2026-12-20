@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 
 import { Button } from '@/components/button';
+import { LarpOfTheDay } from '@/components/larp-of-the-day';
 import { LearningTree, ROW_HEIGHT } from '@/components/learning-tree';
 import { colors } from '@/constants/theme';
 import {
@@ -82,6 +83,7 @@ export default function LearnScreen() {
           <Text style={styles.stat}>🔥 {profile ? currentStreak(profile) : 0} day streak</Text>
           <Text style={styles.stat}>⭐ {profile?.xp ?? 0} XP</Text>
         </View>
+        <LarpOfTheDay />
         {error && (
           <View style={styles.errorBox}>
             <Text style={styles.error}>Couldn&apos;t load your progress: {error}</Text>
