@@ -1,0 +1,197 @@
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { Button } from '@/components/button';
+import { colors } from '@/constants/theme';
+import { goBack } from '@/lib/nav';
+import type { LessonRunner } from '@/lib/use-lesson-runner';
+
+// One question at a time: prompt, code, choices or a text box, then the
+// server's verdict and explanation.
+export function QuestionView({ runner, label }: { runner: LessonRunner; label?: string }) {
+  const { question, result, response, submitting, saveError, submit, next } = runner;
+  if (!question) return null;
+
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
+      <View style={styles.header}>
+        <Pressable accessibilityRole="button" onPress={goBack}>
+          <Text style={styles.muted}>Quit</Text>
+        </Pressable>
+        <Text style={styles.muted}>
+          {label ? `${label} · ` : ''}
+          {runner.index + 1} / {runner.total} · {question.difficulty}
+        </Text>
+      </View>
+
+      <Text style={styles.prompt}>{question.prompt}</Text>
+
+      {question.code && (
+        <View style={styles.codeBlock}>
+          <Text style={styles.code} selectable>
+            {question.code}
+          </Text>
+        </View>
+      )}
+
+      {question.shuffledChoices?.map((choice) => {
+        const isAnswer = !!result && choice === result.correct_answer;
+        const pickedWrong = !!result && !result.is_correct && choice === response;
+        return (
+          <Pressable
+            key={choice}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: !!result || submitting }}
+            disabled={!!result || submitting}
+            style={StyleSheet.flatten([
+              styles.choice,
+              isAnswer && styles.choiceCorrect,
+              pickedWrong && styles.choiceWrong,
+            ])}
+            onPress={() => submit(choice)}
+          >
+            <Text style={styles.choiceText}>
+              {isAnswer ? '✓ ' : pickedWrong ? '✗ ' : ''}
+              {choice}
+            </Text>
+          </Pressable>
+        );
+      })}
+
+      {question.kind === 'fill_blank' && (
+        <>
+          <TextInput
+            style={styles.input}
+            placeholder="Type your answer (one word or symbol)"
+            placeholderTextColor={colors.muted}
+            accessibilityLabel="Your answer"
+            autoCapitalize="none"
+            autoCorrect={false}
+            editable={!result && !submitting}
+            value={response}
+            onChangeText={runner.setResponse}
+            onSubmitEditing={() => submit(response)}
+          />
+          {!result && (
+            <Button
+              label="Check"
+              onPress={() => submit(response)}
+              busy={submitting}
+              disabled={!response.trim()}
+            />
+          )}
+        </>
+      )}
+
+      {saveError && (
+        <View style={styles.feedback}>
+          <Text style={styles.error}>Couldn&apos;t check your answer: {saveError}</Text>
+          <Button label="Try again" variant="secondary" onPress={() => submit(response)} />
+        </View>
+      )}
+
+      {result && (
+        <View style={styles.feedback}>
+          <Text
+            accessibilityLiveRegion="polite"
+            role="status"
+            style={StyleSheet.flatten([styles.feedbackTitle, result.is_correct ? styles.right : styles.wrong])}
+          >
+            {result.is_correct
+              ? `Correct!${result.xp_gained ? ` +${result.xp_gained} XP` : ''}`
+              : `Not quite. Answer: ${result.correct_answer}`}
+          </Text>
+          <Text style={styles.explanation}>{result.explanation}</Text>
+          <Button label={runner.isLast ? 'Finish' : 'Next'} onPress={next} />
+        </View>
+      )}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  container: {
+    padding: 24,
+    paddingTop: 48,
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 24,
+  },
+  prompt: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: colors.text,
+    marginBottom: 16,
+  },
+  codeBlock: {
+    padding: 12,
+    marginBottom: 16,
+    borderRadius: 8,
+    backgroundColor: '#020617',
+  },
+  code: {
+    fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
+    fontSize: 14,
+    color: colors.text,
+  },
+  choice: {
+    padding: 14,
+    marginBottom: 10,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  choiceCorrect: {
+    borderColor: colors.primary,
+  },
+  choiceWrong: {
+    borderColor: colors.danger,
+  },
+  choiceText: {
+    color: colors.text,
+    fontSize: 16,
+  },
+  input: {
+    padding: 14,
+    marginBottom: 4,
+    borderRadius: 10,
+    backgroundColor: colors.surface,
+    color: colors.text,
+    fontSize: 16,
+  },
+  feedback: {
+    marginTop: 16,
+  },
+  feedbackTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    marginBottom: 8,
+  },
+  right: {
+    color: colors.primary,
+  },
+  wrong: {
+    color: colors.danger,
+  },
+  explanation: {
+    color: colors.muted,
+    fontSize: 15,
+    lineHeight: 22,
+    marginBottom: 8,
+  },
+  muted: {
+    color: colors.muted,
+  },
+  error: {
+    color: colors.danger,
+  },
+});

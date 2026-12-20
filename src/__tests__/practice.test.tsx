@@ -97,5 +97,5 @@ test('a failed load offers a way back', async () => {
   mockLoadLesson.mockRejectedValue(new Error('Paused project'));
   await render(<Practice />);
   expect(await screen.findByText("Couldn't load this lesson")).toBeTruthy();
-  expect(screen.getByText('Back to tracks')).toBeTruthy();
+  expect(screen.getByText('Back')).toBeTruthy();
 });

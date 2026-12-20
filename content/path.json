@@ -1,0 +1,381 @@
+{
+  "nodes": [
+    {
+      "id": "hello-code",
+      "title": "Hello, Code",
+      "icon": "🚀",
+      "summary": "Your first words of engineer: bugs, APIs, variables and types.",
+      "row": 0,
+      "col": 0,
+      "requires": [],
+      "lessons": [
+        [
+          "term-bug",
+          "term-api",
+          "fund-variable",
+          "fund-boolean"
+        ],
+        [
+          "term-frontend-backend",
+          "term-repo",
+          "fund-compiled-vs-interpreted",
+          "fund-integer-division"
+        ]
+      ]
+    },
+    {
+      "id": "fundamentals",
+      "title": "Fundamentals",
+      "icon": "🧱",
+      "summary": "How code really behaves, and how teams ship it.",
+      "row": 1,
+      "col": 0,
+      "requires": [
+        "hello-code"
+      ],
+      "lessons": [
+        [
+          "term-deploy",
+          "term-pr",
+          "fund-pass-by-reference",
+          "fund-short-circuit"
+        ],
+        [
+          "fund-recursion-base-case",
+          "fund-static-typing",
+          "term-refactor",
+          "term-unit-test"
+        ],
+        [
+          "fund-float-equality",
+          "fund-closure",
+          "fund-twos-complement",
+          "term-edge-case"
+        ]
+      ]
+    },
+    {
+      "id": "data-structures",
+      "title": "Data Structures",
+      "icon": "📦",
+      "summary": "Arrays, stacks, queues, hash maps, trees and heaps.",
+      "row": 2,
+      "col": 0,
+      "requires": [
+        "fundamentals"
+      ],
+      "lessons": [
+        [
+          "ds-array-access",
+          "ds-stack-lifo",
+          "ds-queue-use",
+          "ds-hashmap-avg"
+        ],
+        [
+          "ds-linked-list-insert",
+          "ds-bst-property",
+          "ds-heap-top",
+          "ds-collision"
+        ]
+      ]
+    },
+    {
+      "id": "big-o",
+      "title": "Big-O and Algorithms",
+      "icon": "⏱️",
+      "summary": "Complexity, sorting, searching and dynamic programming.",
+      "row": 3,
+      "col": 0,
+      "requires": [
+        "data-structures"
+      ],
+      "lessons": [
+        [
+          "algo-big-o-meaning",
+          "algo-binary-search",
+          "algo-nested-loops",
+          "algo-stable-sort"
+        ],
+        [
+          "algo-merge-sort",
+          "algo-quicksort-worst",
+          "algo-fib-memo",
+          "algo-two-pointers"
+        ]
+      ]
+    },
+    {
+      "id": "dsa-deep-dive",
+      "title": "DS and Algo Deep Dive",
+      "icon": "🌳",
+      "summary": "The interview favorites: LRU caches, tries and graph algorithms.",
+      "row": 4,
+      "col": 0,
+      "requires": [
+        "big-o"
+      ],
+      "lessons": [
+        [
+          "ds-dynamic-array-amortized",
+          "ds-trie",
+          "ds-lru-cache",
+          "term-latency-throughput"
+        ],
+        [
+          "algo-dijkstra-negative",
+          "algo-topological-sort",
+          "algo-comparison-lower-bound",
+          "term-tech-debt"
+        ]
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory",
+      "icon": "🧠",
+      "summary": "Pointers, the stack and the heap. Quant interviewers love this.",
+      "row": 5,
+      "col": -1,
+      "requires": [
+        "dsa-deep-dive"
+      ],
+      "lessons": [
+        [
+          "mem-pointer",
+          "mem-stack-vs-heap",
+          "mem-address-of",
+          "mem-memory-leak"
+        ],
+        [
+          "mem-sizeof-pointer",
+          "mem-pointer-arithmetic",
+          "mem-dangling-pointer",
+          "mem-cache-locality"
+        ]
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "icon": "🌐",
+      "summary": "TCP, DNS, HTTP and what happens when you type a URL.",
+      "row": 5,
+      "col": 1,
+      "requires": [
+        "dsa-deep-dive"
+      ],
+      "lessons": [
+        [
+          "net-tcp-vs-udp",
+          "net-dns",
+          "net-http-404",
+          "net-https"
+        ],
+        [
+          "net-tcp-handshake",
+          "net-get-idempotent",
+          "net-osi-layer",
+          "net-cors"
+        ]
+      ]
+    },
+    {
+      "id": "os-threads",
+      "title": "OS and Threads",
+      "icon": "⚙️",
+      "summary": "Processes, threads, locks and deadlocks.",
+      "row": 6,
+      "col": -1,
+      "requires": [
+        "memory"
+      ],
+      "lessons": [
+        [
+          "os-process-vs-thread",
+          "os-kernel",
+          "os-race-condition",
+          "os-context-switch"
+        ],
+        [
+          "os-mutex-vs-semaphore",
+          "os-deadlock-conditions",
+          "os-system-call",
+          "os-fork-output"
+        ]
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "icon": "🗄️",
+      "summary": "SQL, joins, indexes and transactions.",
+      "row": 6,
+      "col": 1,
+      "requires": [
+        "networking"
+      ],
+      "lessons": [
+        [
+          "db-primary-key",
+          "db-select-where",
+          "db-inner-join",
+          "db-sql-vs-nosql"
+        ],
+        [
+          "db-index",
+          "db-acid",
+          "db-group-by",
+          "db-sql-injection"
+        ]
+      ]
+    },
+    {
+      "id": "system-design",
+      "title": "System Design",
+      "icon": "🏗️",
+      "summary": "Scaling, caching, queues and the CAP theorem.",
+      "row": 7,
+      "col": 0,
+      "requires": [
+        "os-threads",
+        "databases"
+      ],
+      "lessons": [
+        [
+          "sd-horizontal-scaling",
+          "sd-load-balancer",
+          "sd-cache",
+          "sd-cdn"
+        ],
+        [
+          "sd-cap",
+          "sd-message-queue",
+          "sd-rate-limiting",
+          "sd-sharding"
+        ]
+      ]
+    },
+    {
+      "id": "team-talk",
+      "title": "Team Talk",
+      "icon": "💬",
+      "summary": "Sound like you've been on the team for years.",
+      "row": 8,
+      "col": 0,
+      "requires": [
+        "system-design"
+      ],
+      "lessons": [
+        [
+          "term-idempotent",
+          "term-ci-cd",
+          "term-mvp",
+          "term-on-call"
+        ],
+        [
+          "term-sla-slo",
+          "term-five-nines",
+          "term-bikeshedding",
+          "term-yagni"
+        ]
+      ]
+    },
+    {
+      "id": "low-level-deep",
+      "title": "Low-Level Deep Dive",
+      "icon": "🔬",
+      "summary": "Struct padding, virtual memory and concurrency traps.",
+      "row": 9,
+      "col": -1,
+      "requires": [
+        "team-talk"
+      ],
+      "lessons": [
+        [
+          "mem-struct-padding",
+          "mem-virtual-memory",
+          "mem-false-sharing"
+        ],
+        [
+          "os-thrashing",
+          "os-priority-inversion",
+          "os-volatile"
+        ]
+      ]
+    },
+    {
+      "id": "backend-deep",
+      "title": "Backend Deep Dive",
+      "icon": "🛰️",
+      "summary": "HTTP/3, WebSockets, N+1 queries and isolation levels.",
+      "row": 9,
+      "col": 1,
+      "requires": [
+        "team-talk"
+      ],
+      "lessons": [
+        [
+          "net-head-of-line",
+          "net-websocket",
+          "net-tcp-time-wait"
+        ],
+        [
+          "db-normalization",
+          "db-n-plus-one",
+          "db-isolation-phantom"
+        ]
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "Scale",
+      "icon": "📈",
+      "summary": "Design problems and running systems in production.",
+      "row": 10,
+      "col": 0,
+      "requires": [
+        "low-level-deep",
+        "backend-deep"
+      ],
+      "lessons": [
+        [
+          "sd-consistent-hashing",
+          "sd-url-shortener",
+          "sd-idempotency-key",
+          "term-blast-radius",
+          "term-postmortem"
+        ]
+      ]
+    },
+    {
+      "id": "master-gauntlet",
+      "title": "Master Gauntlet",
+      "icon": "👑",
+      "summary": "The hardest question from every track. Finish this and you've earned the title.",
+      "row": 11,
+      "col": 0,
+      "requires": [
+        "scale"
+      ],
+      "lessons": [
+        [
+          "fund-integer-overflow",
+          "ds-union-find",
+          "algo-master-theorem",
+          "term-heisenbug"
+        ],
+        [
+          "mem-unique-ptr",
+          "os-memory-order",
+          "net-kernel-bypass",
+          "term-thundering-herd"
+        ],
+        [
+          "db-mvcc",
+          "sd-raft",
+          "term-conways-law"
+        ]
+      ]
+    }
+  ]
+}

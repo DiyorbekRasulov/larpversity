@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react-native';
 
-import Home from '@/app/(tabs)/index';
+import PracticeScreen from '@/app/(tabs)/practice';
 import { localDateString } from '@/lib/progress';
 
 jest.mock('expo-router', () => ({
@@ -40,9 +40,8 @@ jest.mock('@/lib/profile', () => ({
 const mockToday = localDateString();
 
 test('shows stats, special modes and track progress', async () => {
-  await render(<Home />);
+  await render(<PracticeScreen />);
   expect(await screen.findByText('Algorithms')).toBeTruthy();
-  expect(screen.getByText('Welcome back, Ada.')).toBeTruthy();
   expect(screen.getByText('120')).toBeTruthy();
   expect(screen.getByText('3')).toBeTruthy();
   expect(screen.getByText('25')).toBeTruthy();

@@ -1,4 +1,4 @@
-import { useIsFocused } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -10,7 +10,14 @@ import { loadStats } from '@/lib/lessons';
 import { useProfile } from '@/lib/profile';
 import { currentStreak, localDateString, rankForXp } from '@/lib/progress';
 import { supabase } from '@/lib/supabase';
-import type { Stats } from '@/lib/types';
+import type { Difficulty, Stats } from '@/lib/types';
+
+const LEVEL_LABELS: Record<Difficulty, string> = {
+  beginner: 'Beginner',
+  intermediate: 'Intermediate',
+  advanced: 'Advanced',
+  master: 'Master',
+};
 
 // Guests can't sign back in, so make sure they mean it.
 function confirmSignOut(isGuest: boolean) {
@@ -83,13 +90,17 @@ export default function ProfileScreen() {
       ))}
 
       <Text style={styles.section}>Account</Text>
+      <Text style={styles.muted}>
+        {profile?.display_name ?? 'No name yet'} · {LEVEL_LABELS[profile?.skill_level ?? 'beginner']} level
+      </Text>
+      <Button label="Edit profile" variant="secondary" onPress={() => router.push('/edit-profile')} />
       {isGuest ? (
-        <Text style={styles.muted}>
+        <Text style={styles.accountNote}>
           You&apos;re using a guest account. Your progress is saved, but only this browser or device
           can get back to it. Signing out or clearing site data loses it.
         </Text>
       ) : (
-        <Text style={styles.muted}>Signed in as {session?.user.email}</Text>
+        <Text style={styles.accountNote}>Signed in as {session?.user.email}</Text>
       )}
       <Button label="Sign out" variant="secondary" onPress={() => confirmSignOut(isGuest)} />
     </ScrollView>
@@ -178,6 +189,10 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   muted: {
+    color: colors.muted,
+  },
+  accountNote: {
+    marginTop: 20,
     color: colors.muted,
   },
   error: {

@@ -1,19 +1,16 @@
-// Builds supabase/seed.sql from the JSON files in content/questions.
+// Builds supabase/seed.sql from content/questions/*.json and content/path.json,
+// and writes src/constants/path.generated.json for the app.
 // Run with: npm run seed
-const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const contentDir = path.join(__dirname, '..', 'content', 'questions');
-const outFile = path.join(__dirname, '..', 'supabase', 'seed.sql');
+const { buildPathForApp, slugToUuid } = require('./content-utils');
 
-// Same slug always maps to the same UUID, so re-running the seed updates
-// questions in place instead of duplicating them.
-function slugToUuid(slug) {
-  const hex = crypto.createHash('sha1').update(`larpversity:${slug}`).digest('hex');
-  const variant = ((parseInt(hex[16], 16) & 0x3) | 0x8).toString(16);
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
-}
+const root = path.join(__dirname, '..');
+const contentDir = path.join(root, 'content', 'questions');
+const outFile = path.join(root, 'supabase', 'seed.sql');
+const pathFile = path.join(root, 'content', 'path.json');
+const appPathFile = path.join(root, 'src', 'constants', 'path.generated.json');
 
 function sql(value) {
   if (value === undefined || value === null) return 'null';
@@ -73,8 +70,24 @@ function build() {
     lines.push('');
   }
 
+  // Learning path lessons. Replaced wholesale so removed lessons don't linger.
+  const learningPath = JSON.parse(fs.readFileSync(pathFile, 'utf8'));
+  lines.push('delete from public.path_lessons;');
+  for (const node of learningPath.nodes) {
+    node.lessons.forEach((slugs, index) => {
+      const ids = slugs.map((slug) => `${sql(slugToUuid(slug))}::uuid`).join(', ');
+      lines.push(
+        `insert into public.path_lessons (node_id, lesson_index, question_ids) values (${sql(node.id)}, ${index}, array[${ids}]);`,
+      );
+    });
+  }
+  lines.push('');
+
   fs.writeFileSync(outFile, lines.join('\n'));
-  console.log(`Wrote ${total} questions from ${files.length} tracks to supabase/seed.sql`);
+  fs.writeFileSync(appPathFile, JSON.stringify(buildPathForApp(learningPath), null, 2) + '\n');
+  console.log(
+    `Wrote ${total} questions from ${files.length} tracks and ${learningPath.nodes.length} path nodes to supabase/seed.sql`,
+  );
 }
 
 build();
