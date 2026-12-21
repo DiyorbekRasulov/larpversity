@@ -6,6 +6,18 @@ export function localDateString(date: Date = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
+// Whole days since 1970-01-01 for a YYYY-MM-DD local date. Built from the
+// date's parts in UTC so daylight saving changes can't shift it.
+export function dayNumber(localDate: string) {
+  const [y, m, d] = localDate.split('-').map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+}
+
+// Weeks that start on Monday. 1970-01-01 was a Thursday, so shift by 3 days.
+export function weekNumber(localDate: string) {
+  return Math.floor((dayNumber(localDate) + 3) / 7);
+}
+
 // A streak only counts if the learner practiced today or yesterday.
 export function currentStreak(
   profile: { streak_days: number; last_active_on: string | null },

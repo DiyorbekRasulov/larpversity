@@ -779,6 +779,123 @@
           "options"
         ]
       ]
+    },
+    {
+      "id": "word-match",
+      "title": "Word Match",
+      "icon": "🧩",
+      "summary": "New format: match each term to its meaning, across every topic.",
+      "row": 1,
+      "col": -1,
+      "requires": [
+        "hello-code"
+      ],
+      "lessons": [
+        [
+          "51c467ea-66fb-58f2-993d-57ba25b9c762",
+          "1ed11ca8-d745-52c9-8b01-43f6d5e46f5d",
+          "c2078a49-b9af-5929-91f1-26b66e43e32d",
+          "dfc58f56-b51c-56a3-a48a-e796426709d5"
+        ],
+        [
+          "5771979f-931d-5910-934b-96468d90acee",
+          "57681f66-7468-56e1-b3ff-b10444ffa868",
+          "fa38a81c-039c-5d2d-93f6-437751338829",
+          "36aa18d9-c45f-582c-84e6-41386377258f"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "tech-debt",
+          "big-o",
+          "heap",
+          "http-status"
+        ],
+        [
+          "shell-navigation",
+          "acid",
+          "bid-ask",
+          "caching"
+        ]
+      ]
+    },
+    {
+      "id": "put-in-order",
+      "title": "Put It in Order",
+      "icon": "🔢",
+      "summary": "New format: handshakes, pipelines and what happens when you hit Enter.",
+      "row": 2,
+      "col": -1,
+      "requires": [
+        "word-match"
+      ],
+      "lessons": [
+        [
+          "7e686718-c18d-5129-8cae-6764d5a42bc4",
+          "4348634a-eedb-579d-b072-0816bdc59d7b",
+          "bd747d43-45a0-553d-a4bf-1ab3e5c178cd",
+          "a52d2213-d1e6-56f9-9c95-2d169eaebfab"
+        ],
+        [
+          "84da4720-c954-5d03-9e9f-e525ba5989dc",
+          "5de2abf9-67fe-5afd-ab4f-f19a7b69d479",
+          "7ed50099-fc96-5e3f-a0e6-2aec2e29efdc",
+          "8bf73fac-79c8-5c6b-be00-d399138ae59d"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "tcp-lifecycle",
+          "big-o",
+          "dns",
+          "pull-request"
+        ],
+        [
+          "ci-cd",
+          "cache-locality",
+          "osi-model",
+          "postmortem"
+        ]
+      ]
+    },
+    {
+      "id": "best-answer",
+      "title": "Best Answer",
+      "icon": "🎯",
+      "summary": "New format: several answers are defensible. Pick the one a senior engineer would.",
+      "row": 3,
+      "col": -1,
+      "requires": [
+        "put-in-order"
+      ],
+      "lessons": [
+        [
+          "92774de0-1870-54df-b893-5f9f60fe0424",
+          "e4071d36-210d-5df4-8701-7994650326dc",
+          "37437f7a-d10d-5758-a526-16f9300fed67",
+          "5845fc3c-9c63-510f-94d8-e52d95b31bd5"
+        ],
+        [
+          "9b9cb859-a5c3-5cec-a75a-60d9c3f95581",
+          "cdc92b73-c4bc-5e25-803f-f043b290812e",
+          "c231479c-3c72-5441-935d-3c9fa875f838",
+          "2cea699d-c8d8-5641-9126-b54659e0a72a"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "caching",
+          "base62",
+          "heisenbug",
+          "hash-map"
+        ],
+        [
+          "idempotency-key",
+          "yagni",
+          "signals",
+          "sharpe"
+        ]
+      ]
     }
   ]
 }

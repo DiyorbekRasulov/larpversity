@@ -216,6 +216,87 @@
         "hft"
       ],
       "concept": "kernel-bypass"
+    },
+    {
+      "id": "match-status-codes",
+      "difficulty": "beginner",
+      "kind": "matching",
+      "prompt": "Match each HTTP status code to its meaning.",
+      "pairs": [
+        [
+          "200",
+          "OK"
+        ],
+        [
+          "301",
+          "Moved permanently"
+        ],
+        [
+          "404",
+          "Not found"
+        ],
+        [
+          "503",
+          "Service unavailable"
+        ]
+      ],
+      "explanation": "2xx means success, 3xx redirect, 4xx a client problem, and 5xx a server problem. 503 usually means overloaded or down for maintenance.",
+      "tags": [
+        "matching"
+      ],
+      "concept": "http-status"
+    },
+    {
+      "id": "order-tcp-handshake",
+      "difficulty": "beginner",
+      "kind": "ordering",
+      "prompt": "Put the TCP three-way handshake in order.",
+      "items": [
+        "SYN",
+        "SYN-ACK",
+        "ACK"
+      ],
+      "explanation": "The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK. Only then can data flow, which is why each new connection costs a round trip.",
+      "tags": [
+        "ordering"
+      ],
+      "concept": "tcp-lifecycle"
+    },
+    {
+      "id": "order-url-to-page",
+      "difficulty": "intermediate",
+      "kind": "ordering",
+      "prompt": "You type a URL and press Enter. Put these steps in order.",
+      "items": [
+        "DNS lookup finds the IP address",
+        "TCP connection opens",
+        "TLS handshake encrypts the connection",
+        "Browser sends the HTTP request",
+        "Server responds and the page renders"
+      ],
+      "explanation": "Name to IP, then a connection, then encryption on top of it, then the request and response. It is one of the most common interview warm-up questions.",
+      "tags": [
+        "ordering"
+      ],
+      "concept": "dns"
+    },
+    {
+      "id": "order-osi",
+      "difficulty": "intermediate",
+      "kind": "ordering",
+      "prompt": "Order these OSI layers from the bottom (closest to the wire) up.",
+      "items": [
+        "Physical",
+        "Data link",
+        "Network",
+        "Transport",
+        "Application"
+      ],
+      "explanation": "Layer 1 physical, 2 data link (Ethernet), 3 network (IP), 4 transport (TCP/UDP), and 7 application (HTTP). Layers 5 and 6 rarely come up.",
+      "tags": [
+        "ordering"
+      ],
+      "concept": "osi-model"
     }
   ]
 }

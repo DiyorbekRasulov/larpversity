@@ -1,4 +1,5 @@
 import pathData from '@/constants/path.generated.json';
+import { loadQuestionsByIds } from '@/lib/lessons';
 import { supabase } from '@/lib/supabase';
 import type { Difficulty, Question } from '@/lib/types';
 
@@ -91,20 +92,7 @@ export async function loadCompletions(): Promise<Completion[]> {
 export async function loadPathLesson(nodeId: string, lessonIndex: number): Promise<Question[]> {
   const ids = PATH_NODES.find((n) => n.id === nodeId)?.lessons[lessonIndex];
   if (!ids) throw new Error('This lesson does not exist.');
-  const { data, error } = await supabase
-    .from('questions')
-    .select('id, track_id, difficulty, kind, prompt, code, choices')
-    .in('id', ids);
-  if (error) throw new Error(error.message);
-  // Keep the curriculum's order.
-  const byId = new Map((data as Question[]).map((q) => [q.id, q]));
-  const questions = ids.map((id) => byId.get(id)).filter((q): q is Question => !!q);
-  // A missing question could never be answered, so the lesson could never
-  // be completed. This means seed.sql is older than the app.
-  if (questions.length !== ids.length) {
-    throw new Error('Lesson content is out of date. Re-run supabase/seed.sql.');
-  }
-  return questions;
+  return loadQuestionsByIds(ids);
 }
 
 export type CompleteLessonResult = {

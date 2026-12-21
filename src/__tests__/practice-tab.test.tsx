@@ -24,9 +24,14 @@ const mockStats = {
   ],
 };
 
+jest.mock('@/lib/supabase', () => ({ supabase: {} }));
+jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
 jest.mock('@/lib/lessons', () => ({
-  MIXED: 'mixed',
-  REVIEW: 'review',
+  ...jest.requireActual('@/lib/lessons'),
   loadStats: () => Promise.resolve(mockStats),
 }));
 
@@ -48,4 +53,14 @@ test('shows stats, special modes and track progress', async () => {
   expect(screen.getByText('3/12')).toBeTruthy();
   expect(screen.getByText('Mixed interview')).toBeTruthy();
   expect(screen.getByText('Review mistakes')).toBeTruthy();
+  expect(screen.getByText('☀️ Daily challenge')).toBeTruthy();
+  expect(screen.getByText('📅 Weekly interview set')).toBeTruthy();
+});
+
+test('marks the daily challenge done once you finish it today', async () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { markSetDone } = require('@/lib/practice-done');
+  await markSetDone('daily');
+  await render(<PracticeScreen />);
+  expect(await screen.findByText('✓ Done today. Come back tomorrow.')).toBeTruthy();
 });

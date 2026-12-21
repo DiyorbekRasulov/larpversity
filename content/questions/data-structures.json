@@ -218,6 +218,53 @@
         "graphs"
       ],
       "concept": "union-find"
+    },
+    {
+      "id": "match-ds-uses",
+      "difficulty": "beginner",
+      "kind": "matching",
+      "prompt": "Match each data structure to a job it is great at.",
+      "pairs": [
+        [
+          "Stack",
+          "Undo button"
+        ],
+        [
+          "Queue",
+          "Breadth-first search"
+        ],
+        [
+          "Trie",
+          "Autocomplete"
+        ],
+        [
+          "Heap",
+          "Top K largest items"
+        ]
+      ],
+      "explanation": "Undo pops the most recent action (LIFO), BFS visits oldest first (FIFO), tries share prefixes, and a heap keeps the smallest or largest item on top.",
+      "tags": [
+        "matching"
+      ],
+      "concept": "heap"
+    },
+    {
+      "id": "best-username-check",
+      "difficulty": "beginner",
+      "kind": "best_answer",
+      "prompt": "You need to check whether a username is taken, millions of times a day. What is the best data structure?",
+      "choices": [
+        "A hash set",
+        "A sorted array with binary search",
+        "A linked list",
+        "A stack"
+      ],
+      "answer": "A hash set",
+      "explanation": "A hash set answers \"is it in there?\" in O(1) on average and handles new sign-ups in O(1). A sorted array gives O(log n) lookups but O(n) inserts. A linked list or stack would scan everything.",
+      "tags": [
+        "judgment"
+      ],
+      "concept": "hash-map"
     }
   ]
 }

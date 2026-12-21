@@ -3,10 +3,23 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 
 import { Button } from '@/components/button';
 import { ConceptCard } from '@/components/concept-card';
+import { MatchingInput } from '@/components/matching-input';
+import { OrderingInput } from '@/components/ordering-input';
 import { colors } from '@/constants/theme';
+import { matchingColumns } from '@/lib/arrange';
 import { conceptForQuestion } from '@/lib/concepts';
 import { goBack } from '@/lib/nav';
+import { SINGLE_CHOICE_KINDS } from '@/lib/types';
 import type { LessonRunner } from '@/lib/use-lesson-runner';
+
+const KIND_HINTS: Partial<Record<string, string>> = {
+  best_answer: 'PICK THE BEST ANSWER',
+  matching: 'MATCH EACH TERM',
+  ordering: 'PUT IN ORDER',
+};
+
+// Their answers are shown in place, so the verdict doesn't repeat them.
+const ARRANGED_KINDS = ['matching', 'ordering'];
 
 // One question at a time: prompt, code, choices or a text box, then the
 // server's verdict and explanation.
@@ -30,6 +43,7 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
         </Text>
       </View>
 
+      {KIND_HINTS[question.kind] && <Text style={styles.hint}>{KIND_HINTS[question.kind]}</Text>}
       <Text style={styles.prompt}>{question.prompt}</Text>
 
       {question.code && (
@@ -40,7 +54,27 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
         </View>
       )}
 
-      {question.shuffledChoices?.map((choice) => {
+      {question.kind === 'ordering' && question.shuffledChoices && (
+        <OrderingInput
+          key={question.id}
+          items={question.shuffledChoices}
+          correctAnswer={result?.correct_answer ?? null}
+          submitting={submitting}
+          onSubmit={submit}
+        />
+      )}
+
+      {question.kind === 'matching' && question.shuffledChoices && (
+        <MatchingInput
+          key={question.id}
+          {...matchingColumns(question.shuffledChoices)}
+          correctAnswer={result?.correct_answer ?? null}
+          submitting={submitting}
+          onSubmit={submit}
+        />
+      )}
+
+      {SINGLE_CHOICE_KINDS.includes(question.kind) && question.shuffledChoices?.map((choice) => {
         const isAnswer = !!result && choice === result.correct_answer;
         const pickedWrong = !!result && !result.is_correct && choice === response;
         return (
@@ -105,7 +139,9 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
           >
             {result.is_correct
               ? `Correct!${result.xp_gained ? ` +${result.xp_gained} XP` : ''}`
-              : `Not quite. Answer: ${result.correct_answer}`}
+              : ARRANGED_KINDS.includes(question.kind)
+                ? 'Not quite.'
+                : `Not quite. Answer: ${result.correct_answer}`}
           </Text>
           <Text style={styles.explanation}>{result.explanation}</Text>
           {/* Next stays above the card so it never lands below the fold. */}
@@ -143,6 +179,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 24,
+  },
+  hint: {
+    marginBottom: 6,
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 1,
+    color: colors.primary,
   },
   prompt: {
     fontSize: 20,

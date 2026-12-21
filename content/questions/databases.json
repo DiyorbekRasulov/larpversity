@@ -223,6 +223,35 @@
         "internals"
       ],
       "concept": "mvcc"
+    },
+    {
+      "id": "match-acid",
+      "difficulty": "intermediate",
+      "kind": "matching",
+      "prompt": "Match each ACID property to its guarantee.",
+      "pairs": [
+        [
+          "Atomicity",
+          "All or nothing"
+        ],
+        [
+          "Consistency",
+          "Rules and constraints always hold"
+        ],
+        [
+          "Isolation",
+          "Concurrent transactions don't interfere"
+        ],
+        [
+          "Durability",
+          "Committed data survives a crash"
+        ]
+      ],
+      "explanation": "ACID is why a bank transfer never half-happens, never breaks a constraint, never sees another transfer mid-flight, and is never lost after commit.",
+      "tags": [
+        "matching"
+      ],
+      "concept": "acid"
     }
   ]
 }

@@ -142,6 +142,54 @@
         "options"
       ],
       "concept": "options"
+    },
+    {
+      "id": "match-market-words",
+      "difficulty": "intermediate",
+      "kind": "matching",
+      "prompt": "Match each market term to its meaning.",
+      "pairs": [
+        [
+          "Bid",
+          "Highest price a buyer will pay"
+        ],
+        [
+          "Ask",
+          "Lowest price a seller will accept"
+        ],
+        [
+          "Spread",
+          "Ask minus bid"
+        ],
+        [
+          "Basis point",
+          "0.01%"
+        ]
+      ],
+      "explanation": "You buy at the ask and sell at the bid, so the spread is the cost of a round trip. Basis points measure small changes in rates and returns.",
+      "tags": [
+        "matching"
+      ],
+      "concept": "bid-ask"
+    },
+    {
+      "id": "best-sharpe-compare",
+      "difficulty": "advanced",
+      "kind": "best_answer",
+      "prompt": "Strategy A returns 20% with 40% volatility. Strategy B returns 10% with 5% volatility. The risk-free rate is 0. Which is better on a risk-adjusted basis?",
+      "choices": [
+        "B, with a Sharpe of 2.0 versus 0.5",
+        "A, because it earns twice as much",
+        "They are equally good",
+        "You cannot compare risk between strategies"
+      ],
+      "answer": "B, with a Sharpe of 2.0 versus 0.5",
+      "explanation": "Sharpe = return / volatility here: A is 20/40 = 0.5 and B is 10/5 = 2.0. With leverage you could scale B up to A's return with far less risk.",
+      "interviewStyle": "quant",
+      "tags": [
+        "judgment"
+      ],
+      "concept": "sharpe"
     }
   ]
 }

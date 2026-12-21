@@ -12,6 +12,52 @@ function slugToUuid(slug) {
 
 const CONCEPT_FIELDS = ['id', 'term', 'definition', 'example', 'sayIt'];
 
+// Must match src/lib/arrange.ts: the client joins its arrangement the same way.
+const SEP = ' | ';
+const norm = (s) => s.trim().replace(/\s+/g, ' ').toLowerCase();
+const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const scrambleKey = (id, text) => parseInt(crypto.createHash('sha1').update(`${id}:${text}`).digest('hex').slice(0, 8), 16);
+
+// Matching and ordering questions are written as pairs or items in the
+// correct order. The database gets them in a fixed scrambled order (the API
+// exposes choices, so they must not give the answer away), and the
+// answer becomes the correct arrangement joined with SEP.
+function expandQuestion(q, problems) {
+  if (q.kind !== 'ordering' && q.kind !== 'matching') return q;
+  const correct = q.kind === 'ordering' ? q.items : (q.pairs ?? []).map((p) => p[1]);
+  const lefts = q.kind === 'matching' ? (q.pairs ?? []).map((p) => p[0]) : [];
+  if (!Array.isArray(correct) || correct.length < 3 || correct.length > 6) {
+    problems.push(`${q.id}: ${q.kind} needs 3 to 6 ${q.kind === 'ordering' ? 'items' : 'pairs'}`);
+    return q;
+  }
+  for (const text of [...correct, ...lefts]) {
+    // Plain ASCII only, so JavaScript and Postgres normalize it identically.
+    if (typeof text !== 'string' || text !== text.trim() || !/^[\x20-\x7e]+$/.test(text) || text.includes('|')) {
+      problems.push(`${q.id}: entries must be trimmed, non-empty plain ASCII without "|": ${JSON.stringify(text)}`);
+    }
+  }
+  if (new Set(correct.map(norm)).size !== correct.length || new Set(lefts.map(norm)).size !== lefts.length) {
+    problems.push(`${q.id}: entries must be unique (ignoring case and spacing)`);
+  }
+  // A fixed scramble per question, so the seed is stable. It must not match
+  // the answer forwards or backwards, so try a few salts until one doesn't.
+  const same = (list) => list.every((item, i) => item === correct[i]);
+  let scrambled = correct;
+  for (let salt = 0; salt < 50; salt++) {
+    scrambled = [...correct].sort((a, b) => scrambleKey(`${q.id}:${salt}`, a) - scrambleKey(`${q.id}:${salt}`, b) || byText(a, b));
+    if (!same(scrambled) && !same([...scrambled].reverse())) break;
+  }
+  if (same(scrambled) || same([...scrambled].reverse())) {
+    problems.push(`${q.id}: couldn't find an order that hides the answer`);
+  }
+  const { items, pairs, ...rest } = q;
+  return {
+    ...rest,
+    choices: q.kind === 'ordering' ? scrambled : [...lefts, ...scrambled],
+    answer: correct.join(SEP),
+  };
+}
+
 function readJsonDir(dir) {
   return fs
     .readdirSync(dir)
@@ -45,6 +91,10 @@ function loadContent(root) {
   for (const c of concepts) {
     if (conceptIds.has(c.id)) problems.push(`duplicate concept id ${c.id}`);
     conceptIds.add(c.id);
+  }
+
+  for (const track of tracks) {
+    track.questions = track.questions.map((q) => expandQuestion(q, problems));
   }
 
   const conceptOfQuestion = new Map();
@@ -91,4 +141,19 @@ function buildConceptsForApp({ tracks, concepts }) {
   return { tracks: trackList, concepts: sorted, questionConcept };
 }
 
-module.exports = { buildConceptsForApp, buildPathForApp, loadContent, slugToUuid };
+// Question pools for the daily challenge and the weekly interview set. The
+// app picks from these by date, so everyone gets the same set with no request.
+function buildPracticeSetsForApp({ tracks }) {
+  const all = tracks.flatMap((t) => t.questions);
+  const ids = (qs) => qs.map((q) => slugToUuid(q.id)).sort();
+  return {
+    daily: {
+      beginner: ids(all.filter((q) => q.difficulty === 'beginner')),
+      intermediate: ids(all.filter((q) => q.difficulty === 'intermediate')),
+      hard: ids(all.filter((q) => q.difficulty === 'advanced' || q.difficulty === 'master')),
+    },
+    interview: ids(all.filter((q) => q.interviewStyle)),
+  };
+}
+
+module.exports = { SEP, buildConceptsForApp, buildPracticeSetsForApp, buildPathForApp, loadContent, slugToUuid };

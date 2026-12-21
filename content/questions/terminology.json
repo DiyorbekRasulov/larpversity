@@ -409,6 +409,125 @@
         "architecture"
       ],
       "concept": "conways-law"
+    },
+    {
+      "id": "match-team-words",
+      "difficulty": "beginner",
+      "kind": "matching",
+      "prompt": "Match each piece of engineer speak to what it means.",
+      "pairs": [
+        [
+          "PR",
+          "Request to merge your branch"
+        ],
+        [
+          "Refactor",
+          "Clean up code without changing behavior"
+        ],
+        [
+          "Tech debt",
+          "Future cost of shortcuts"
+        ],
+        [
+          "MVP",
+          "Smallest version users can try"
+        ]
+      ],
+      "explanation": "A PR gets your branch reviewed and merged, a refactor changes structure but not behavior, tech debt is the interest on shortcuts, and an MVP is the smallest thing worth shipping.",
+      "tags": [
+        "matching"
+      ],
+      "concept": "tech-debt"
+    },
+    {
+      "id": "order-git-workflow",
+      "difficulty": "beginner",
+      "kind": "ordering",
+      "prompt": "Put a typical Git workflow in order.",
+      "items": [
+        "Create a branch",
+        "Commit your changes",
+        "Push the branch",
+        "Open a pull request",
+        "Merge after review"
+      ],
+      "explanation": "Work happens on a branch, commits save it locally, push uploads it, the PR asks for review, and merging lands it on main.",
+      "tags": [
+        "ordering"
+      ],
+      "concept": "pull-request"
+    },
+    {
+      "id": "order-ci-cd",
+      "difficulty": "intermediate",
+      "kind": "ordering",
+      "prompt": "Put these CI/CD pipeline stages in order.",
+      "items": [
+        "Push code",
+        "Build and test in CI",
+        "Publish the artifact",
+        "Deploy to staging",
+        "Deploy to production"
+      ],
+      "explanation": "Every push is built and tested, a passing build is published as an artifact, and that same artifact goes to staging before production, so bugs get caught where they hurt least.",
+      "tags": [
+        "ordering"
+      ],
+      "concept": "ci-cd"
+    },
+    {
+      "id": "order-incident",
+      "difficulty": "beginner",
+      "kind": "ordering",
+      "prompt": "Put the steps of handling a production incident in order.",
+      "items": [
+        "Get paged by an alert",
+        "Mitigate to stop the bleeding",
+        "Find the root cause",
+        "Write a blameless postmortem"
+      ],
+      "explanation": "Mitigate first (roll back, fail over), then investigate. Users care that it stops; the root cause can wait an hour. The postmortem makes sure it does not happen again.",
+      "tags": [
+        "ordering"
+      ],
+      "concept": "postmortem"
+    },
+    {
+      "id": "best-flaky-test",
+      "difficulty": "intermediate",
+      "kind": "best_answer",
+      "prompt": "A test fails only sometimes in CI and never on your laptop. What is the best next step?",
+      "choices": [
+        "Look for timing or ordering dependencies, like shared state or a race",
+        "Re-run CI until it passes",
+        "Delete the test",
+        "Add sleep calls until it stops failing"
+      ],
+      "answer": "Look for timing or ordering dependencies, like shared state or a race",
+      "explanation": "Flaky tests usually point at real nondeterminism: test order, shared state, time, or concurrency. Re-running or sleeping hides the bug, and deleting the test loses the signal.",
+      "interviewStyle": "startup",
+      "tags": [
+        "judgment"
+      ],
+      "concept": "heisenbug"
+    },
+    {
+      "id": "best-yagni-review",
+      "difficulty": "beginner",
+      "kind": "best_answer",
+      "prompt": "A PR adds a plugin system \"in case we need it later\" for a feature with exactly one use. What is the best review comment?",
+      "choices": [
+        "Suggest removing it until a second use case appears",
+        "Approve it, since flexibility is always good",
+        "Ask them to add more plugins",
+        "Rewrite it yourself without telling them"
+      ],
+      "answer": "Suggest removing it until a second use case appears",
+      "explanation": "YAGNI: speculative abstractions cost time now and make the code harder to change later, usually in a direction nobody predicted. Build it when the second use case shows up.",
+      "tags": [
+        "judgment"
+      ],
+      "concept": "yagni"
     }
   ]
 }

@@ -4,13 +4,14 @@
 const fs = require('fs');
 const path = require('path');
 
-const { buildConceptsForApp, buildPathForApp, loadContent, slugToUuid } = require('./content-utils');
+const { buildConceptsForApp, buildPathForApp, buildPracticeSetsForApp, loadContent, slugToUuid } = require('./content-utils');
 
 const root = path.join(__dirname, '..');
 const outFile = path.join(root, 'supabase', 'seed.sql');
 const pathFile = path.join(root, 'content', 'path.json');
 const appPathFile = path.join(root, 'src', 'constants', 'path.generated.json');
 const appConceptsFile = path.join(root, 'src', 'constants', 'concepts.generated.json');
+const appPracticeFile = path.join(root, 'src', 'constants', 'practice.generated.json');
 
 function sql(value) {
   if (value === undefined || value === null) return 'null';
@@ -90,6 +91,7 @@ function build() {
     JSON.stringify(buildPathForApp(learningPath, content.conceptOfQuestion), null, 2) + '\n',
   );
   fs.writeFileSync(appConceptsFile, JSON.stringify(buildConceptsForApp(content), null, 2) + '\n');
+  fs.writeFileSync(appPracticeFile, JSON.stringify(buildPracticeSetsForApp(content), null, 2) + '\n');
   console.log(
     `Wrote ${total} questions from ${content.tracks.length} tracks, ${content.concepts.length} concepts and ${learningPath.nodes.length} path nodes`,
   );

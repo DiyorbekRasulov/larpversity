@@ -5,7 +5,8 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { Button } from '@/components/button';
 import { ProgressBar } from '@/components/progress-bar';
 import { colors } from '@/constants/theme';
-import { loadStats, MIXED, REVIEW } from '@/lib/lessons';
+import { DAILY, DAILY_SIZE, loadStats, MIXED, REVIEW, WEEKLY, WEEKLY_SIZE } from '@/lib/lessons';
+import { loadDoneSets } from '@/lib/practice-done';
 import { useProfile } from '@/lib/profile';
 import { currentStreak, localDateString } from '@/lib/progress';
 import type { Stats } from '@/lib/types';
@@ -14,6 +15,7 @@ export default function PracticeScreen() {
   const { profile, refresh } = useProfile();
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState({ daily: false, weekly: false });
 
   const isFocused = useIsFocused();
 
@@ -24,6 +26,9 @@ export default function PracticeScreen() {
         setError(null);
       })
       .catch((e: Error) => setError(e.message));
+    loadDoneSets().then((d) =>
+      setDone((prev) => (prev.daily === d.daily && prev.weekly === d.weekly ? prev : d)),
+    );
   }, []);
 
   // Refresh progress whenever you come back from a lesson.
@@ -58,11 +63,33 @@ export default function PracticeScreen() {
       </View>
 
       <View style={styles.row}>
-        <Link href={{ pathname: '/practice/[track]', params: { track: MIXED } }} asChild>
+        <Link href={{ pathname: '/practice/[track]', params: { track: DAILY } }} asChild>
           <Pressable
             accessibilityRole="button"
             style={StyleSheet.flatten([styles.card, styles.rowCard, styles.highlight])}
           >
+            <Text style={styles.cardTitle}>☀️ Daily challenge</Text>
+            <Text style={styles.cardBody}>
+              {done.daily ? '✓ Done today. Come back tomorrow.' : `Today's ${DAILY_SIZE} questions, easy to hard`}
+            </Text>
+          </Pressable>
+        </Link>
+        <Link href={{ pathname: '/practice/[track]', params: { track: WEEKLY } }} asChild>
+          <Pressable
+            accessibilityRole="button"
+            style={StyleSheet.flatten([styles.card, styles.rowCard, styles.highlight])}
+          >
+            <Text style={styles.cardTitle}>📅 Weekly interview set</Text>
+            <Text style={styles.cardBody}>
+              {done.weekly ? '✓ Done this week. New set on Monday.' : `${WEEKLY_SIZE} interview-style questions, new every Monday`}
+            </Text>
+          </Pressable>
+        </Link>
+      </View>
+
+      <View style={styles.row}>
+        <Link href={{ pathname: '/practice/[track]', params: { track: MIXED } }} asChild>
+          <Pressable accessibilityRole="button" style={StyleSheet.flatten([styles.card, styles.rowCard])}>
             <Text style={styles.cardTitle}>Mixed interview</Text>
             <Text style={styles.cardBody}>10 questions from every track and level</Text>
           </Pressable>

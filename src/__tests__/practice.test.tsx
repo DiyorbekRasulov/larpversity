@@ -11,9 +11,14 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ track: mockTrack }),
 }));
 
+jest.mock('@/lib/supabase', () => ({ supabase: {} }));
+jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
 jest.mock('@/lib/lessons', () => ({
-  MIXED: 'mixed',
-  REVIEW: 'review',
+  ...jest.requireActual('@/lib/lessons'),
   loadLesson: (...args: unknown[]) => mockLoadLesson(...args),
   recordAttempt: (...args: unknown[]) => mockRecordAttempt(...args),
 }));
@@ -46,7 +51,7 @@ beforeEach(() => {
 
 test('pre-renders every track plus mixed and review', () => {
   const tracks = generateStaticParams().map((p) => p.track);
-  expect(tracks).toEqual(expect.arrayContaining(['terminology', 'algorithms', 'mixed', 'review']));
+  expect(tracks).toEqual(expect.arrayContaining(['terminology', 'algorithms', 'mixed', 'review', 'daily', 'weekly']));
 });
 
 test('sends the answer to the server and shows its verdict and XP', async () => {
@@ -121,4 +126,44 @@ test('a wrong answer teaches the concept card; a right one offers it', async () 
   expect(screen.queryByText('🎭 Say it like this')).toBeNull();
   await fireEvent.press(screen.getByText('📖 Show the Binary search card'));
   expect(screen.getByText('🎭 Say it like this')).toBeTruthy();
+});
+
+test('ordering: tap items into place, remove one, then check sends the whole order', async () => {
+  const ordering = { ...question, id: 'q-order', kind: 'ordering', prompt: 'Order the handshake', choices: ['ACK', 'SYN', 'SYN-ACK'] };
+  mockLoadLesson.mockResolvedValue([ordering]);
+  mockRecordAttempt.mockResolvedValue({ ...right, correct_answer: 'SYN | SYN-ACK | ACK' });
+  await render(<Practice />);
+
+  await fireEvent.press(await screen.findByLabelText('Place SYN at position 1'));
+  await fireEvent.press(screen.getByLabelText('Place ACK at position 2'));
+  // Changed my mind: send ACK back.
+  await fireEvent.press(screen.getByLabelText('Position 2: ACK. Tap to remove.'));
+  await fireEvent.press(screen.getByLabelText('Place SYN-ACK at position 2'));
+  await fireEvent.press(screen.getByLabelText('Place ACK at position 3'));
+  await fireEvent.press(screen.getByText('Check'));
+
+  expect(mockRecordAttempt).toHaveBeenCalledWith('q-order', 'SYN | SYN-ACK | ACK', expect.any(String));
+  expect(await screen.findByText(/Correct!/)).toBeTruthy();
+});
+
+test('matching: pick a term, then its match; check sends matches in term order', async () => {
+  const matching = {
+    ...question,
+    id: 'q-match',
+    kind: 'matching',
+    prompt: 'Match the codes',
+    choices: ['200', '404', 'Not found', 'OK'],
+  };
+  mockLoadLesson.mockResolvedValue([matching]);
+  mockRecordAttempt.mockResolvedValue({ ...right, is_correct: false, xp_gained: 0, correct_answer: 'OK | Not found' });
+  await render(<Practice />);
+
+  // The first term starts selected, and picking a match moves on to the next.
+  await fireEvent.press(await screen.findByLabelText('Match Not found with 200'));
+  await fireEvent.press(screen.getByLabelText('Match OK with 404'));
+  await fireEvent.press(screen.getByText('Check'));
+
+  expect(mockRecordAttempt).toHaveBeenCalledWith('q-match', 'Not found | OK', expect.any(String));
+  expect(await screen.findByText('Not quite.')).toBeTruthy();
+  expect(screen.getByText('Answer: OK')).toBeTruthy();
 });

@@ -1,14 +1,15 @@
 import path from 'path';
 
 import appConcepts from '@/constants/concepts.generated.json';
+import practiceSets from '@/constants/practice.generated.json';
 import {
   CONCEPTS,
   DAILY_POOL,
   conceptForQuestion,
-  dayNumber,
   larpOfTheDay,
   searchConcepts,
 } from '@/lib/concepts';
+import { dayNumber } from '@/lib/progress';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { buildConceptsForApp, loadContent, slugToUuid } = require('../../scripts/content-utils');
@@ -81,4 +82,10 @@ describe('library search', () => {
   test('returns nothing for nonsense', () => {
     expect(searchConcepts('zzzqqq', null)).toEqual([]);
   });
+});
+
+test('the practice pools are up to date (run npm run seed)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { buildPracticeSetsForApp } = require('../../scripts/content-utils');
+  expect(practiceSets).toEqual(buildPracticeSetsForApp(loadContent(root)));
 });

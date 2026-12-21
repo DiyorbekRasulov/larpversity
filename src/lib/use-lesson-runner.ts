@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 
+import { matchingColumns } from '@/lib/arrange';
 import { recordAttempt } from '@/lib/lessons';
 import { localDateString } from '@/lib/progress';
 import { shuffle } from '@/lib/shuffle';
@@ -7,11 +8,18 @@ import type { AttemptResult, Question } from '@/lib/types';
 
 export type LessonQuestion = Question & { shuffledChoices: string[] | null };
 
+function shuffleChoices(q: Question): string[] | null {
+  if (!q.choices || q.kind === 'true_false') return q.choices;
+  if (q.kind === 'matching') {
+    // Keep the terms in place; shuffle only the column you match them to.
+    const { lefts, rights } = matchingColumns(q.choices);
+    return [...lefts, ...shuffle(rights)];
+  }
+  return shuffle(q.choices);
+}
+
 export function prepareQuestions(questions: Question[]): LessonQuestion[] {
-  return questions.map((q) => ({
-    ...q,
-    shuffledChoices: q.choices && q.kind !== 'true_false' ? shuffle(q.choices) : q.choices,
-  }));
+  return questions.map((q) => ({ ...q, shuffledChoices: shuffleChoices(q) }));
 }
 
 // Steps through a list of questions: sends each answer to the server for

@@ -221,6 +221,92 @@
         "distributed-systems"
       ],
       "concept": "consensus"
+    },
+    {
+      "id": "match-system-parts",
+      "difficulty": "beginner",
+      "kind": "matching",
+      "prompt": "Match each system design component to its job.",
+      "pairs": [
+        [
+          "Load balancer",
+          "Spreads requests across servers"
+        ],
+        [
+          "CDN",
+          "Serves static files near users"
+        ],
+        [
+          "Message queue",
+          "Buffers work between services"
+        ],
+        [
+          "Cache",
+          "Keeps hot data in fast memory"
+        ]
+      ],
+      "explanation": "These four show up in almost every system design interview. Know what each one buys you and what it costs.",
+      "tags": [
+        "matching"
+      ],
+      "concept": "caching"
+    },
+    {
+      "id": "best-hot-reads",
+      "difficulty": "intermediate",
+      "kind": "best_answer",
+      "prompt": "Your database is overloaded because the same few popular product pages are read thousands of times a second. What is the best first fix?",
+      "choices": [
+        "Add a cache in front of the database for those reads",
+        "Shard the database across several machines",
+        "Buy a much bigger database server",
+        "Rewrite the service in a faster language"
+      ],
+      "answer": "Add a cache in front of the database for those reads",
+      "explanation": "The load is a few hot, repeated reads, which is exactly what a cache absorbs cheaply. A bigger server only buys time, sharding adds a lot of complexity for a read problem, and the language is not the bottleneck.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "judgment"
+      ],
+      "concept": "caching"
+    },
+    {
+      "id": "best-design-start",
+      "difficulty": "beginner",
+      "kind": "best_answer",
+      "prompt": "An interviewer says \"Design a URL shortener.\" What is the best first thing to do?",
+      "choices": [
+        "Ask clarifying questions about scale and requirements",
+        "Start drawing the database schema",
+        "Explain consistent hashing",
+        "Pick the programming language"
+      ],
+      "answer": "Ask clarifying questions about scale and requirements",
+      "explanation": "Requirements drive every later choice: 100 links a day and 100,000 a second are different systems. Interviewers grade how you scope the problem before they grade the details.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "judgment"
+      ],
+      "concept": "base62"
+    },
+    {
+      "id": "best-payment-retry",
+      "difficulty": "advanced",
+      "kind": "best_answer",
+      "prompt": "A payment request timed out, so you don't know whether the charge went through. What is the best approach?",
+      "choices": [
+        "Retry with the same idempotency key",
+        "Retry right away as a brand-new request",
+        "Tell the user the payment failed",
+        "Charge again and refund later if it was a duplicate"
+      ],
+      "answer": "Retry with the same idempotency key",
+      "explanation": "The same key lets the server recognize the retry and return the first result instead of charging twice. A new request risks a double charge, and telling the user it failed may be false.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "judgment"
+      ],
+      "concept": "idempotency-key"
     }
   ]
 }

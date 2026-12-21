@@ -6,13 +6,13 @@ Runs on the web, iOS and Android from one TypeScript codebase.
 
 ## Features
 
-- 14 tracks and 160 questions, from "Engineer Speak" jargon to memory, OS, networking, databases, system design, Linux, full-stack web, frameworks, distributed systems and quant trading
+- 14 tracks and 184 questions, from "Engineer Speak" jargon to memory, OS, networking, databases, system design, Linux, full-stack web, frameworks, distributed systems and quant trading
 - **Teach, then test:** 147 concept cards, each with a plain-English definition, an example and a "say it like this" line. Every lesson opens with its cards, and a wrong answer shows the card again
 - **Larp of the day:** one phrase a day to drop in conversation, the same for everyone
 - **Library:** every card, searchable and filterable by track
-- Questions from beginner to master: multiple choice, true/false, fill in the blank and "what does this code print"
+- Questions from beginner to master in seven formats: multiple choice, true/false, fill in the blank, "what does this code print", pick the best answer, matching, and put in order
 - **Learn:** a scrollable skill tree of 15 nodes and 31 lessons, with branches, locked nodes, a Continue button and a bonus for each finished lesson
-- **Practice:** drill any track in any order, plus a mixed interview mode and a review-your-mistakes mode
+- **Practice:** a daily challenge (5 questions, easy to hard) and a weekly interview set (10 questions, new every Monday), plus any track in any order, a mixed interview mode and review-your-mistakes
 - Onboarding that asks your level and opens the tree from there, and an Edit profile screen to change it later
 - XP, daily streaks, rank titles from Intern to Distinguished Engineer, and per-track progress
 - Try it as a guest, no email needed
@@ -21,6 +21,8 @@ Runs on the web, iOS and Android from one TypeScript codebase.
 
 - **Answers never reach the browser.** The questions API only exposes prompts and choices. A Postgres function (`record_attempt`) grades each answer, reveals the explanation, and awards XP inside one locked transaction, so XP can't be faked or double-counted.
 - **One request per screen.** Practice lessons come from `next_lesson` / `review_lesson`, and the practice and profile screens from `my_stats`, instead of downloading tables to the client.
+- **Matching and ordering are graded like everything else.** The arrangement is sent as one string (`a | b | c`) and compared on the server, so answers stay hidden. The seed stores the options in a scrambled order that is checked not to give the answer away, and older app versions that can't show the new formats never receive them.
+- **Daily and weekly sets need no backend.** The app picks them from bundled question pools by date with a stable hash, so everyone gets the same set and new questions don't reshuffle today's.
 - **Cards cost nothing to serve.** Concept cards are bundled with the app (about 30 KB gzipped), so lessons, the library and Larp of the day need no extra requests or tables.
 - **The tree ships with the app.** `content/path.json` is bundled, so the tree draws instantly with no request. The database keeps its own copy of each lesson's question list (`path_lessons`, hidden from the API) so `complete_lesson` can check that every question was answered before paying the bonus.
 - **Free-tier friendly.** The web app is a static export on GitHub Pages, every lesson page is pre-rendered so links and refreshes work, and a scheduled workflow keeps the free Supabase project from pausing.
@@ -74,7 +76,7 @@ All tables use Postgres row level security. Learners can read and edit only thei
 
 ## Question bank
 
-Questions live in `content/questions/`, one JSON file per track. Every question has a difficulty (beginner, intermediate, advanced, master), a format (multiple choice, true/false, fill in the blank, code output), an explanation, and an optional interview style (big tech, quant, startup).
+Questions live in `content/questions/`, one JSON file per track. Matching questions list `pairs` and ordering questions list `items`, both in the correct order; the seed script builds their choices and answer. Every question has a difficulty (beginner, intermediate, advanced, master), a format (multiple choice, true/false, fill in the blank, code output), an explanation, and an optional interview style (big tech, quant, startup).
 
 To add or edit questions:
 

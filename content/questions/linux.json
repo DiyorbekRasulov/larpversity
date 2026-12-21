@@ -141,6 +141,53 @@
         "processes"
       ],
       "concept": "signals"
+    },
+    {
+      "id": "match-linux-commands",
+      "difficulty": "beginner",
+      "kind": "matching",
+      "prompt": "Match each command to what it does.",
+      "pairs": [
+        [
+          "ls",
+          "List files"
+        ],
+        [
+          "cd",
+          "Change directory"
+        ],
+        [
+          "grep",
+          "Search text for a pattern"
+        ],
+        [
+          "chmod",
+          "Change file permissions"
+        ]
+      ],
+      "explanation": "These four cover most of your first week in a terminal: look around, move around, search, and fix \"Permission denied\".",
+      "tags": [
+        "matching"
+      ],
+      "concept": "shell-navigation"
+    },
+    {
+      "id": "best-stop-process",
+      "difficulty": "intermediate",
+      "kind": "best_answer",
+      "prompt": "A server process is hung. What is the best way to stop it?",
+      "choices": [
+        "Send SIGTERM first, then SIGKILL if it doesn't exit",
+        "Send SIGKILL (kill -9) right away",
+        "Reboot the machine",
+        "Delete the program files"
+      ],
+      "answer": "Send SIGTERM first, then SIGKILL if it doesn't exit",
+      "explanation": "SIGTERM lets the process flush data and close connections. SIGKILL cannot be caught, so it is the fallback. Rebooting takes down everything else on the box.",
+      "tags": [
+        "judgment"
+      ],
+      "concept": "signals"
     }
   ]
 }

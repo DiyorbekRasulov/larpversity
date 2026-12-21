@@ -1,4 +1,5 @@
 import data from '@/constants/concepts.generated.json';
+import { dayNumber } from '@/lib/progress';
 
 export type Concept = {
   id: string;
@@ -32,13 +33,6 @@ export function conceptForQuestion(questionId: string): Concept | null {
 
 export function conceptsByIds(ids: string[]): Concept[] {
   return ids.map(conceptById).filter((c): c is Concept => !!c);
-}
-
-// Whole days since 1970-01-01 for a YYYY-MM-DD local date. Built from the
-// date's parts in UTC so daylight saving changes can't shift it.
-export function dayNumber(localDate: string) {
-  const [y, m, d] = localDate.split('-').map(Number);
-  return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
 }
 
 function gcd(a: number, b: number): number {

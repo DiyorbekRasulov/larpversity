@@ -1,7 +1,18 @@
 export const DIFFICULTIES = ['beginner', 'intermediate', 'advanced', 'master'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
-export const QUESTION_KINDS = ['multiple_choice', 'true_false', 'fill_blank', 'code_output'] as const;
+export const QUESTION_KINDS = [
+  'multiple_choice',
+  'true_false',
+  'fill_blank',
+  'code_output',
+  'best_answer',
+  'matching',
+  'ordering',
+] as const;
+
+// Kinds answered by tapping one of the choices.
+export const SINGLE_CHOICE_KINDS: QuestionKind[] = ['multiple_choice', 'true_false', 'code_output', 'best_answer'];
 export type QuestionKind = (typeof QUESTION_KINDS)[number];
 
 // What the app can see of a question. Answers and explanations stay on the

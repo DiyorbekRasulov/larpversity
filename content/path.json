@@ -501,6 +501,81 @@
           "quant-call"
         ]
       ]
+    },
+    {
+      "id": "word-match",
+      "title": "Word Match",
+      "icon": "🧩",
+      "summary": "New format: match each term to its meaning, across every topic.",
+      "row": 1,
+      "col": -1,
+      "requires": [
+        "hello-code"
+      ],
+      "lessons": [
+        [
+          "match-team-words",
+          "match-big-o",
+          "match-ds-uses",
+          "match-status-codes"
+        ],
+        [
+          "match-linux-commands",
+          "match-acid",
+          "match-market-words",
+          "match-system-parts"
+        ]
+      ]
+    },
+    {
+      "id": "put-in-order",
+      "title": "Put It in Order",
+      "icon": "🔢",
+      "summary": "New format: handshakes, pipelines and what happens when you hit Enter.",
+      "row": 2,
+      "col": -1,
+      "requires": [
+        "word-match"
+      ],
+      "lessons": [
+        [
+          "order-tcp-handshake",
+          "order-big-o",
+          "order-url-to-page",
+          "order-git-workflow"
+        ],
+        [
+          "order-ci-cd",
+          "order-memory-hierarchy",
+          "order-osi",
+          "order-incident"
+        ]
+      ]
+    },
+    {
+      "id": "best-answer",
+      "title": "Best Answer",
+      "icon": "🎯",
+      "summary": "New format: several answers are defensible. Pick the one a senior engineer would.",
+      "row": 3,
+      "col": -1,
+      "requires": [
+        "put-in-order"
+      ],
+      "lessons": [
+        [
+          "best-hot-reads",
+          "best-design-start",
+          "best-flaky-test",
+          "best-username-check"
+        ],
+        [
+          "best-payment-retry",
+          "best-yagni-review",
+          "best-stop-process",
+          "best-sharpe-compare"
+        ]
+      ]
     }
   ]
 }

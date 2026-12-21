@@ -239,6 +239,24 @@
         "raii"
       ],
       "concept": "raii"
+    },
+    {
+      "id": "order-memory-hierarchy",
+      "difficulty": "intermediate",
+      "kind": "ordering",
+      "prompt": "Order this storage from slowest to fastest.",
+      "items": [
+        "SSD",
+        "RAM",
+        "L2 cache",
+        "L1 cache",
+        "CPU registers"
+      ],
+      "explanation": "Each step up is roughly an order of magnitude faster and smaller: an SSD read takes tens of microseconds, RAM about 100 ns, L1 about 1 ns. That gap is why cache locality matters.",
+      "tags": [
+        "ordering"
+      ],
+      "concept": "cache-locality"
     }
   ]
 }

@@ -7,14 +7,18 @@ import { Centered, Loading } from '@/components/centered';
 import { QuestionView } from '@/components/question-view';
 import { TRACK_IDS } from '@/constants/tracks';
 import { colors } from '@/constants/theme';
-import { loadLesson, MIXED, REVIEW } from '@/lib/lessons';
+import { DAILY, loadLesson, REVIEW, SPECIAL_LESSONS, WEEKLY } from '@/lib/lessons';
+import { markSetDone } from '@/lib/practice-done';
+import { localDateString } from '@/lib/progress';
 import { goBack } from '@/lib/nav';
 import { prepareQuestions, useLessonRunner, type LessonQuestion } from '@/lib/use-lesson-runner';
 
 // Pre-render a page per lesson so refreshing or sharing a link works on GitHub Pages.
 export function generateStaticParams() {
-  return [...TRACK_IDS, MIXED, REVIEW].map((track) => ({ track }));
+  return [...TRACK_IDS, ...SPECIAL_LESSONS].map((track) => ({ track }));
 }
+
+const LABELS: Record<string, string> = { [DAILY]: 'Daily challenge', [WEEKLY]: 'Weekly interview set' };
 
 export default function Practice() {
   const { track } = useLocalSearchParams<{ track: string }>();
@@ -23,10 +27,14 @@ export default function Practice() {
   const runner = useLessonRunner(questions ?? []);
 
   useEffect(() => {
-    loadLesson(track)
+    loadLesson(track, localDateString())
       .then((lesson) => setQuestions(prepareQuestions(lesson)))
       .catch((e: Error) => setLoadError(e.message));
   }, [track]);
+
+  useEffect(() => {
+    if (runner.finished) markSetDone(track);
+  }, [runner.finished, track]);
 
   if (loadError) {
     return (
@@ -58,7 +66,9 @@ export default function Practice() {
     const missed = runner.total - runner.score;
     return (
       <Centered>
-        <Text style={styles.title}>Practice complete</Text>
+        <Text style={styles.title}>
+          {track === DAILY ? 'Daily challenge done' : track === WEEKLY ? 'Weekly set done' : 'Practice complete'}
+        </Text>
         <Text style={styles.subtitle}>
           {runner.score} / {runner.total} correct · +{runner.xpEarned} XP
         </Text>
@@ -78,7 +88,7 @@ export default function Practice() {
     );
   }
 
-  return <QuestionView runner={runner} />;
+  return <QuestionView runner={runner} label={LABELS[track]} />;
 }
 
 const styles = StyleSheet.create({
