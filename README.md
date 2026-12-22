@@ -6,16 +6,16 @@ Runs on the web, iOS and Android from one TypeScript codebase.
 
 ## Features
 
-- 14 tracks and 184 questions, from "Engineer Speak" jargon to memory, OS, networking, databases, system design, Linux, full-stack web, frameworks, distributed systems and quant trading
-- **Teach, then test:** 147 concept cards, each with a plain-English definition, an example and a "say it like this" line. Every lesson opens with its cards, and a wrong answer shows the card again
+- 17 tracks and 208 questions, from "Engineer Speak" jargon to memory, OS, networking, databases, system design, Linux, Git, full-stack web, frameworks, distributed systems, cloud and DevOps, security and quant trading
+- **Teach, then test:** 167 concept cards, each with a plain-English definition, an example and a "say it like this" line. Every lesson opens with its cards, and a wrong answer shows the card again
 - **Larp of the day:** one phrase a day to drop in conversation, the same for everyone
 - **Library:** every card, searchable and filterable by track
 - Questions from beginner to master in seven formats: multiple choice, true/false, fill in the blank, "what does this code print", pick the best answer, matching, and put in order
-- **Learn:** a scrollable skill tree of 15 nodes and 31 lessons, with branches, locked nodes, a Continue button and a bonus for each finished lesson
+- **Learn:** a scrollable skill tree of 26 nodes and 53 lessons, with branches, locked nodes, a Continue button and a bonus for each finished lesson
 - **Practice:** a daily challenge (5 questions, easy to hard) and a weekly interview set (10 questions, new every Monday), plus any track in any order, a mixed interview mode and review-your-mistakes
 - Onboarding that asks your level and opens the tree from there, and an Edit profile screen to change it later
 - XP, daily streaks, rank titles from Intern to Distinguished Engineer, and per-track progress
-- Try it as a guest, no email needed
+- Try it as a guest, no email needed, then **Save my progress** to turn the guest into a real account without losing XP, streak or lessons
 
 ## How it's built
 
@@ -45,6 +45,8 @@ You need Node.js 22 or newer.
    ```
 
 2. Create a free project at [supabase.com](https://supabase.com). In the SQL Editor, run each file in `supabase/migrations/` in order, then run `supabase/seed.sql` to load the question bank. Under Authentication > Sign In / Providers, turn on **Allow anonymous sign-ins** for guest mode.
+
+   For **Save my progress** (guest to real account), open Authentication > URL Configuration. Set **Site URL** to your deployed address (for example `https://<you>.github.io/larpversity/`) and add `https://<you>.github.io/larpversity/**` and `http://localhost:8081/**` to **Redirect URLs**. Supabase's built-in email sender only delivers to your own team's addresses and a few emails an hour, so for real users add a free SMTP provider (such as Resend) under Authentication > Emails > SMTP Settings. In the **Change email address** template, replace the "from {{ .Email }}" wording, since guests have no old email. Leave **Secure password change** off.
 
 3. Copy `.env.example` to `.env.local` and fill in your project URL and publishable key from Project Settings > API Keys.
 

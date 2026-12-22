@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/constants/theme';
 import type { NodeProgress } from '@/lib/path';
 
-export const ROW_HEIGHT = 168;
+export const ROW_HEIGHT = 184;
 const CIRCLE = 76;
 const LINE = 4;
 const TOP_PADDING = 32;
@@ -72,7 +72,9 @@ function Edge({ fromCol, toCol, fromRow, lit }: { fromCol: number; toCol: number
   const top = TOP_PADDING + fromRow * ROW_HEIGHT;
   const startY = top + CIRCLE + LABEL_HEIGHT;
   const endY = top + ROW_HEIGHT - 2;
-  const midY = Math.round((startY + endY) / 2);
+  // Branches turn just above the child, not halfway, so a line passing a
+  // side node's label doesn't look like it comes from that node.
+  const midY = endY - 12;
   const left = Math.min(colX(fromCol), colX(toCol));
   const width = Math.abs(colX(fromCol) - colX(toCol));
   if (width === 0) {

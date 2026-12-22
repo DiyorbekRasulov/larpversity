@@ -55,6 +55,18 @@
     {
       "id": "quant",
       "name": "Quant and Trading"
+    },
+    {
+      "id": "git",
+      "name": "Git and Version Control"
+    },
+    {
+      "id": "cloud-devops",
+      "name": "Cloud and DevOps"
+    },
+    {
+      "id": "security",
+      "name": "Security"
     }
   ],
   "concepts": [
@@ -1267,6 +1279,168 @@
       "example": "A put with a $50 strike when the stock is at $42: you can sell at 50 something worth 42, so it is worth $8.",
       "sayIt": "Buy puts as insurance: you pay the premium to cap the downside.",
       "track": "quant"
+    },
+    {
+      "id": "staging-commit",
+      "term": "Staging and commits",
+      "definition": "git add puts changes in the staging area; git commit saves everything staged as a snapshot with a message and a unique hash. Small, focused commits are easier to review and undo.",
+      "example": "git add login.ts && git commit -m \"Fix login redirect\" records just that file's change.",
+      "code": "git add login.ts\ngit commit -m \"Fix login redirect\"\ngit log --oneline",
+      "sayIt": "Let me split this into smaller commits so the history actually tells a story.",
+      "track": "git"
+    },
+    {
+      "id": "branches",
+      "term": "Branches",
+      "definition": "A branch is just a movable pointer to a commit. Creating one is instant, so teams make a branch for every feature or fix.",
+      "example": "git switch -c fix-login creates a branch and moves you onto it.",
+      "sayIt": "Branch off main, fix it there, and open a PR. Never commit straight to main.",
+      "track": "git"
+    },
+    {
+      "id": "remotes",
+      "term": "Remotes: push, fetch and pull",
+      "definition": "A remote (usually called origin) is the shared copy on GitHub. push uploads your commits, fetch downloads others' commits without touching your work, and pull is fetch plus merge (or rebase).",
+      "example": "git pull before you start in the morning; git push when your branch is ready for review.",
+      "sayIt": "Fetch first and look before you pull, so you know what you're merging.",
+      "track": "git"
+    },
+    {
+      "id": "merge-conflicts",
+      "term": "Merge conflicts",
+      "definition": "When two branches change the same lines differently, Git can't choose, so it stops and marks the conflict in the file for you to resolve by hand.",
+      "example": "Two people edit the same function signature on different branches; merging the second shows <<<<<<< markers.",
+      "sayIt": "Small PRs merged often means fewer conflicts. Long-lived branches are where conflicts breed.",
+      "track": "git"
+    },
+    {
+      "id": "revert-reset",
+      "term": "Revert vs reset",
+      "definition": "git revert makes a new commit that undoes an old one, so shared history stays intact. git reset moves the branch pointer back, rewriting history, which is only safe for commits nobody else has.",
+      "example": "A bad commit already on main: revert it. A messy local commit you haven't pushed: reset it.",
+      "sayIt": "It's already on main, so revert it. Don't rewrite shared history.",
+      "track": "git"
+    },
+    {
+      "id": "merge-rebase",
+      "term": "Merge vs rebase",
+      "definition": "Merge joins two branches with a merge commit and keeps history exactly as it happened. Rebase replays your commits on top of another branch for a straight, linear history, but it rewrites those commits.",
+      "example": "git rebase main on your feature branch before opening a PR gives reviewers a clean line of commits.",
+      "sayIt": "Rebase your own branch all you want, but never rebase something other people have pulled.",
+      "track": "git"
+    },
+    {
+      "id": "containers",
+      "term": "Containers and Docker",
+      "definition": "A container packages an app with everything it needs (libraries, runtime, config) and runs it isolated on a shared OS kernel. Docker builds images from a Dockerfile and runs them on any machine with a compatible kernel and CPU architecture.",
+      "example": "The same image runs on your laptop, in CI and in production, so \"works on my machine\" goes away. (An image built for x86 needs an ARM build to run natively on ARM.)",
+      "analogy": "A shipping container: whatever is inside, every port and ship knows how to handle the box.",
+      "sayIt": "Let's containerize it so dev, CI and prod all run the exact same image.",
+      "track": "cloud-devops"
+    },
+    {
+      "id": "kubernetes",
+      "term": "Kubernetes",
+      "definition": "A container orchestrator: you declare how many copies of each container you want, and it schedules them on machines, restarts crashed ones, scales them and routes traffic.",
+      "example": "A deployment says \"run 3 replicas of api:v2\"; if a node dies, Kubernetes starts the lost replica elsewhere.",
+      "sayIt": "Kubernetes is overkill for one service. Let's not add a cluster to run a cron job.",
+      "track": "cloud-devops"
+    },
+    {
+      "id": "serverless",
+      "term": "Serverless",
+      "definition": "You deploy functions or containers and the cloud runs them on demand, scaling to zero when idle. You pay per request instead of for idle servers; the trade-offs are cold starts and limits.",
+      "example": "AWS Lambda resizing images on upload, or Supabase and Vercel functions behind an API.",
+      "sayIt": "Traffic is spiky and low, so serverless is cheaper than keeping a box up all day.",
+      "track": "cloud-devops"
+    },
+    {
+      "id": "infra-as-code",
+      "term": "Infrastructure as code",
+      "definition": "Defining servers, networks and databases in version-controlled files (Terraform, Pulumi, CloudFormation) instead of clicking in a console, so environments are reviewable and reproducible.",
+      "example": "A Terraform file declares a database and a bucket; terraform apply creates them the same way every time.",
+      "sayIt": "If it's not in Terraform, it doesn't exist. No more snowflake servers.",
+      "track": "cloud-devops"
+    },
+    {
+      "id": "availability-zones",
+      "term": "Regions and availability zones",
+      "definition": "A region is a geographic area (us-east-1); it contains several availability zones, each one or more data centers with their own power, cooling and networking. Spreading across zones survives one zone failing.",
+      "example": "Running replicas in three zones keeps the app up when one zone loses power.",
+      "sayIt": "Single-AZ is a single point of failure. Spread it across at least two zones.",
+      "track": "cloud-devops"
+    },
+    {
+      "id": "deploy-strategies",
+      "term": "Canary and blue-green deploys",
+      "definition": "A canary release sends a small share of traffic to the new version and grows it while watching metrics. Blue-green keeps two full environments and flips traffic from old (blue) to new (green) at once, with instant rollback.",
+      "example": "Ship to 5% of users, watch error rates for an hour, then go to 100%.",
+      "sayIt": "Canary it first. If errors spike at 5%, we roll back before most users notice.",
+      "track": "cloud-devops"
+    },
+    {
+      "id": "observability",
+      "term": "Observability: logs, metrics and traces",
+      "definition": "Logs record individual events, metrics are numbers over time (latency, error rate), and distributed traces follow one request across services to show where the time went.",
+      "example": "A trace shows a slow checkout spent 900 ms waiting on the inventory service.",
+      "sayIt": "Metrics tell you something's wrong; traces tell you where.",
+      "track": "cloud-devops"
+    },
+    {
+      "id": "password-hashing",
+      "term": "Password hashing and salts",
+      "definition": "Never store passwords. Store a slow, salted hash (bcrypt, scrypt, Argon2). The salt is random per user, so identical passwords hash differently and precomputed rainbow tables are useless.",
+      "example": "At login, hash what the user typed with their stored salt and compare it to the stored hash.",
+      "sayIt": "Plain SHA-256 is too fast for passwords. Use Argon2 or bcrypt with a per-user salt.",
+      "track": "security"
+    },
+    {
+      "id": "hashing-encryption",
+      "term": "Hashing vs encryption",
+      "definition": "Hashing is one-way: you can't get the input back, only check a guess. Encryption is two-way: with the right key you can decrypt. Passwords get hashed; data you need to read later gets encrypted.",
+      "example": "A password database stores hashes. A messaging app encrypts messages so the recipient can decrypt them.",
+      "sayIt": "We hash passwords and encrypt PII. Mixing those up is how breaches happen.",
+      "track": "security"
+    },
+    {
+      "id": "public-key",
+      "term": "Public-key cryptography",
+      "definition": "Each party has a key pair. The public key can be shared with anyone; the private key never leaves its owner. Data encrypted with the public key can only be decrypted with the private key, and private-key signatures can be checked with the public key.",
+      "example": "Your SSH public key goes on GitHub; the private key stays on your laptop and proves it is you.",
+      "sayIt": "Paste your public key, never the private one. If the private key leaks, rotate it.",
+      "track": "security"
+    },
+    {
+      "id": "xss",
+      "term": "XSS (cross-site scripting)",
+      "definition": "An attacker gets their script to run in other users' browsers, usually by injecting it into content the site displays without escaping. It can steal sessions or act as the user.",
+      "example": "A comment containing <script>fetch('/api/transfer', {method: 'POST'})</script> that the site renders as HTML, so it runs as whoever views it.",
+      "sayIt": "Never render user input as raw HTML. Escape it, add a Content Security Policy, and mark session cookies HttpOnly.",
+      "track": "security"
+    },
+    {
+      "id": "csrf",
+      "term": "CSRF (cross-site request forgery)",
+      "definition": "A malicious site makes a logged-in user's browser send a request to another site, and the browser attaches that site's cookies automatically. Defenses: SameSite cookies, CSRF tokens, and not changing state on GET.",
+      "example": "A hidden form on evil.com posts to bank.com/transfer while you are logged in to your bank.",
+      "sayIt": "Cookies ride along automatically, so state-changing endpoints need a CSRF token or SameSite cookies.",
+      "track": "security"
+    },
+    {
+      "id": "least-privilege",
+      "term": "Least privilege",
+      "definition": "Give every user, service and key only the access it needs, nothing more, so a compromised part can do as little damage as possible.",
+      "example": "A reporting job gets read-only access to one table, not the database admin password.",
+      "sayIt": "That service only reads, so give it a read-only role. Blast radius matters.",
+      "track": "security"
+    },
+    {
+      "id": "mfa",
+      "term": "MFA (multi-factor authentication)",
+      "definition": "Requiring a second proof beyond the password: something you have (a phone app, a security key) or something you are (a fingerprint). A stolen password alone is no longer enough.",
+      "example": "Logging in to GitHub with a password plus a code from an authenticator app or a tap on a security key.",
+      "sayIt": "Turn on MFA everywhere, and prefer security keys over SMS codes.",
+      "track": "security"
     }
   ],
   "questionConcept": {
@@ -1284,6 +1458,14 @@
     "cf04f387-800e-5e8c-a454-85d97feffdf0": "master-theorem",
     "1ed11ca8-d745-52c9-8b01-43f6d5e46f5d": "big-o",
     "4348634a-eedb-579d-b072-0816bdc59d7b": "big-o",
+    "332ccfed-b64c-5617-b508-8abfb6812248": "containers",
+    "be26f42f-f76c-5679-9545-c0d0825795d1": "containers",
+    "9ad683da-3b4a-57b3-9ae1-6be64d0c9848": "serverless",
+    "5a070ae6-112f-5fa9-bb71-28fbfeadde52": "kubernetes",
+    "7512371b-5e10-5cc4-b159-1106b283c14a": "infra-as-code",
+    "043f300b-fcc3-5a08-bdee-374769fc145a": "availability-zones",
+    "2af2a091-0591-5e49-b0ed-d63f4f1fc854": "deploy-strategies",
+    "1fcbc7f0-6859-551e-9670-dfa51a58a671": "observability",
     "c1bc15ed-3587-588f-96b0-e6ed82129e8e": "array",
     "d848e814-6c47-5cc3-95c3-2fa1cbdc52dc": "stack",
     "f6777edf-46e3-50a8-9b55-4bbaec384720": "queue",
@@ -1347,6 +1529,14 @@
     "b2e796c2-9827-59f2-b51d-292c3e712b64": "closures",
     "592e0403-e42d-5a98-ad01-6abf4f9d735e": "twos-complement",
     "aa9f8325-dfa1-51c3-ab76-e316b3ac6b29": "twos-complement",
+    "d82f13c3-cde3-58c7-bf75-d8c60f19b349": "staging-commit",
+    "b98adf43-04f9-5970-b73d-fd83b94e1817": "branches",
+    "1daaa02e-1754-56fa-99d1-883890f5d546": "staging-commit",
+    "a25e88c8-9aea-5019-92b8-c90fcd09b546": "remotes",
+    "3ef3e30d-f092-5245-af3b-778d23d86735": "staging-commit",
+    "ac7413cd-ec3a-550a-a60b-e379236cdd57": "merge-conflicts",
+    "57113fb3-9c08-578f-be53-d19eb3b039ff": "revert-reset",
+    "d925e149-f97e-5371-806b-dd12e23c21f7": "merge-rebase",
     "4a2e0b2d-e530-5b81-b1d3-4042358e81f8": "shell-navigation",
     "b0ead3c6-8eb5-5c00-9041-d1eb8bd6ed6d": "grep",
     "3e518eb8-84d1-5e2a-a30c-587cecb93369": "pipes",
@@ -1395,6 +1585,14 @@
     "37daa326-2318-5497-8b7a-656439162c0f": "options",
     "fa38a81c-039c-5d2d-93f6-437751338829": "bid-ask",
     "2cea699d-c8d8-5641-9126-b54659e0a72a": "sharpe",
+    "32856b4a-44cc-5bfd-8bb9-430b0c3cdf91": "password-hashing",
+    "616a8933-9139-596e-9114-294f6cdaf4f0": "mfa",
+    "ddc8e1cd-48d9-5ff7-92ea-641db4ba6967": "least-privilege",
+    "afa3bf5d-5935-5f7b-adc6-3e106ee4a182": "xss",
+    "66381ced-9ee2-5802-b248-8b7951f0084a": "csrf",
+    "626e95cc-6535-5b9e-a404-2b220382c789": "public-key",
+    "39a7e12e-eb5b-5f6b-9547-80b735ec5a5a": "hashing-encryption",
+    "7c6ee7f2-c9c4-5d9c-8480-7bf50e26983a": "password-hashing",
     "4315f34e-4ab1-5f4f-9c48-aec2c9e4391a": "horizontal-scaling",
     "af6e9dda-1d5c-5eb4-9d05-0ce6073ac881": "load-balancer",
     "660c6a3a-16d8-5d75-80e8-68858ae0cb4a": "caching",

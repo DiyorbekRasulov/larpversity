@@ -1,0 +1,146 @@
+{
+  "name": "Cloud and DevOps",
+  "description": "Containers, Kubernetes, serverless and safe deploys: how code actually gets to users.",
+  "sortOrder": 15,
+  "questions": [
+    {
+      "id": "cloud-container",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does a Docker container package?",
+      "choices": [
+        "An app and its dependencies, running isolated on the host's OS kernel",
+        "A full operating system with its own kernel",
+        "Only the source code",
+        "A physical server"
+      ],
+      "answer": "An app and its dependencies, running isolated on the host's OS kernel",
+      "explanation": "Containers bundle code, runtime, libraries and config but share the host's kernel, so the same image runs on any host with a compatible kernel and CPU architecture.",
+      "tags": [
+        "docker"
+      ],
+      "concept": "containers"
+    },
+    {
+      "id": "cloud-container-vm",
+      "difficulty": "beginner",
+      "kind": "true_false",
+      "prompt": "Containers share the host operating system's kernel, which makes them lighter than virtual machines.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "A VM virtualizes hardware and boots its own kernel. A container is an isolated process on the host kernel, so it starts in milliseconds and uses less memory.",
+      "tags": [
+        "docker",
+        "virtualization"
+      ],
+      "concept": "containers"
+    },
+    {
+      "id": "cloud-serverless",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does \"serverless\" mean, as in AWS Lambda?",
+      "choices": [
+        "You deploy code and the provider runs and scales it on demand, billing per use",
+        "The code runs with no computers at all",
+        "The app only runs in the browser",
+        "You rent one dedicated server per month"
+      ],
+      "answer": "You deploy code and the provider runs and scales it on demand, billing per use",
+      "explanation": "There are still servers; you just never manage them. It scales to zero when idle, which is great for spiky or low traffic.",
+      "tags": [
+        "serverless"
+      ],
+      "concept": "serverless"
+    },
+    {
+      "id": "cloud-k8s",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is Kubernetes mainly for?",
+      "choices": [
+        "Running containers across machines: scheduling, scaling and restarting them",
+        "Writing Dockerfiles",
+        "Hosting Git repositories",
+        "Replacing your database"
+      ],
+      "answer": "Running containers across machines: scheduling, scaling and restarting them",
+      "explanation": "You declare the desired state (say, 3 replicas) and Kubernetes keeps reality matching it, including after crashes and machine failures.",
+      "tags": [
+        "kubernetes"
+      ],
+      "concept": "kubernetes"
+    },
+    {
+      "id": "cloud-iac",
+      "difficulty": "intermediate",
+      "kind": "fill_blank",
+      "prompt": "Defining servers and networks in version-controlled files, with tools like Terraform, is called infrastructure as ____.",
+      "answer": "code",
+      "explanation": "Infrastructure as code makes environments reviewable in PRs and reproducible on demand, instead of hand-configured \"snowflake\" servers.",
+      "tags": [
+        "terraform"
+      ],
+      "concept": "infra-as-code"
+    },
+    {
+      "id": "cloud-az",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "Why run an app across multiple availability zones?",
+      "choices": [
+        "So it stays up if one zone fails",
+        "To make it cheaper",
+        "Because one zone can only run one server",
+        "To make deploys faster"
+      ],
+      "answer": "So it stays up if one zone fails",
+      "explanation": "Each zone is one or more data centers with independent power and networking, but with low latency to the other zones in the region, so you get redundancy without much speed cost.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "reliability"
+      ],
+      "concept": "availability-zones"
+    },
+    {
+      "id": "cloud-canary",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "You ship a new version to 5% of users, watch the error rate, then gradually raise it to 100%. What is this called?",
+      "choices": [
+        "A canary release",
+        "A blue-green deployment",
+        "A big-bang release",
+        "A rolling restart"
+      ],
+      "answer": "A canary release",
+      "explanation": "Named after canaries in coal mines: a small group hits problems first. Blue-green flips all traffic at once between two full environments.",
+      "tags": [
+        "deploys"
+      ],
+      "concept": "deploy-strategies"
+    },
+    {
+      "id": "cloud-traces",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "A checkout request is slow, and it touches five services. What best shows where the time went?",
+      "choices": [
+        "A distributed trace of that request",
+        "The average CPU of each server",
+        "The application logs of one service",
+        "The number of deploys this week"
+      ],
+      "answer": "A distributed trace of that request",
+      "explanation": "A trace records each hop (span) of one request with timings, so you can see that, say, the inventory call took 900 ms. Metrics show that something is slow; logs show individual events.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "observability"
+      ],
+      "concept": "observability"
+    }
+  ]
+}

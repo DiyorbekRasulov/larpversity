@@ -17,4 +17,7 @@ export const TRACK_IDS = [
   'frameworks',
   'distributed-systems',
   'quant',
+  'git',
+  'cloud-devops',
+  'security',
 ];

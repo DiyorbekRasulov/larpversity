@@ -1,0 +1,145 @@
+{
+  "name": "Security",
+  "description": "Hashing, XSS, CSRF, keys and least privilege: the security words that come up in every review.",
+  "sortOrder": 16,
+  "questions": [
+    {
+      "id": "sec-store-passwords",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "How should a website store user passwords?",
+      "choices": [
+        "As salted hashes from a slow algorithm like bcrypt or Argon2",
+        "In plain text, in a secure database",
+        "Encrypted with a key stored next to them",
+        "As a fast hash like MD5"
+      ],
+      "answer": "As salted hashes from a slow algorithm like bcrypt or Argon2",
+      "explanation": "If the database leaks, slow salted hashes make cracking each password expensive. Plain text or reversible encryption hands attackers every password.",
+      "tags": [
+        "passwords"
+      ],
+      "concept": "password-hashing"
+    },
+    {
+      "id": "sec-mfa",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does multi-factor authentication add?",
+      "choices": [
+        "A second proof of identity beyond the password",
+        "A longer password",
+        "Encryption of the whole website",
+        "A faster login"
+      ],
+      "answer": "A second proof of identity beyond the password",
+      "explanation": "With MFA, a phished or leaked password is not enough on its own; the attacker also needs your phone, security key or fingerprint.",
+      "tags": [
+        "auth"
+      ],
+      "concept": "mfa"
+    },
+    {
+      "id": "sec-least-privilege",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "Giving each user or service only the access it needs is the principle of least ____.",
+      "answer": "privilege",
+      "explanation": "Least privilege limits the blast radius when something is compromised: a read-only key cannot delete your data.",
+      "tags": [
+        "access"
+      ],
+      "concept": "least-privilege"
+    },
+    {
+      "id": "sec-xss",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What is cross-site scripting (XSS)?",
+      "choices": [
+        "Getting malicious script to run in other users' browsers through the site",
+        "Overloading a server with traffic",
+        "Guessing passwords quickly",
+        "Reading another site's database directly"
+      ],
+      "answer": "Getting malicious script to run in other users' browsers through the site",
+      "explanation": "XSS happens when user input is shown as HTML without escaping. Frameworks like React escape text by default, which is a big reason XSS is rarer in modern apps.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "web"
+      ],
+      "concept": "xss"
+    },
+    {
+      "id": "sec-csrf",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "What does a CSRF attack exploit?",
+      "choices": [
+        "The browser automatically sending a site's cookies with requests that another site triggers",
+        "A weak password hash",
+        "An unpatched operating system",
+        "A slow DNS server"
+      ],
+      "answer": "The browser automatically sending a site's cookies with requests that another site triggers",
+      "explanation": "The forged request carries your real session cookie, so the server thinks you sent it. CSRF tokens and SameSite cookies stop it, and modern browsers default cookies to SameSite=Lax.",
+      "tags": [
+        "web"
+      ],
+      "concept": "csrf"
+    },
+    {
+      "id": "sec-public-key",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "In public-key cryptography, which key can you safely share with anyone?",
+      "choices": [
+        "The public key",
+        "The private key",
+        "Both keys",
+        "Neither key"
+      ],
+      "answer": "The public key",
+      "explanation": "The public key encrypts messages to you and verifies your signatures. The private key decrypts and signs, so it must stay secret.",
+      "tags": [
+        "crypto"
+      ],
+      "concept": "public-key"
+    },
+    {
+      "id": "sec-hash-reversible",
+      "difficulty": "advanced",
+      "kind": "true_false",
+      "prompt": "A cryptographic hash can be reversed to get the original input if you have the right key.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "explanation": "A hash is designed to be one-way: there is no key that undoes it (even HMAC, which adds a key, can't be reversed). Encryption is the reversible one. Attackers \"crack\" hashes only by guessing inputs and hashing them.",
+      "tags": [
+        "crypto"
+      ],
+      "concept": "hashing-encryption"
+    },
+    {
+      "id": "sec-salt",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "Why add a unique random salt to each password before hashing?",
+      "choices": [
+        "So identical passwords get different hashes and precomputed tables are useless",
+        "To make the hash shorter",
+        "So the password can be decrypted later",
+        "To speed up login"
+      ],
+      "answer": "So identical passwords get different hashes and precomputed tables are useless",
+      "explanation": "Without salts, everyone with \"password123\" shares a hash, and attackers can look hashes up in rainbow tables. A per-user salt forces them to crack each hash separately.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "passwords"
+      ],
+      "concept": "password-hashing"
+    }
+  ]
+}

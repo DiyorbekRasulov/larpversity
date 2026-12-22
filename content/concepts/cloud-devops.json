@@ -1,0 +1,54 @@
+{
+  "concepts": [
+    {
+      "id": "containers",
+      "term": "Containers and Docker",
+      "definition": "A container packages an app with everything it needs (libraries, runtime, config) and runs it isolated on a shared OS kernel. Docker builds images from a Dockerfile and runs them on any machine with a compatible kernel and CPU architecture.",
+      "example": "The same image runs on your laptop, in CI and in production, so \"works on my machine\" goes away. (An image built for x86 needs an ARM build to run natively on ARM.)",
+      "analogy": "A shipping container: whatever is inside, every port and ship knows how to handle the box.",
+      "sayIt": "Let's containerize it so dev, CI and prod all run the exact same image."
+    },
+    {
+      "id": "kubernetes",
+      "term": "Kubernetes",
+      "definition": "A container orchestrator: you declare how many copies of each container you want, and it schedules them on machines, restarts crashed ones, scales them and routes traffic.",
+      "example": "A deployment says \"run 3 replicas of api:v2\"; if a node dies, Kubernetes starts the lost replica elsewhere.",
+      "sayIt": "Kubernetes is overkill for one service. Let's not add a cluster to run a cron job."
+    },
+    {
+      "id": "serverless",
+      "term": "Serverless",
+      "definition": "You deploy functions or containers and the cloud runs them on demand, scaling to zero when idle. You pay per request instead of for idle servers; the trade-offs are cold starts and limits.",
+      "example": "AWS Lambda resizing images on upload, or Supabase and Vercel functions behind an API.",
+      "sayIt": "Traffic is spiky and low, so serverless is cheaper than keeping a box up all day."
+    },
+    {
+      "id": "infra-as-code",
+      "term": "Infrastructure as code",
+      "definition": "Defining servers, networks and databases in version-controlled files (Terraform, Pulumi, CloudFormation) instead of clicking in a console, so environments are reviewable and reproducible.",
+      "example": "A Terraform file declares a database and a bucket; terraform apply creates them the same way every time.",
+      "sayIt": "If it's not in Terraform, it doesn't exist. No more snowflake servers."
+    },
+    {
+      "id": "availability-zones",
+      "term": "Regions and availability zones",
+      "definition": "A region is a geographic area (us-east-1); it contains several availability zones, each one or more data centers with their own power, cooling and networking. Spreading across zones survives one zone failing.",
+      "example": "Running replicas in three zones keeps the app up when one zone loses power.",
+      "sayIt": "Single-AZ is a single point of failure. Spread it across at least two zones."
+    },
+    {
+      "id": "deploy-strategies",
+      "term": "Canary and blue-green deploys",
+      "definition": "A canary release sends a small share of traffic to the new version and grows it while watching metrics. Blue-green keeps two full environments and flips traffic from old (blue) to new (green) at once, with instant rollback.",
+      "example": "Ship to 5% of users, watch error rates for an hour, then go to 100%.",
+      "sayIt": "Canary it first. If errors spike at 5%, we roll back before most users notice."
+    },
+    {
+      "id": "observability",
+      "term": "Observability: logs, metrics and traces",
+      "definition": "Logs record individual events, metrics are numbers over time (latency, error rate), and distributed traces follow one request across services to show where the time went.",
+      "example": "A trace shows a slow checkout spent 900 ms waiting on the inventory service.",
+      "sayIt": "Metrics tell you something's wrong; traces tell you where."
+    }
+  ]
+}

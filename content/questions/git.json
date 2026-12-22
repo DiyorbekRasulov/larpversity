@@ -1,0 +1,145 @@
+{
+  "name": "Git and Version Control",
+  "description": "Branches, merges, rebases and undo buttons: the tool every team uses every day.",
+  "sortOrder": 14,
+  "questions": [
+    {
+      "id": "git-add",
+      "difficulty": "beginner",
+      "kind": "fill_blank",
+      "prompt": "Which command stages a file so it goes into the next commit? git ____ file.txt",
+      "answer": "add",
+      "explanation": "git add moves changes into the staging area. git commit then records everything staged as one snapshot.",
+      "tags": [
+        "git"
+      ],
+      "concept": "staging-commit"
+    },
+    {
+      "id": "git-branch",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "In Git, what is a branch?",
+      "choices": [
+        "A movable pointer to a commit",
+        "A full copy of the repository",
+        "A backup on GitHub",
+        "A folder inside the project"
+      ],
+      "answer": "A movable pointer to a commit",
+      "explanation": "A branch is a tiny file holding a commit hash. New commits move it forward. That is why branching in Git is instant.",
+      "tags": [
+        "git"
+      ],
+      "concept": "branches"
+    },
+    {
+      "id": "git-commit-snapshot",
+      "difficulty": "beginner",
+      "kind": "true_false",
+      "prompt": "A Git commit records a snapshot of the project and is identified by a hash.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Each commit stores the state of the tracked files plus a message, an author and its parent commits. Its SHA hash is computed from all of that.",
+      "tags": [
+        "git"
+      ],
+      "concept": "staging-commit"
+    },
+    {
+      "id": "git-pull",
+      "difficulty": "beginner",
+      "kind": "multiple_choice",
+      "prompt": "What does git pull do?",
+      "choices": [
+        "Fetches new commits from the remote and merges them into your current branch",
+        "Uploads your commits to the remote",
+        "Deletes your local changes",
+        "Creates a pull request on GitHub"
+      ],
+      "answer": "Fetches new commits from the remote and merges them into your current branch",
+      "explanation": "git pull = git fetch + git merge (or rebase, if configured). git fetch alone downloads without changing your branch.",
+      "tags": [
+        "git"
+      ],
+      "concept": "remotes"
+    },
+    {
+      "id": "git-log-count",
+      "difficulty": "intermediate",
+      "kind": "code_output",
+      "prompt": "In an empty folder (with your git name and email already set up), these commands run in order. What does the last line print?",
+      "code": "git init\necho a > f\ngit add f\ngit commit -m one\necho b >> f\ngit commit -am two\ngit log --oneline | wc -l",
+      "choices": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": "2",
+      "explanation": "git init starts a repo. The first commit adds f; commit -a stages the modified tracked file and makes the second commit. Two lines of log.",
+      "tags": [
+        "git"
+      ],
+      "concept": "staging-commit"
+    },
+    {
+      "id": "git-conflict",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "When does a merge conflict happen?",
+      "choices": [
+        "When both branches changed the same lines in different ways",
+        "Every time you merge two branches",
+        "When a branch has more than 10 commits",
+        "When two people push on the same day"
+      ],
+      "answer": "When both branches changed the same lines in different ways",
+      "explanation": "If changes touch different lines or files, Git combines them automatically. Only overlapping edits need a human.",
+      "tags": [
+        "git"
+      ],
+      "concept": "merge-conflicts"
+    },
+    {
+      "id": "git-revert",
+      "difficulty": "intermediate",
+      "kind": "multiple_choice",
+      "prompt": "A bad commit is already on main and teammates have pulled it. What is the safest way to undo it?",
+      "choices": [
+        "git revert that commit",
+        "git reset --hard and force push",
+        "Delete the repository and re-clone",
+        "Edit the files by hand without committing"
+      ],
+      "answer": "git revert that commit",
+      "explanation": "revert adds a new commit that undoes the bad one, so nobody's history breaks. reset plus a force push rewrites history under your teammates.",
+      "interviewStyle": "big_tech",
+      "tags": [
+        "git"
+      ],
+      "concept": "revert-reset"
+    },
+    {
+      "id": "git-rebase-rule",
+      "difficulty": "advanced",
+      "kind": "multiple_choice",
+      "prompt": "What is the golden rule of rebasing?",
+      "choices": [
+        "Never rebase commits that other people have already based work on",
+        "Always rebase main onto your feature branch",
+        "Rebase only on Fridays",
+        "Rebasing is always safer than merging"
+      ],
+      "answer": "Never rebase commits that other people have already based work on",
+      "explanation": "Rebasing creates new commits with new hashes. If others built on the old ones, their history no longer matches and they get painful conflicts.",
+      "tags": [
+        "git"
+      ],
+      "concept": "merge-rebase"
+    }
+  ]
+}

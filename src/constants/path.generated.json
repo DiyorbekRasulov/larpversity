@@ -896,6 +896,121 @@
           "sharpe"
         ]
       ]
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "icon": "🌿",
+      "summary": "Branches, merges, rebases and undo buttons. Every team uses it every day.",
+      "row": 4,
+      "col": 1,
+      "requires": [
+        "frameworks"
+      ],
+      "lessons": [
+        [
+          "d82f13c3-cde3-58c7-bf75-d8c60f19b349",
+          "b98adf43-04f9-5970-b73d-fd83b94e1817",
+          "1daaa02e-1754-56fa-99d1-883890f5d546",
+          "a25e88c8-9aea-5019-92b8-c90fcd09b546"
+        ],
+        [
+          "3ef3e30d-f092-5245-af3b-778d23d86735",
+          "ac7413cd-ec3a-550a-a60b-e379236cdd57",
+          "57113fb3-9c08-578f-be53-d19eb3b039ff",
+          "d925e149-f97e-5371-806b-dd12e23c21f7"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "staging-commit",
+          "branches",
+          "remotes"
+        ],
+        [
+          "staging-commit",
+          "merge-conflicts",
+          "revert-reset",
+          "merge-rebase"
+        ]
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "icon": "🔐",
+      "summary": "Hashing, XSS, CSRF, keys and least privilege.",
+      "row": 7,
+      "col": -1,
+      "requires": [
+        "os-threads"
+      ],
+      "lessons": [
+        [
+          "32856b4a-44cc-5bfd-8bb9-430b0c3cdf91",
+          "616a8933-9139-596e-9114-294f6cdaf4f0",
+          "ddc8e1cd-48d9-5ff7-92ea-641db4ba6967",
+          "afa3bf5d-5935-5f7b-adc6-3e106ee4a182"
+        ],
+        [
+          "66381ced-9ee2-5802-b248-8b7951f0084a",
+          "626e95cc-6535-5b9e-a404-2b220382c789",
+          "39a7e12e-eb5b-5f6b-9547-80b735ec5a5a",
+          "7c6ee7f2-c9c4-5d9c-8480-7bf50e26983a"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "password-hashing",
+          "mfa",
+          "least-privilege",
+          "xss"
+        ],
+        [
+          "csrf",
+          "public-key",
+          "hashing-encryption",
+          "password-hashing"
+        ]
+      ]
+    },
+    {
+      "id": "cloud-devops",
+      "title": "Cloud and DevOps",
+      "icon": "☁️",
+      "summary": "Containers, Kubernetes, serverless and safe deploys.",
+      "row": 10,
+      "col": 1,
+      "requires": [
+        "backend-deep"
+      ],
+      "lessons": [
+        [
+          "332ccfed-b64c-5617-b508-8abfb6812248",
+          "be26f42f-f76c-5679-9545-c0d0825795d1",
+          "9ad683da-3b4a-57b3-9ae1-6be64d0c9848",
+          "5a070ae6-112f-5fa9-bb71-28fbfeadde52"
+        ],
+        [
+          "7512371b-5e10-5cc4-b159-1106b283c14a",
+          "043f300b-fcc3-5a08-bdee-374769fc145a",
+          "2af2a091-0591-5e49-b0ed-d63f4f1fc854",
+          "1fcbc7f0-6859-551e-9670-dfa51a58a671"
+        ]
+      ],
+      "lessonConcepts": [
+        [
+          "containers",
+          "serverless",
+          "kubernetes"
+        ],
+        [
+          "infra-as-code",
+          "availability-zones",
+          "deploy-strategies",
+          "observability"
+        ]
+      ]
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "concepts": [
+    {
+      "id": "password-hashing",
+      "term": "Password hashing and salts",
+      "definition": "Never store passwords. Store a slow, salted hash (bcrypt, scrypt, Argon2). The salt is random per user, so identical passwords hash differently and precomputed rainbow tables are useless.",
+      "example": "At login, hash what the user typed with their stored salt and compare it to the stored hash.",
+      "sayIt": "Plain SHA-256 is too fast for passwords. Use Argon2 or bcrypt with a per-user salt."
+    },
+    {
+      "id": "hashing-encryption",
+      "term": "Hashing vs encryption",
+      "definition": "Hashing is one-way: you can't get the input back, only check a guess. Encryption is two-way: with the right key you can decrypt. Passwords get hashed; data you need to read later gets encrypted.",
+      "example": "A password database stores hashes. A messaging app encrypts messages so the recipient can decrypt them.",
+      "sayIt": "We hash passwords and encrypt PII. Mixing those up is how breaches happen."
+    },
+    {
+      "id": "public-key",
+      "term": "Public-key cryptography",
+      "definition": "Each party has a key pair. The public key can be shared with anyone; the private key never leaves its owner. Data encrypted with the public key can only be decrypted with the private key, and private-key signatures can be checked with the public key.",
+      "example": "Your SSH public key goes on GitHub; the private key stays on your laptop and proves it is you.",
+      "sayIt": "Paste your public key, never the private one. If the private key leaks, rotate it."
+    },
+    {
+      "id": "xss",
+      "term": "XSS (cross-site scripting)",
+      "definition": "An attacker gets their script to run in other users' browsers, usually by injecting it into content the site displays without escaping. It can steal sessions or act as the user.",
+      "example": "A comment containing <script>fetch('/api/transfer', {method: 'POST'})</script> that the site renders as HTML, so it runs as whoever views it.",
+      "sayIt": "Never render user input as raw HTML. Escape it, add a Content Security Policy, and mark session cookies HttpOnly."
+    },
+    {
+      "id": "csrf",
+      "term": "CSRF (cross-site request forgery)",
+      "definition": "A malicious site makes a logged-in user's browser send a request to another site, and the browser attaches that site's cookies automatically. Defenses: SameSite cookies, CSRF tokens, and not changing state on GET.",
+      "example": "A hidden form on evil.com posts to bank.com/transfer while you are logged in to your bank.",
+      "sayIt": "Cookies ride along automatically, so state-changing endpoints need a CSRF token or SameSite cookies."
+    },
+    {
+      "id": "least-privilege",
+      "term": "Least privilege",
+      "definition": "Give every user, service and key only the access it needs, nothing more, so a compromised part can do as little damage as possible.",
+      "example": "A reporting job gets read-only access to one table, not the database admin password.",
+      "sayIt": "That service only reads, so give it a read-only role. Blast radius matters."
+    },
+    {
+      "id": "mfa",
+      "term": "MFA (multi-factor authentication)",
+      "definition": "Requiring a second proof beyond the password: something you have (a phone app, a security key) or something you are (a fingerprint). A stolen password alone is no longer enough.",
+      "example": "Logging in to GitHub with a password plus a code from an authenticator app or a tap on a security key.",
+      "sayIt": "Turn on MFA everywhere, and prefer security keys over SMS codes."
+    }
+  ]
+}

@@ -576,6 +576,81 @@
           "best-sharpe-compare"
         ]
       ]
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "icon": "🌿",
+      "summary": "Branches, merges, rebases and undo buttons. Every team uses it every day.",
+      "row": 4,
+      "col": 1,
+      "requires": [
+        "frameworks"
+      ],
+      "lessons": [
+        [
+          "git-add",
+          "git-branch",
+          "git-commit-snapshot",
+          "git-pull"
+        ],
+        [
+          "git-log-count",
+          "git-conflict",
+          "git-revert",
+          "git-rebase-rule"
+        ]
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "icon": "🔐",
+      "summary": "Hashing, XSS, CSRF, keys and least privilege.",
+      "row": 7,
+      "col": -1,
+      "requires": [
+        "os-threads"
+      ],
+      "lessons": [
+        [
+          "sec-store-passwords",
+          "sec-mfa",
+          "sec-least-privilege",
+          "sec-xss"
+        ],
+        [
+          "sec-csrf",
+          "sec-public-key",
+          "sec-hash-reversible",
+          "sec-salt"
+        ]
+      ]
+    },
+    {
+      "id": "cloud-devops",
+      "title": "Cloud and DevOps",
+      "icon": "☁️",
+      "summary": "Containers, Kubernetes, serverless and safe deploys.",
+      "row": 10,
+      "col": 1,
+      "requires": [
+        "backend-deep"
+      ],
+      "lessons": [
+        [
+          "cloud-container",
+          "cloud-container-vm",
+          "cloud-serverless",
+          "cloud-k8s"
+        ],
+        [
+          "cloud-iac",
+          "cloud-az",
+          "cloud-canary",
+          "cloud-traces"
+        ]
+      ]
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "concepts": [
+    {
+      "id": "staging-commit",
+      "term": "Staging and commits",
+      "definition": "git add puts changes in the staging area; git commit saves everything staged as a snapshot with a message and a unique hash. Small, focused commits are easier to review and undo.",
+      "example": "git add login.ts && git commit -m \"Fix login redirect\" records just that file's change.",
+      "code": "git add login.ts\ngit commit -m \"Fix login redirect\"\ngit log --oneline",
+      "sayIt": "Let me split this into smaller commits so the history actually tells a story."
+    },
+    {
+      "id": "branches",
+      "term": "Branches",
+      "definition": "A branch is just a movable pointer to a commit. Creating one is instant, so teams make a branch for every feature or fix.",
+      "example": "git switch -c fix-login creates a branch and moves you onto it.",
+      "sayIt": "Branch off main, fix it there, and open a PR. Never commit straight to main."
+    },
+    {
+      "id": "remotes",
+      "term": "Remotes: push, fetch and pull",
+      "definition": "A remote (usually called origin) is the shared copy on GitHub. push uploads your commits, fetch downloads others' commits without touching your work, and pull is fetch plus merge (or rebase).",
+      "example": "git pull before you start in the morning; git push when your branch is ready for review.",
+      "sayIt": "Fetch first and look before you pull, so you know what you're merging."
+    },
+    {
+      "id": "merge-conflicts",
+      "term": "Merge conflicts",
+      "definition": "When two branches change the same lines differently, Git can't choose, so it stops and marks the conflict in the file for you to resolve by hand.",
+      "example": "Two people edit the same function signature on different branches; merging the second shows <<<<<<< markers.",
+      "sayIt": "Small PRs merged often means fewer conflicts. Long-lived branches are where conflicts breed."
+    },
+    {
+      "id": "revert-reset",
+      "term": "Revert vs reset",
+      "definition": "git revert makes a new commit that undoes an old one, so shared history stays intact. git reset moves the branch pointer back, rewriting history, which is only safe for commits nobody else has.",
+      "example": "A bad commit already on main: revert it. A messy local commit you haven't pushed: reset it.",
+      "sayIt": "It's already on main, so revert it. Don't rewrite shared history."
+    },
+    {
+      "id": "merge-rebase",
+      "term": "Merge vs rebase",
+      "definition": "Merge joins two branches with a merge commit and keeps history exactly as it happened. Rebase replays your commits on top of another branch for a straight, linear history, but it rewrites those commits.",
+      "example": "git rebase main on your feature branch before opening a PR gives reviewers a clean line of commits.",
+      "sayIt": "Rebase your own branch all you want, but never rebase something other people have pulled."
+    }
+  ]
+}
