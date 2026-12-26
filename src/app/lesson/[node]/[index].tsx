@@ -1,12 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Centered, Loading } from '@/components/centered';
 import { LearnCards } from '@/components/learn-cards';
 import { QuestionView } from '@/components/question-view';
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { conceptsByIds } from '@/lib/concepts';
 import { goBack } from '@/lib/nav';
 import {
@@ -109,9 +110,6 @@ function LessonScreen({ node, lessonIndex }: { node: PathNode; lessonIndex: numb
       .filter((title): title is string => !!title);
     return (
       <Centered>
-        <Text style={styles.icon} accessibilityElementsHidden importantForAccessibility="no">
-          🔒
-        </Text>
         <Text style={styles.title}>{node.title} is locked</Text>
         <Text style={styles.subtitle}>Finish {missing.join(' and ')} first.</Text>
         <Button label="Back to the path" onPress={() => router.replace('/')} />
@@ -141,8 +139,8 @@ function LessonScreen({ node, lessonIndex }: { node: PathNode; lessonIndex: numb
 
     return (
       <Centered>
-        <Text style={styles.icon} accessibilityElementsHidden importantForAccessibility="no">
-          {nodeComplete ? '🎉' : node.icon}
+        <Text style={styles.mark} accessibilityElementsHidden importantForAccessibility="no">
+          {node.mark}
         </Text>
         <Text style={styles.title}>
           {nodeComplete ? `${node.title} complete!` : `Lesson ${lessonIndex + 1} complete`}
@@ -165,11 +163,7 @@ function LessonScreen({ node, lessonIndex }: { node: PathNode; lessonIndex: numb
             }
           />
         ) : null}
-        <Button
-          label="Back to the path"
-          variant={nextIndex !== -1 ? 'secondary' : 'primary'}
-          onPress={goBack}
-        />
+        <Button label="Back to the path" variant={nextIndex !== -1 ? 'secondary' : 'primary'} onPress={goBack} />
       </Centered>
     );
   }
@@ -185,13 +179,18 @@ function LessonScreen({ node, lessonIndex }: { node: PathNode; lessonIndex: numb
 }
 
 const styles = StyleSheet.create({
-  icon: {
-    fontSize: 56,
-    marginBottom: 8,
+  mark: {
+    marginBottom: 12,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    fontFamily: fonts.mono,
+    fontSize: 28,
+    color: colors.onPrimary,
+    backgroundColor: colors.primary,
   },
   title: {
     fontSize: 26,
-    fontWeight: '800',
+    fontFamily: fonts.hand,
     color: colors.text,
     textAlign: 'center',
   },

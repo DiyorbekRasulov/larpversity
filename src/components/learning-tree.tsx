@@ -1,13 +1,14 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import type { NodeProgress } from '@/lib/path';
 
-export const ROW_HEIGHT = 184;
-const CIRCLE = 76;
-const LINE = 4;
+export const ROW_HEIGHT = 168;
+const BOX = 60;
+const LINE = 3;
 const TOP_PADDING = 32;
-// Lines start under a node's title and end just above the next circle.
+// Lines start under a node's title and end just above the next box.
 const LABEL_HEIGHT = 62;
 
 // Horizontal position of a column, as a percentage of the tree's width.
@@ -21,7 +22,7 @@ type Props = {
   onPressNode: (p: NodeProgress) => void;
 };
 
-// The learning path drawn top to bottom. Nodes sit on a 3-column grid and
+// The learning path, drawn like the diagram you'd put on an interview whiteboard. Nodes sit on a 3-column grid and
 // branches are drawn as down-across-down lines between adjacent rows.
 export function LearningTree({ progress, currentId, selectedId, onPressNode }: Props) {
   const rows = Math.max(...progress.map((p) => p.node.row)) + 1;
@@ -70,7 +71,7 @@ export function LearningTree({ progress, currentId, selectedId, onPressNode }: P
 function Edge({ fromCol, toCol, fromRow, lit }: { fromCol: number; toCol: number; fromRow: number; lit: boolean }) {
   const color = lit ? colors.primary : colors.border;
   const top = TOP_PADDING + fromRow * ROW_HEIGHT;
-  const startY = top + CIRCLE + LABEL_HEIGHT;
+  const startY = top + BOX + LABEL_HEIGHT;
   const endY = top + ROW_HEIGHT - 2;
   // Branches turn just above the child, not halfway, so a line passing a
   // side node's label doesn't look like it comes from that node.
@@ -78,15 +79,34 @@ function Edge({ fromCol, toCol, fromRow, lit }: { fromCol: number; toCol: number
   const left = Math.min(colX(fromCol), colX(toCol));
   const width = Math.abs(colX(fromCol) - colX(toCol));
   if (width === 0) {
-    return <View style={[styles.vLine, { backgroundColor: color, left: `${colX(fromCol)}%`, top: startY, height: endY - startY }]} />;
+    return (
+      <View
+        style={[
+          styles.vLine,
+          { backgroundColor: color, left: `${colX(fromCol)}%`, top: startY, height: endY - startY },
+        ]}
+      />
+    );
   }
   // Segments overlap by half a line so the rounded ends join without a notch.
   const half = LINE / 2;
   return (
     <>
-      <View style={[styles.vLine, { backgroundColor: color, left: `${colX(fromCol)}%`, top: startY, height: midY - startY + half }]} />
-      <View style={[styles.hLine, { backgroundColor: color, left: `${left}%`, width: `${width}%`, top: midY - half }]} />
-      <View style={[styles.vLine, { backgroundColor: color, left: `${colX(toCol)}%`, top: midY - half, height: endY - midY + half }]} />
+      <View
+        style={[
+          styles.vLine,
+          { backgroundColor: color, left: `${colX(fromCol)}%`, top: startY, height: midY - startY + half },
+        ]}
+      />
+      <View
+        style={[styles.hLine, { backgroundColor: color, left: `${left}%`, width: `${width}%`, top: midY - half }]}
+      />
+      <View
+        style={[
+          styles.vLine,
+          { backgroundColor: color, left: `${colX(toCol)}%`, top: midY - half, height: endY - midY + half },
+        ]}
+      />
     </>
   );
 }
@@ -108,15 +128,10 @@ function TreeNode({
   const stateLabel = done ? 'completed' : locked ? 'locked' : 'available';
 
   return (
-    <View
-      style={[
-        styles.nodeWrap,
-        { top: TOP_PADDING + node.row * ROW_HEIGHT, left: `${colX(node.col)}%` },
-      ]}
-    >
+    <View style={[styles.nodeWrap, { top: TOP_PADDING + node.row * ROW_HEIGHT, left: `${colX(node.col)}%` }]}>
       {current && (
-        <View style={styles.startBubble}>
-          <Text style={styles.startText}>START</Text>
+        <View style={styles.here}>
+          <Text style={styles.hereText}>you are here</Text>
         </View>
       )}
       <Pressable
@@ -125,24 +140,20 @@ function TreeNode({
         accessibilityState={{ selected, expanded: selected }}
         onPress={onPress}
         style={StyleSheet.flatten([
-          styles.circle,
-          done && styles.circleDone,
-          !done && !locked && styles.circleOpen,
-          locked && styles.circleLocked,
-          current && styles.circleCurrent,
-          selected && styles.circleSelected,
+          styles.box,
+          done && styles.boxDone,
+          !done && !locked && styles.boxOpen,
+          locked && styles.boxLocked,
+          current && styles.boxCurrent,
+          selected && styles.boxSelected,
         ])}
       >
-        <Text style={StyleSheet.flatten([styles.icon, locked && styles.iconLocked])}>
-          {locked ? '🔒' : node.icon}
-        </Text>
+        <Text style={[styles.mark, done && styles.markDone, locked && styles.markLocked]}>{node.mark}</Text>
       </Pressable>
       <Text style={StyleSheet.flatten([styles.title, locked && styles.titleLocked])} numberOfLines={2}>
         {node.title}
       </Text>
-      <Text style={styles.count}>
-        {done ? '✓ done' : `${lessonsDone.length}/${node.lessons.length}`}
-      </Text>
+      <Text style={styles.count}>{done ? 'done' : `${lessonsDone.length}/${node.lessons.length}`}</Text>
     </View>
   );
 }
@@ -170,65 +181,79 @@ const styles = StyleSheet.create({
     marginLeft: -55,
     alignItems: 'center',
   },
-  startBubble: {
+  here: {
     position: 'absolute',
-    top: -22,
-    paddingHorizontal: 10,
-    paddingVertical: 2,
-    borderRadius: 8,
-    backgroundColor: colors.primary,
+    top: -17,
+    paddingHorizontal: 8,
+    paddingVertical: 1,
+    backgroundColor: colors.sticky,
+    transform: [{ rotate: '-3deg' }],
     zIndex: 1,
   },
-  startText: {
-    color: colors.background,
-    fontWeight: '800',
-    fontSize: 12,
-    letterSpacing: 1,
+  hereText: {
+    color: colors.text,
+    fontFamily: fonts.hand,
+    fontSize: 14,
   },
-  circle: {
-    width: CIRCLE,
-    height: CIRCLE,
-    borderRadius: CIRCLE / 2,
+  box: {
+    width: 92,
+    height: BOX,
+    // Uneven corners, like a box drawn in one stroke.
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 5,
+    borderBottomRightRadius: 12,
+    borderBottomLeftRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 4,
+    borderWidth: 2.5,
+    borderColor: colors.text,
     backgroundColor: colors.surface,
   },
-  circleOpen: {
+  boxOpen: {
     borderColor: colors.primary,
   },
-  circleDone: {
+  boxDone: {
     borderColor: colors.primary,
-    backgroundColor: '#14532D',
+    backgroundColor: colors.primary,
   },
-  circleLocked: {
-    borderColor: colors.border,
-    opacity: 0.7,
+  boxLocked: {
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: colors.muted,
+    backgroundColor: colors.background,
   },
-  circleCurrent: {
-    borderWidth: 6,
+  boxCurrent: {
+    borderWidth: 4,
   },
-  circleSelected: {
+  boxSelected: {
+    borderStyle: 'solid',
     borderColor: colors.text,
   },
-  icon: {
-    fontSize: 32,
+  mark: {
+    fontFamily: fonts.mono,
+    fontSize: 19,
+    color: colors.text,
   },
-  iconLocked: {
-    fontSize: 24,
+  markDone: {
+    color: colors.onPrimary,
+  },
+  markLocked: {
+    color: colors.muted,
   },
   title: {
-    marginTop: 6,
+    marginTop: 7,
     color: colors.text,
-    fontWeight: '700',
-    fontSize: 13,
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    lineHeight: 17,
     textAlign: 'center',
   },
   titleLocked: {
     color: colors.muted,
   },
   count: {
+    marginTop: 1,
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
   },
 });

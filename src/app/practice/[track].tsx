@@ -1,12 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Centered, Loading } from '@/components/centered';
 import { QuestionView } from '@/components/question-view';
 import { TRACK_IDS } from '@/constants/tracks';
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { DAILY, loadLesson, REVIEW, SPECIAL_LESSONS, WEEKLY } from '@/lib/lessons';
 import { markSetDone } from '@/lib/practice-done';
 import { localDateString } from '@/lib/progress';
@@ -51,9 +52,7 @@ export default function Practice() {
   if (questions.length === 0) {
     return (
       <Centered>
-        <Text style={styles.title}>
-          {track === REVIEW ? 'No mistakes to review' : 'No questions yet'}
-        </Text>
+        <Text style={styles.title}>{track === REVIEW ? 'No mistakes to review' : 'No questions yet'}</Text>
         <Text style={styles.subtitle}>
           {track === REVIEW ? 'Questions you miss will show up here.' : 'Check back soon.'}
         </Text>
@@ -94,7 +93,7 @@ export default function Practice() {
 const styles = StyleSheet.create({
   title: {
     fontSize: 26,
-    fontWeight: '800',
+    fontFamily: fonts.hand,
     color: colors.text,
     textAlign: 'center',
   },

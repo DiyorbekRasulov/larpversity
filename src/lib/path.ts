@@ -6,7 +6,8 @@ import type { Difficulty, Question } from '@/lib/types';
 export type PathNode = {
   id: string;
   title: string;
-  icon: string;
+  // A few characters of code or jargon shown inside the node.
+  mark: string;
   summary: string;
   row: number;
   col: number;

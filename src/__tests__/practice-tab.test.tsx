@@ -47,14 +47,12 @@ const mockToday = localDateString();
 test('shows stats, special modes and track progress', async () => {
   await render(<PracticeScreen />);
   expect(await screen.findByText('Algorithms')).toBeTruthy();
-  expect(screen.getByText('120')).toBeTruthy();
-  expect(screen.getByText('3')).toBeTruthy();
-  expect(screen.getByText('25')).toBeTruthy();
+  expect(screen.getByText(/25 XP so far today/)).toBeTruthy();
   expect(screen.getByText('3/12')).toBeTruthy();
   expect(screen.getByText('Mixed interview')).toBeTruthy();
   expect(screen.getByText('Review mistakes')).toBeTruthy();
-  expect(screen.getByText('☀️ Daily challenge')).toBeTruthy();
-  expect(screen.getByText('📅 Weekly interview set')).toBeTruthy();
+  expect(screen.getByText('Daily challenge')).toBeTruthy();
+  expect(screen.getByText('Weekly interview set')).toBeTruthy();
 });
 
 test('marks the daily challenge done once you finish it today', async () => {
@@ -62,5 +60,5 @@ test('marks the daily challenge done once you finish it today', async () => {
   const { markSetDone } = require('@/lib/practice-done');
   await markSetDone('daily');
   await render(<PracticeScreen />);
-  expect(await screen.findByText('✓ Done today. Come back tomorrow.')).toBeTruthy();
+  expect(await screen.findByText('Done today')).toBeTruthy();
 });

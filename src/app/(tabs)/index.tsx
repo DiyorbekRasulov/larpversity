@@ -1,11 +1,12 @@
 import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 
 import { Button } from '@/components/button';
 import { LarpOfTheDay } from '@/components/larp-of-the-day';
 import { LearningTree, ROW_HEIGHT } from '@/components/learning-tree';
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import {
   currentNode,
   loadCompletions,
@@ -15,7 +16,10 @@ import {
   type NodeProgress,
 } from '@/lib/path';
 import { useProfile } from '@/lib/profile';
-import { currentStreak } from '@/lib/progress';
+import { currentStreak, rankForXp } from '@/lib/progress';
+
+// From this width the sticky note sits beside the tree instead of above it.
+const WIDE = 900;
 
 function startLesson(nodeId: string, index: number) {
   router.push({ pathname: '/lesson/[node]/[index]', params: { node: nodeId, index: String(index) } });
@@ -24,6 +28,7 @@ function startLesson(nodeId: string, index: number) {
 export default function LearnScreen() {
   const { profile, refresh } = useProfile();
   const isFocused = useIsFocused();
+  const wide = useWindowDimensions().width >= WIDE;
   const [completions, setCompletions] = useState<Completion[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -66,49 +71,63 @@ export default function LearnScreen() {
     scrollRef.current?.scrollTo({ y: Math.max(0, currentRow * ROW_HEIGHT - 120), animated: true });
   }, [isFocused, ready, currentId, currentRow]);
 
+  const streak = profile ? currentStreak(profile) : 0;
+  const xp = profile?.xp ?? 0;
+
   // Tapping a node opens its panel (pick or replay a lesson). Continue is
   // the one-tap way to start the next lesson.
   function onPressNode(p: NodeProgress) {
     setSelectedId(p.node.id === selectedId ? null : p.node.id);
   }
 
+  const intro = (
+    <View>
+      <Text style={styles.title}>Learn</Text>
+      <Text style={styles.stats}>
+        {streak > 0 ? `${streak}-day streak, ` : ''}
+        {xp} XP, {rankForXp(xp).title}
+      </Text>
+      <LarpOfTheDay />
+      {error && (
+        <View style={styles.errorBox}>
+          <Text style={styles.error}>Couldn&apos;t load your progress: {error}</Text>
+          <Button label="Try again" variant="secondary" onPress={load} />
+        </View>
+      )}
+    </View>
+  );
+
   return (
     <View style={styles.screen}>
-      <ScrollView ref={scrollRef} contentContainerStyle={styles.container}>
-        <Text style={styles.title}>Learn</Text>
-        <Text style={styles.tagline}>
-          Your path from first words to master-level interviews. Finish a node&apos;s lessons to unlock the next.
-        </Text>
-        <View style={styles.statsRow}>
-          <Text style={styles.stat}>🔥 {profile ? currentStreak(profile) : 0} day streak</Text>
-          <Text style={styles.stat}>⭐ {profile?.xp ?? 0} XP</Text>
-        </View>
-        <LarpOfTheDay />
-        {error && (
-          <View style={styles.errorBox}>
-            <Text style={styles.error}>Couldn&apos;t load your progress: {error}</Text>
-            <Button label="Try again" variant="secondary" onPress={load} />
-          </View>
+      <View style={styles.columns}>
+        {wide && (
+          <ScrollView style={styles.side} contentContainerStyle={styles.container}>
+            {intro}
+          </ScrollView>
         )}
-        <LearningTree
-          progress={progress}
-          currentId={current?.node.id ?? null}
-          selectedId={selectedId}
-          onPressNode={onPressNode}
-        />
-      </ScrollView>
-
-      <View style={styles.footer}>
-        {selected ? (
-          <NodePanel progress={selected} progressList={progress} onClose={() => setSelectedId(null)} />
-        ) : pathDone ? (
-          <Text style={styles.doneText}>👑 Path complete. You&apos;ve earned the title.</Text>
-        ) : current ? (
-          <Button
-            label={`Continue: ${current.node.title} · lesson ${nextLessonIndex(current) + 1}`}
-            onPress={() => startLesson(current.node.id, nextLessonIndex(current))}
-          />
-        ) : null}
+        <View style={styles.main}>
+          <ScrollView ref={scrollRef} contentContainerStyle={styles.container}>
+            {!wide && intro}
+            <LearningTree
+              progress={progress}
+              currentId={current?.node.id ?? null}
+              selectedId={selectedId}
+              onPressNode={onPressNode}
+            />
+          </ScrollView>
+          <View style={styles.footer}>
+            {selected ? (
+              <NodePanel progress={selected} progressList={progress} onClose={() => setSelectedId(null)} />
+            ) : pathDone ? (
+              <Text style={styles.doneText}>Path complete. You can stop pretending now.</Text>
+            ) : current ? (
+              <Button
+                label={`Continue: ${current.node.title} · lesson ${nextLessonIndex(current) + 1}`}
+                onPress={() => startLesson(current.node.id, nextLessonIndex(current))}
+              />
+            ) : null}
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -133,22 +152,20 @@ function NodePanel({
   return (
     <View>
       <View style={styles.panelHeader}>
-        <Text style={styles.panelTitle}>
-          {node.icon} {node.title}
-        </Text>
+        <Text style={styles.panelTitle}>{node.title}</Text>
         <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" hitSlop={12}>
-          <Text style={styles.close}>✕</Text>
+          <Text style={styles.close}>Close</Text>
         </Pressable>
       </View>
       <Text style={styles.panelSummary}>{node.summary}</Text>
       {state === 'locked' ? (
-        <Text style={styles.panelLocked}>🔒 Finish {missing.join(' and ')} to unlock.</Text>
+        <Text style={styles.panelLocked}>Finish {missing.join(' and ')} to unlock.</Text>
       ) : (
         <View style={styles.lessonRow}>
           {node.lessons.map((_, i) => (
             <View key={i} style={styles.lessonButton}>
               <Button
-                label={`${lessonsDone.includes(i) ? '✓ ' : ''}Lesson ${i + 1}`}
+                label={`${lessonsDone.includes(i) ? 'Redo lesson' : 'Lesson'} ${i + 1}`}
                 variant={lessonsDone.includes(i) ? 'secondary' : 'primary'}
                 onPress={() => startLesson(node.id, i)}
               />
@@ -159,7 +176,6 @@ function NodePanel({
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   screen: {
@@ -176,23 +192,27 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 36,
-    fontWeight: '800',
-    color: colors.primary,
+    fontFamily: fonts.hand,
+    color: colors.text,
   },
-  tagline: {
-    marginTop: 8,
-    fontSize: 15,
+  stats: {
+    marginTop: 4,
+    fontSize: 16,
     color: colors.muted,
   },
-  statsRow: {
+  columns: {
+    flex: 1,
     flexDirection: 'row',
-    gap: 16,
-    marginTop: 12,
-    marginBottom: 8,
+    width: '100%',
+    maxWidth: 1080,
+    alignSelf: 'center',
   },
-  stat: {
-    color: colors.text,
-    fontWeight: '700',
+  side: {
+    flexGrow: 0,
+    flexBasis: 400,
+  },
+  main: {
+    flex: 1,
   },
   errorBox: {
     marginVertical: 8,
@@ -213,7 +233,7 @@ const styles = StyleSheet.create({
   },
   doneText: {
     color: colors.primary,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
     textAlign: 'center',
     paddingVertical: 12,
   },
@@ -225,12 +245,12 @@ const styles = StyleSheet.create({
   panelTitle: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '800',
+    fontFamily: fonts.bold,
   },
   close: {
     color: colors.muted,
-    fontSize: 18,
     padding: 8,
+    textDecorationLine: 'underline',
   },
   panelSummary: {
     color: colors.muted,

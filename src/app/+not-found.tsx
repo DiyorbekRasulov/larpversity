@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Centered } from '@/components/centered';
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 
 export default function NotFound() {
   return (
@@ -18,7 +19,7 @@ export default function NotFound() {
 const styles = StyleSheet.create({
   title: {
     fontSize: 26,
-    fontWeight: '800',
+    fontFamily: fonts.hand,
     color: colors.text,
   },
   body: {

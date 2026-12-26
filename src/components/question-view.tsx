@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { ConceptCard } from '@/components/concept-card';
 import { MatchingInput } from '@/components/matching-input';
 import { OrderingInput } from '@/components/ordering-input';
-import { colors } from '@/constants/theme';
+import { Text, TextInput } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { matchingColumns } from '@/lib/arrange';
 import { conceptForQuestion } from '@/lib/concepts';
 import { goBack } from '@/lib/nav';
@@ -13,9 +14,9 @@ import { SINGLE_CHOICE_KINDS } from '@/lib/types';
 import type { LessonRunner } from '@/lib/use-lesson-runner';
 
 const KIND_HINTS: Partial<Record<string, string>> = {
-  best_answer: 'PICK THE BEST ANSWER',
-  matching: 'MATCH EACH TERM',
-  ordering: 'PUT IN ORDER',
+  best_answer: 'Pick the best answer',
+  matching: 'Match each term',
+  ordering: 'Put these in order',
 };
 
 // Their answers are shown in place, so the verdict doesn't repeat them.
@@ -74,29 +75,30 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
         />
       )}
 
-      {SINGLE_CHOICE_KINDS.includes(question.kind) && question.shuffledChoices?.map((choice) => {
-        const isAnswer = !!result && choice === result.correct_answer;
-        const pickedWrong = !!result && !result.is_correct && choice === response;
-        return (
-          <Pressable
-            key={choice}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !!result || submitting }}
-            disabled={!!result || submitting}
-            style={StyleSheet.flatten([
-              styles.choice,
-              isAnswer && styles.choiceCorrect,
-              pickedWrong && styles.choiceWrong,
-            ])}
-            onPress={() => submit(choice)}
-          >
-            <Text style={styles.choiceText}>
-              {isAnswer ? '✓ ' : pickedWrong ? '✗ ' : ''}
-              {choice}
-            </Text>
-          </Pressable>
-        );
-      })}
+      {SINGLE_CHOICE_KINDS.includes(question.kind) &&
+        question.shuffledChoices?.map((choice) => {
+          const isAnswer = !!result && choice === result.correct_answer;
+          const pickedWrong = !!result && !result.is_correct && choice === response;
+          return (
+            <Pressable
+              key={choice}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: !!result || submitting }}
+              disabled={!!result || submitting}
+              style={StyleSheet.flatten([
+                styles.choice,
+                isAnswer && styles.choiceCorrect,
+                pickedWrong && styles.choiceWrong,
+              ])}
+              onPress={() => submit(choice)}
+            >
+              <Text style={styles.choiceText}>
+                {isAnswer ? '✓ ' : pickedWrong ? '✗ ' : ''}
+                {choice}
+              </Text>
+            </Pressable>
+          );
+        })}
 
       {question.kind === 'fill_blank' && (
         <>
@@ -113,12 +115,7 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
             onSubmitEditing={() => submit(response)}
           />
           {!result && (
-            <Button
-              label="Check"
-              onPress={() => submit(response)}
-              busy={submitting}
-              disabled={!response.trim()}
-            />
+            <Button label="Check" onPress={() => submit(response)} busy={submitting} disabled={!response.trim()} />
           )}
         </>
       )}
@@ -149,12 +146,8 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
           {showCard && concept ? (
             <ConceptCard concept={concept} compact />
           ) : concept ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => setCardOpenFor(question.id)}
-              style={styles.cardToggle}
-            >
-              <Text style={styles.cardToggleText}>📖 Show the {concept.term} card</Text>
+            <Pressable accessibilityRole="button" onPress={() => setCardOpenFor(question.id)} style={styles.cardToggle}>
+              <Text style={styles.cardToggleText}>Show the {concept.term} card</Text>
             </Pressable>
           ) : null}
         </View>
@@ -182,14 +175,13 @@ const styles = StyleSheet.create({
   },
   hint: {
     marginBottom: 6,
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1,
+    fontSize: 14,
+    fontFamily: fonts.bold,
     color: colors.primary,
   },
   prompt: {
     fontSize: 20,
-    fontWeight: '600',
+    fontFamily: fonts.bold,
     color: colors.text,
     marginBottom: 16,
   },
@@ -197,23 +189,23 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 16,
     borderRadius: 8,
-    backgroundColor: '#020617',
+    backgroundColor: colors.code,
   },
   code: {
-    fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
+    fontFamily: fonts.mono,
     fontSize: 14,
-    color: colors.text,
+    color: colors.codeText,
   },
   choice: {
     padding: 14,
     marginBottom: 10,
-    borderRadius: 10,
+    borderRadius: 6,
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: colors.muted,
     backgroundColor: colors.surface,
   },
   choiceCorrect: {
-    borderColor: colors.primary,
+    borderColor: colors.success,
   },
   choiceWrong: {
     borderColor: colors.danger,
@@ -225,7 +217,9 @@ const styles = StyleSheet.create({
   input: {
     padding: 14,
     marginBottom: 4,
-    borderRadius: 10,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: colors.muted,
     backgroundColor: colors.surface,
     color: colors.text,
     fontSize: 16,
@@ -235,11 +229,11 @@ const styles = StyleSheet.create({
   },
   feedbackTitle: {
     fontSize: 18,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
     marginBottom: 8,
   },
   right: {
-    color: colors.primary,
+    color: colors.success,
   },
   wrong: {
     color: colors.danger,
@@ -258,7 +252,7 @@ const styles = StyleSheet.create({
   },
   cardToggleText: {
     color: colors.primary,
-    fontWeight: '600',
+    fontFamily: fonts.bold,
   },
   error: {
     color: colors.danger,

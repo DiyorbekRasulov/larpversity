@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { Loading } from '@/components/centered';
 import { ProfileForm } from '@/components/profile-form';
+import { Text } from '@/components/text';
 import { colors } from '@/constants/theme';
 import { goBack } from '@/lib/nav';
 import { useProfile } from '@/lib/profile';

@@ -1,6 +1,7 @@
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import type { Concept } from '@/lib/concepts';
 
 // A teaching card: what the term means, an example, and a line you can say
@@ -31,7 +32,7 @@ export function ConceptCard({ concept, compact = false }: { concept: Concept; co
       ) : null}
 
       <View style={styles.sayIt}>
-        <Text style={styles.sayItLabel}>🎭 Say it like this</Text>
+        <Text style={styles.sayItLabel}>Say it like this</Text>
         <Text style={styles.sayItText}>“{concept.sayIt}”</Text>
       </View>
     </View>
@@ -41,7 +42,7 @@ export function ConceptCard({ concept, compact = false }: { concept: Concept; co
 const styles = StyleSheet.create({
   card: {
     padding: 20,
-    borderRadius: 16,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
@@ -53,7 +54,7 @@ const styles = StyleSheet.create({
   },
   term: {
     fontSize: 22,
-    fontWeight: '800',
+    fontFamily: fonts.hand,
     color: colors.text,
   },
   definition: {
@@ -65,10 +66,8 @@ const styles = StyleSheet.create({
   label: {
     marginTop: 16,
     marginBottom: 4,
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
+    fontSize: 14,
+    fontFamily: fonts.bold,
     color: colors.muted,
   },
   body: {
@@ -80,31 +79,28 @@ const styles = StyleSheet.create({
     marginTop: 8,
     padding: 12,
     borderRadius: 8,
-    backgroundColor: '#020617',
+    backgroundColor: colors.code,
   },
   code: {
-    fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
+    fontFamily: fonts.mono,
     fontSize: 13,
-    color: colors.text,
+    color: colors.codeText,
   },
   sayIt: {
     marginTop: 16,
     padding: 12,
-    borderRadius: 10,
-    borderLeftWidth: 4,
-    borderLeftColor: colors.primary,
-    backgroundColor: '#0B2A1A',
+    backgroundColor: colors.sticky,
   },
   sayItLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: colors.primary,
+    fontSize: 14,
+    fontFamily: fonts.bold,
+    color: colors.stickyMuted,
     marginBottom: 4,
   },
   sayItText: {
+    fontFamily: fonts.hand,
     fontSize: 15,
     lineHeight: 22,
-    fontStyle: 'italic',
     color: colors.text,
   },
 });

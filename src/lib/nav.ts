@@ -1,7 +1,11 @@
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 
 // On web, a refreshed or shared link has no history to go back to.
-export function goBack() {
+export function goBackOr(fallback: Href) {
   if (router.canGoBack()) router.back();
-  else router.replace('/');
+  else router.replace(fallback);
+}
+
+export function goBack() {
+  goBackOr('/');
 }

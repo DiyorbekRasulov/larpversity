@@ -3,7 +3,7 @@
     {
       "id": "hello-code",
       "title": "Hello, Code",
-      "icon": "🚀",
+      "mark": ">_",
       "summary": "Your first words of engineer: bugs, APIs, variables and types.",
       "row": 0,
       "col": 0,
@@ -40,7 +40,7 @@
     {
       "id": "fundamentals",
       "title": "Fundamentals",
-      "icon": "🧱",
+      "mark": "if",
       "summary": "How code really behaves, and how teams ship it.",
       "row": 1,
       "col": 0,
@@ -91,7 +91,7 @@
     {
       "id": "data-structures",
       "title": "Data Structures",
-      "icon": "📦",
+      "mark": "[ ]",
       "summary": "Arrays, stacks, queues, hash maps, trees and heaps.",
       "row": 2,
       "col": 0,
@@ -130,7 +130,7 @@
     {
       "id": "big-o",
       "title": "Big-O and Algorithms",
-      "icon": "⏱️",
+      "mark": "O(n)",
       "summary": "Complexity, sorting, searching and dynamic programming.",
       "row": 3,
       "col": 0,
@@ -168,7 +168,7 @@
     {
       "id": "dsa-deep-dive",
       "title": "DS and Algo Deep Dive",
-      "icon": "🌳",
+      "mark": "O(1)?",
       "summary": "The interview favorites: LRU caches, tries and graph algorithms.",
       "row": 4,
       "col": 0,
@@ -207,7 +207,7 @@
     {
       "id": "memory",
       "title": "Memory",
-      "icon": "🧠",
+      "mark": "0x7f",
       "summary": "Pointers, the stack and the heap. Quant interviewers love this.",
       "row": 5,
       "col": -1,
@@ -245,7 +245,7 @@
     {
       "id": "networking",
       "title": "Networking",
-      "icon": "🌐",
+      "mark": "ACK",
       "summary": "TCP, DNS, HTTP and what happens when you type a URL.",
       "row": 5,
       "col": 1,
@@ -284,7 +284,7 @@
     {
       "id": "os-threads",
       "title": "OS and Threads",
-      "icon": "⚙️",
+      "mark": "fork",
       "summary": "Processes, threads, locks and deadlocks.",
       "row": 6,
       "col": -1,
@@ -323,7 +323,7 @@
     {
       "id": "databases",
       "title": "Databases",
-      "icon": "🗄️",
+      "mark": "JOIN",
       "summary": "SQL, joins, indexes and transactions.",
       "row": 6,
       "col": 1,
@@ -362,7 +362,7 @@
     {
       "id": "system-design",
       "title": "System Design",
-      "icon": "🏗️",
+      "mark": "x100",
       "summary": "Scaling, caching, queues and the CAP theorem.",
       "row": 7,
       "col": 0,
@@ -402,7 +402,7 @@
     {
       "id": "team-talk",
       "title": "Team Talk",
-      "icon": "💬",
+      "mark": "LGTM",
       "summary": "Sound like you've been on the team for years.",
       "row": 8,
       "col": 0,
@@ -441,7 +441,7 @@
     {
       "id": "low-level-deep",
       "title": "Low-Level Deep Dive",
-      "icon": "🔬",
+      "mark": "*ptr",
       "summary": "Struct padding, virtual memory and concurrency traps.",
       "row": 9,
       "col": -1,
@@ -476,7 +476,7 @@
     {
       "id": "backend-deep",
       "title": "Backend Deep Dive",
-      "icon": "🛰️",
+      "mark": "p99",
       "summary": "HTTP/3, WebSockets, N+1 queries and isolation levels.",
       "row": 9,
       "col": 1,
@@ -511,7 +511,7 @@
     {
       "id": "scale",
       "title": "Scale",
-      "icon": "📈",
+      "mark": "62^7",
       "summary": "Design problems and running systems in production.",
       "row": 10,
       "col": 0,
@@ -541,7 +541,7 @@
     {
       "id": "master-gauntlet",
       "title": "Master Gauntlet",
-      "icon": "👑",
+      "mark": "sudo",
       "summary": "The hardest question from every track. Finish this and you've earned the title.",
       "row": 11,
       "col": 0,
@@ -590,7 +590,7 @@
     {
       "id": "linux-cli",
       "title": "Linux and the Shell",
-      "icon": "🐧",
+      "mark": "ls -a",
       "summary": "Side quest: live in the terminal. Pipes, grep, permissions and signals.",
       "row": 1,
       "col": 1,
@@ -629,7 +629,7 @@
     {
       "id": "full-stack",
       "title": "Full-Stack Web",
-      "icon": "🖥️",
+      "mark": "</>",
       "summary": "REST, JSON, auth and rendering: the words in every web dev job post.",
       "row": 2,
       "col": 1,
@@ -667,7 +667,7 @@
     {
       "id": "frameworks",
       "title": "Frameworks",
-      "icon": "⚛️",
+      "mark": "npm i",
       "summary": "React, Node, Django and friends, and when to reach for each.",
       "row": 3,
       "col": 1,
@@ -705,7 +705,7 @@
     {
       "id": "distributed",
       "title": "Distributed Systems",
-      "icon": "🕸️",
+      "mark": "2 of 3",
       "summary": "Replication, quorums, clocks and failure across many machines.",
       "row": 7,
       "col": 1,
@@ -744,7 +744,7 @@
     {
       "id": "quant-desk",
       "title": "Quant Desk",
-      "icon": "💹",
+      "mark": "E[X]",
       "summary": "Spreads, expected value, arbitrage and Sharpe. Talk like the trading floor.",
       "row": 10,
       "col": -1,
@@ -783,7 +783,7 @@
     {
       "id": "word-match",
       "title": "Word Match",
-      "icon": "🧩",
+      "mark": "a = b",
       "summary": "New format: match each term to its meaning, across every topic.",
       "row": 1,
       "col": -1,
@@ -822,7 +822,7 @@
     {
       "id": "put-in-order",
       "title": "Put It in Order",
-      "icon": "🔢",
+      "mark": "1 2 3",
       "summary": "New format: handshakes, pipelines and what happens when you hit Enter.",
       "row": 2,
       "col": -1,
@@ -861,7 +861,7 @@
     {
       "id": "best-answer",
       "title": "Best Answer",
-      "icon": "🎯",
+      "mark": "a | b",
       "summary": "New format: several answers are defensible. Pick the one a senior engineer would.",
       "row": 3,
       "col": -1,
@@ -900,7 +900,7 @@
     {
       "id": "git",
       "title": "Git",
-      "icon": "🌿",
+      "mark": "git",
       "summary": "Branches, merges, rebases and undo buttons. Every team uses it every day.",
       "row": 4,
       "col": 1,
@@ -938,7 +938,7 @@
     {
       "id": "security",
       "title": "Security",
-      "icon": "🔐",
+      "mark": "403",
       "summary": "Hashing, XSS, CSRF, keys and least privilege.",
       "row": 7,
       "col": -1,
@@ -977,7 +977,7 @@
     {
       "id": "cloud-devops",
       "title": "Cloud and DevOps",
-      "icon": "☁️",
+      "mark": "k8s",
       "summary": "Containers, Kubernetes, serverless and safe deploys.",
       "row": 10,
       "col": 1,

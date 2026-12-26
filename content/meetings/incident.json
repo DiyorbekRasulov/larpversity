@@ -1,0 +1,139 @@
+{
+  "id": "incident",
+  "title": "The 3 a.m. page",
+  "when": "Sat 03:12, unplanned",
+  "setup": "Your phone makes a sound it has never made before. Checkout is failing for one user in five.",
+  "people": [
+    {
+      "id": "sam",
+      "name": "Sam",
+      "role": "On-call lead"
+    },
+    {
+      "id": "ines",
+      "name": "Inès",
+      "role": "Database engineer"
+    },
+    {
+      "id": "wen",
+      "name": "Wen",
+      "role": "Product"
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "sam",
+      "line": "You're awake, great. Errors started at 02:58. What do you look at first?",
+      "concept": "deploy",
+      "note": "Most incidents follow a change. \"What changed right before this?\" is the cheapest question with the best hit rate.",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "I'd do a deep dive into the root cause and make sure we have a holistic picture of the system.",
+          "reaction": "\"Sure. Into what, though?\" Sam is drinking something cold."
+        },
+        {
+          "grade": "blown",
+          "text": "I'd restart everything.",
+          "reaction": "\"That would take the other four in five down too.\""
+        },
+        {
+          "grade": "solid",
+          "text": "What changed. Did anything deploy right before 02:58?",
+          "reaction": "\"Payments shipped at 02:55. There it is.\""
+        }
+      ]
+    },
+    {
+      "speaker": "sam",
+      "line": "So do we fix the bug, or roll back?",
+      "concept": "deploy-strategies",
+      "note": "Stop the bleeding first. If going back is safe, roll back, then find the bug in daylight.",
+      "replies": [
+        {
+          "grade": "solid",
+          "text": "Roll back, as long as that deploy didn't change the schema. We can debug it once people can pay.",
+          "reaction": "\"No schema change. Rolling back.\""
+        },
+        {
+          "grade": "blown",
+          "text": "Fix forward. I'll write the patch now, it's only a few lines.",
+          "reaction": "It is 3:15 a.m. Nothing you write now will be only a few lines."
+        },
+        {
+          "grade": "vague",
+          "text": "Both are valid. I think we need to weigh the trade-offs of each approach against the wider business impact.",
+          "reaction": "A sixth customer fails to buy a lamp while you weigh them."
+        }
+      ]
+    },
+    {
+      "speaker": "ines",
+      "line": "Errors are down, but p99 latency is still at 4 seconds. The average looks fine.",
+      "concept": "latency-throughput",
+      "note": "p99 is the time that 99% of requests beat. Averages hide a slow tail, and the tail is often your busiest customers.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "If the average is fine, users aren't affected.",
+          "reaction": "\"One request in a hundred is a spinner,\" says Inès. \"We get a lot of hundreds.\""
+        },
+        {
+          "grade": "solid",
+          "text": "So the slowest 1% wait at least 4 seconds. What do those requests have in common?",
+          "reaction": "\"All large carts. That's useful, hang on.\""
+        },
+        {
+          "grade": "vague",
+          "text": "The database must be slow, then. I'd add an index and see whether the number comes down.",
+          "reaction": "\"An index on what? We have 212 tables,\" says Inès."
+        }
+      ]
+    },
+    {
+      "speaker": "wen",
+      "line": "Hi, just saw this. What do I tell customers?",
+      "note": "Say what is affected, what you did and when the next update comes. Don't promise more than you know.",
+      "replies": [
+        {
+          "grade": "solid",
+          "text": "Checkout failed for some people from 02:58 to about 03:20. We rolled back a release and it's recovering. Next update at 04:00.",
+          "reaction": "\"I can send exactly that. Perfect.\""
+        },
+        {
+          "grade": "vague",
+          "text": "Tell them we're experiencing some technical difficulties.",
+          "reaction": "\"They know,\" says Wen. \"They told us.\""
+        },
+        {
+          "grade": "blown",
+          "text": "Say it's fixed and it won't happen again.",
+          "reaction": "It happens again at 03:41."
+        }
+      ]
+    },
+    {
+      "speaker": "sam",
+      "line": "Nice work. Monday we write this up. Whose fault do we put?",
+      "concept": "postmortem",
+      "note": "Blameless postmortems ask how the system let a mistake through. People who fear blame hide the details you need.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "Whoever deployed payments at 02:55 on a Saturday. I'm not trying to be harsh, but actions should have consequences around here.",
+          "reaction": "It was Sam."
+        },
+        {
+          "grade": "vague",
+          "text": "I think we all own this as a team, in a way.",
+          "reaction": "\"Beautiful. What do I write in the box?\""
+        },
+        {
+          "grade": "solid",
+          "text": "Nobody. The question is why a broken deploy got past our checks and why it took 14 minutes to page us.",
+          "reaction": "\"You can come to my incidents anytime,\" says Sam. You hope not to."
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,9 @@
-import { router } from 'expo-router';
+import { Link } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { CONCEPTS, larpOfTheDay } from '@/lib/concepts';
 import { localDateString } from '@/lib/progress';
 
@@ -13,7 +14,7 @@ export function LarpOfTheDay() {
 
   return (
     <View style={styles.card}>
-      <Text style={styles.kicker}>🎭 LARP OF THE DAY</Text>
+      <Text style={styles.kicker}>Larp of the day</Text>
       <Text style={styles.term}>{concept.term}</Text>
       <Text style={styles.quote}>“{concept.sayIt}”</Text>
 
@@ -33,9 +34,9 @@ export function LarpOfTheDay() {
         >
           <Text style={styles.link}>{open ? 'Hide meaning' : 'What does it mean?'}</Text>
         </Pressable>
-        <Pressable accessibilityRole="link" onPress={() => router.push('/library')} hitSlop={8}>
-          <Text style={styles.link}>All {CONCEPTS.length} cards ›</Text>
-        </Pressable>
+        <Link href="/library" style={styles.link}>
+          All {CONCEPTS.length} cards
+        </Link>
       </View>
     </View>
   );
@@ -43,54 +44,53 @@ export function LarpOfTheDay() {
 
 const styles = StyleSheet.create({
   card: {
-    marginTop: 12,
-    marginBottom: 8,
-    padding: 16,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    backgroundColor: '#0B2A1A',
+    marginTop: 20,
+    marginBottom: 12,
+    padding: 18,
+    backgroundColor: colors.sticky,
   },
   kicker: {
-    fontSize: 12,
-    fontWeight: '800',
-    letterSpacing: 1,
-    color: colors.primary,
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    color: colors.stickyMuted,
   },
   term: {
     marginTop: 6,
-    fontSize: 20,
-    fontWeight: '800',
+    fontFamily: fonts.bold,
+    fontSize: 18,
     color: colors.text,
   },
   quote: {
-    marginTop: 6,
-    fontSize: 16,
-    lineHeight: 23,
-    fontStyle: 'italic',
+    marginTop: 4,
+    fontFamily: fonts.hand,
+    fontSize: 20,
+    lineHeight: 28,
     color: colors.text,
   },
   more: {
-    marginTop: 10,
+    marginTop: 12,
     gap: 6,
   },
   body: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 16,
+    lineHeight: 23,
     color: colors.text,
   },
   example: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.muted,
+    fontSize: 15,
+    lineHeight: 21,
+    color: colors.stickyMuted,
   },
   row: {
-    marginTop: 12,
+    marginTop: 14,
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
     justifyContent: 'space-between',
   },
   link: {
-    color: colors.primary,
-    fontWeight: '700',
+    color: colors.text,
+    fontFamily: fonts.bold,
+    textDecorationLine: 'underline',
   },
 });

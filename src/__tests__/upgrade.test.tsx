@@ -85,7 +85,7 @@ test('walks a guest through email, confirmation and password', async () => {
   await fireEvent.changeText(screen.getByLabelText('New password'), 'correct horse battery');
   await fireEvent.press(screen.getByText('Save my account'));
   expect(mockUpdateUser).toHaveBeenLastCalledWith({ password: 'correct horse battery', data: { upgrading: false } });
-  expect(await screen.findByText("🎉 You're all set")).toBeTruthy();
+  expect(await screen.findByText("You're all set")).toBeTruthy();
 });
 
 test('sends the email once even if Enter and the button both fire', async () => {
