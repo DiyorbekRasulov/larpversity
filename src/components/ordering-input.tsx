@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { joinArrangement, splitArrangement } from '@/lib/arrange';
 
 // Tap items in the right order to fill the numbered slots. Tap a placed
@@ -104,10 +105,8 @@ const styles = StyleSheet.create({
   label: {
     marginTop: 4,
     marginBottom: 8,
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
+    fontSize: 14,
+    fontFamily: fonts.bold,
     color: colors.muted,
   },
   slot: {
@@ -117,17 +116,17 @@ const styles = StyleSheet.create({
     minHeight: 48,
     padding: 12,
     marginBottom: 8,
-    borderRadius: 10,
+    borderRadius: 6,
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: colors.border,
+    borderColor: colors.muted,
   },
   slotFilled: {
     borderStyle: 'solid',
     backgroundColor: colors.surface,
   },
   right: {
-    borderColor: colors.primary,
+    borderColor: colors.success,
   },
   wrong: {
     borderColor: colors.danger,
@@ -135,7 +134,7 @@ const styles = StyleSheet.create({
   number: {
     width: 20,
     color: colors.muted,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
   slotText: {
     flex: 1,
@@ -148,7 +147,7 @@ const styles = StyleSheet.create({
   },
   mark: {
     color: colors.text,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
   pool: {
     flexDirection: 'row',
@@ -159,7 +158,7 @@ const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 6,
     borderWidth: 2,
     borderColor: colors.primary,
     backgroundColor: colors.surface,

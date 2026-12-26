@@ -1,24 +1,30 @@
 # Larpversity
 
-A Duolingo-style app for learning computer science, from your first "what is a variable?" to the pointer and memory questions quant firms ask in interviews.
+**Practice sounding like an engineer in front of people who will notice.**
 
-Runs on the web, iOS and Android from one TypeScript codebase.
+[Play it here](https://diyorbekrasulov.github.io/larpversity/). No account needed.
 
-## Features
+![The landing page: a name badge that says "I am definitely an engineer" next to a question from a standup](docs/landing.png)
 
-- 17 tracks and 208 questions, from "Engineer Speak" jargon to memory, OS, networking, databases, system design, Linux, Git, full-stack web, frameworks, distributed systems, cloud and DevOps, security and quant trading
-- **Teach, then test:** 167 concept cards, each with a plain-English definition, an example and a "say it like this" line. Every lesson opens with its cards, and a wrong answer shows the card again
-- **Larp of the day:** one phrase a day to drop in conversation, the same for everyone
-- **Library:** every card, searchable and filterable by track
-- Questions from beginner to master in seven formats: multiple choice, true/false, fill in the blank, "what does this code print", pick the best answer, matching, and put in order
-- **Learn:** a scrollable skill tree of 26 nodes and 53 lessons, with branches, locked nodes, a Continue button and a bonus for each finished lesson
-- **Practice:** a daily challenge (5 questions, easy to hard) and a weekly interview set (10 questions, new every Monday), plus any track in any order, a mixed interview mode and review-your-mistakes
-- Onboarding that asks your level and opens the tree from there, and an Edit profile screen to change it later
-- XP, daily streaks, rank titles from Intern to Distinguished Engineer, and per-track progress
-- Try it as a guest, no email needed, then **Save my progress** to turn the guest into a real account without losing XP, streak or lessons
+You sit in on a standup, a code review, a 3 a.m. outage or a quant phone screen. Someone asks you something, you pick what to say, and the room reacts. Good answers keep your cover, "I don't know, here's how I'd find out" works as well as knowing, and bluffing gets you asked to drop off the call. When you want to stop bluffing, there is a full path of lessons behind it.
+
+| A meeting going badly | The learning path |
+| --- | --- |
+| <img src="docs/meeting.png" width="300" alt="A meeting where suggesting a rewrite from scratch cost you some cover"> | <img src="docs/learn.png" width="300" alt="The Larp of the day note above the learning tree"> |
+
+One TypeScript codebase for the web, iOS and Android.
+
+## What's in it
+
+- **Meetings:** six scenes with five moments each, open to anyone with the link
+- **Learn:** a tree of 26 topics and 53 lessons. Each lesson teaches its cards first, then tests them
+- **Library:** 167 cards with a definition, an example and a line to say out loud
+- **Practice:** 208 questions in seven formats across 17 tracks, a daily and a weekly set, and review of what you got wrong
+- **Accounts:** start as a guest and save your progress to a real account later without losing XP or streaks
 
 ## How it's built
 
+- **Meetings run entirely in the browser.** They are JSON files bundled with the app, so a shared link opens without a login or a request to the database. They don't pay XP, because XP only comes from answers the server has checked.
 - **Answers never reach the browser.** The questions API only exposes prompts and choices. A Postgres function (`record_attempt`) grades each answer, reveals the explanation, and awards XP inside one locked transaction, so XP can't be faked or double-counted.
 - **One request per screen.** Practice lessons come from `next_lesson` / `review_lesson`, and the practice and profile screens from `my_stats`, instead of downloading tables to the client.
 - **Matching and ordering are graded like everything else.** The arrangement is sent as one string (`a | b | c`) and compared on the server, so answers stay hidden. The seed stores the options in a scrambled order that is checked not to give the answer away, and older app versions that can't show the new formats never receive them.
@@ -88,7 +94,9 @@ To add or edit questions:
 
 Concept cards live in `content/concepts/`, one file per track. Every question names the card that teaches it (`"concept": "idempotent"`), and `npm run seed` refuses to run if a question points to a missing card or a card is missing its term, definition, example or "say it" line. Set `"daily": false` on a card that is too basic for Larp of the day.
 
-The learning tree lives in `content/path.json`: each node has an icon, a row and column, the nodes it requires, and lessons listed as question ids. Every question is used exactly once, and `npm test` checks this. Don't change the prerequisites or lesson count of a node that has shipped, because learners' progress is stored per lesson; add new nodes instead. Run `npm run seed` after editing it too.
+The learning tree lives in `content/path.json`: each node has a mark (a few characters of code shown inside it), a row and column, the nodes it requires, and lessons listed as question ids. Every question is used exactly once, and `npm test` checks this. Don't change the prerequisites or lesson count of a node that has shipped, because learners' progress is stored per lesson; add new nodes instead. Run `npm run seed` after editing it too.
+
+Meetings live in `content/meetings/`, one JSON file each, and are listed in `src/lib/meetings.ts`. Every moment has a speaker, a line, a note and three replies, exactly one of them graded `solid` or `honest`. `npm test` checks that, and also that the right reply isn't always the longest one.
 
 ## Scripts
 
@@ -101,3 +109,7 @@ The learning tree lives in `content/path.json`: each node has an icon, a row and
 | `npm test` | Run the tests |
 | `npm run build:web` | Export a static web build to `dist/` |
 | `npm run seed` | Regenerate `supabase/seed.sql`, the bundled tree and the concept cards from `content/` |
+
+## Fonts
+
+Shantell Sans, Atkinson Hyperlegible Next and Spline Sans Mono, cut down to the characters the app uses. All three are under the SIL Open Font License, included in `assets/fonts/OFL.txt`.

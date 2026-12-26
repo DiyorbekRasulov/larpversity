@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { joinArrangement, splitArrangement } from '@/lib/arrange';
 
 // Pick a term, then its match below. Tap a matched term to change its match.
@@ -64,7 +65,9 @@ export function MatchingInput({
           >
             <Text style={styles.left}>{left}</Text>
             <Text style={StyleSheet.flatten([styles.match, !match && styles.placeholder])}>
-              {done ? `${right ? '✓' : '✗'} ${match}` : (match ?? (isActive ? 'Now pick its match below' : 'Tap to choose'))}
+              {done
+                ? `${right ? '✓' : '✗'} ${match}`
+                : (match ?? (isActive ? 'Now pick its match below' : 'Tap to choose'))}
             </Text>
             {done && !right && correct && <Text style={styles.fix}>Answer: {correct[i]}</Text>}
           </Pressable>
@@ -109,16 +112,16 @@ const styles = StyleSheet.create({
   row: {
     padding: 12,
     marginBottom: 8,
-    borderRadius: 10,
+    borderRadius: 6,
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: colors.muted,
     backgroundColor: colors.surface,
   },
   rowActive: {
     borderColor: colors.primary,
   },
   right: {
-    borderColor: colors.primary,
+    borderColor: colors.success,
   },
   wrong: {
     borderColor: colors.danger,
@@ -126,7 +129,7 @@ const styles = StyleSheet.create({
   left: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
   match: {
     marginTop: 4,
@@ -139,7 +142,7 @@ const styles = StyleSheet.create({
   },
   fix: {
     marginTop: 4,
-    color: colors.primary,
+    color: colors.success,
     fontSize: 14,
   },
   pool: {
@@ -149,13 +152,13 @@ const styles = StyleSheet.create({
   },
   chip: {
     padding: 12,
-    borderRadius: 10,
+    borderRadius: 6,
     borderWidth: 2,
     borderColor: colors.primary,
     backgroundColor: colors.background,
   },
   chipUsed: {
-    borderColor: colors.border,
+    borderColor: colors.muted,
   },
   chipText: {
     color: colors.text,

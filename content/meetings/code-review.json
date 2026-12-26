@@ -1,0 +1,135 @@
+{
+  "id": "code-review",
+  "title": "The code review",
+  "when": "Wed 14:10, async",
+  "setup": "Your first real pull request is up: 212 lines. The little number beside \"Comments\" keeps rising.",
+  "people": [
+    {
+      "id": "dana",
+      "name": "Dana",
+      "role": "Senior engineer"
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi",
+      "role": "Staff engineer"
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "dana",
+      "line": "This loads 50 posts and then queries the author of each one. See the problem?",
+      "concept": "n-plus-one",
+      "note": "One query for the list plus one per row is the N+1 problem. Fix it with a join or by fetching all the authors in one query.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "50 queries is fine, databases are fast.",
+          "reaction": "\"It's 51, and the page after this one asks for 500.\""
+        },
+        {
+          "grade": "solid",
+          "text": "That's an N+1. I'll grab all the author ids and fetch them in one query.",
+          "reaction": "Dana leaves a thumbs up and, briefly, a second one."
+        },
+        {
+          "grade": "vague",
+          "text": "Good point. We should definitely optimize the query layer, performance is something I care about a lot.",
+          "reaction": "\"This is the query layer,\" Dana replies. \"You're in it.\""
+        }
+      ]
+    },
+    {
+      "speaker": "ravi",
+      "line": "Why a list here? You check membership inside the loop.",
+      "concept": "hash-map",
+      "note": "Looking something up in a list is O(n) each time. In a hash set it is O(1) on average, so the loop goes from O(n²) to O(n).",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "I went with a list for simplicity and scalability, but I'm open to exploring other data structures if the team prefers.",
+          "reaction": "Ravi has questions about one of those words."
+        },
+        {
+          "grade": "blown",
+          "text": "Lists are faster than sets because they keep things in order.",
+          "reaction": "Ravi links the docs. No comment, just the link."
+        },
+        {
+          "grade": "solid",
+          "text": "No good reason. Each check scans the whole list, so a set takes it from quadratic to linear.",
+          "reaction": "\"Great. Small change, big difference at 100k rows.\""
+        }
+      ]
+    },
+    {
+      "speaker": "dana",
+      "line": "What happens if `items` is empty?",
+      "concept": "edge-case",
+      "note": "Empty, null, one and huge are the first inputs a reviewer will try. A test that pins the behavior is worth more than a promise.",
+      "replies": [
+        {
+          "grade": "honest",
+          "text": "Let me check... it divides by zero. I'll return null for an empty list and add a test for it.",
+          "reaction": "\"Love a test that started life as a bug.\""
+        },
+        {
+          "grade": "vague",
+          "text": "That shouldn't happen in practice.",
+          "reaction": "Dana has a folder of incidents that shouldn't have happened in practice."
+        },
+        {
+          "grade": "blown",
+          "text": "It just skips it, no problem.",
+          "reaction": "Dana ran it. It did not just skip it."
+        }
+      ]
+    },
+    {
+      "speaker": "ravi",
+      "line": "You wrote your own retry loop. It retries immediately, forever.",
+      "concept": "thundering-herd",
+      "note": "If every client retries at once, the server that was struggling gets buried. Back off exponentially, add random jitter, and give up at some point.",
+      "replies": [
+        {
+          "grade": "solid",
+          "text": "That would hammer a server that's already down. I'll add backoff with jitter and stop after five tries.",
+          "reaction": "\"Jitter! Unprompted!\" Ravi may have told someone about this."
+        },
+        {
+          "grade": "blown",
+          "text": "That's on purpose. It means it always succeeds eventually.",
+          "reaction": "\"So does a denial of service attack,\" writes Ravi."
+        },
+        {
+          "grade": "vague",
+          "text": "You're right, it can't loop forever. I'll cap it at five tries and log an error if they all fail.",
+          "reaction": "\"Better. But that's still five requests in ten milliseconds, from every client at once.\""
+        }
+      ]
+    },
+    {
+      "speaker": "dana",
+      "line": "Nit: I'd call this `activeUsers`, not `data`. Then I think we're good?",
+      "concept": "bikeshedding",
+      "note": "Take cheap suggestions quickly. Save your arguing for things that are expensive to change later.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "I'll need a more objective reason than that.",
+          "reaction": "Nineteen comments later, it is called `activeUsers`."
+        },
+        {
+          "grade": "solid",
+          "text": "Better name, renamed. Thanks for the careful read. Merging once CI is green.",
+          "reaction": "Approved. You close the tab like someone who has done this before."
+        },
+        {
+          "grade": "vague",
+          "text": "Interesting. Naming is one of the hard problems, isn't it?",
+          "reaction": "\"It is,\" writes Dana. \"So, activeUsers?\""
+        }
+      ]
+    }
+  ]
+}

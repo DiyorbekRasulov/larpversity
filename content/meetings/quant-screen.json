@@ -1,0 +1,135 @@
+{
+  "id": "quant-screen",
+  "title": "The quant phone screen",
+  "when": "Fri 16:00, 30 min",
+  "setup": "The number is blocked. The voice does not say hello. You have a pencil and the back of a receipt.",
+  "people": [
+    {
+      "id": "hugh",
+      "name": "Hugh",
+      "role": "Trader"
+    },
+    {
+      "id": "mei",
+      "name": "Mei",
+      "role": "Quant developer"
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "hugh",
+      "line": "I roll one fair die and pay you the number in dollars. What would you pay to play?",
+      "concept": "expected-value",
+      "note": "The expected value of a fair die is (1+2+3+4+5+6)/6 = 3.5. Paying less than that is a good bet on average.",
+      "replies": [
+        {
+          "grade": "solid",
+          "text": "The average payout is $3.50, so anything under that has an edge for me. I'd bid $3.",
+          "reaction": "\"Fine.\" From Hugh this is applause."
+        },
+        {
+          "grade": "blown",
+          "text": "$6, since that's the most I could win.",
+          "reaction": "\"I would like to play this game with you,\" says Hugh."
+        },
+        {
+          "grade": "vague",
+          "text": "It depends on my risk appetite.",
+          "reaction": "\"It does. What's the number?\""
+        }
+      ]
+    },
+    {
+      "speaker": "hugh",
+      "line": "Now you may reroll once if you don't like the first roll. New price?",
+      "concept": "expected-value",
+      "note": "Reroll anything below the 3.5 average: keep 4, 5 or 6 (average 5), otherwise roll again (3.5). Half of each gives 4.25.",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "Higher. The optionality definitely adds value, and you'd want to price that in along with the variance.",
+          "reaction": "\"How much higher?\" There is a clock near Hugh. You can hear it."
+        },
+        {
+          "grade": "solid",
+          "text": "It's worth $4.25: I keep a 4 or better and reroll the rest. I'd bid $4.",
+          "reaction": "A pause. Typing. \"Next.\""
+        },
+        {
+          "grade": "blown",
+          "text": "$7, because now I get two rolls.",
+          "reaction": "\"One die,\" says Hugh. \"It still has six sides.\""
+        }
+      ]
+    },
+    {
+      "speaker": "mei",
+      "line": "You sum a big matrix by column and it's much slower than by row. Same additions. Why?",
+      "concept": "cache-locality",
+      "note": "Memory arrives in cache lines, usually 64 bytes. In a row-major array, walking a row uses the whole line and walking a column wastes most of it.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "Columns have more elements.",
+          "reaction": "\"It's a square matrix,\" says Mei."
+        },
+        {
+          "grade": "vague",
+          "text": "Going by column needs more index arithmetic, so the CPU runs more instructions for every element.",
+          "reaction": "\"A little more. It doesn't make it eight times slower,\" says Mei."
+        },
+        {
+          "grade": "solid",
+          "text": "Cache lines. A row sits next to itself in memory, and a column jumps to a new line on nearly every step.",
+          "reaction": "\"Assuming row-major,\" says Mei. \"C++, so yes,\" you say. You can hear her smile."
+        }
+      ]
+    },
+    {
+      "speaker": "mei",
+      "line": "Two threads each bump their own counter. It still doesn't scale. Any idea?",
+      "concept": "false-sharing",
+      "note": "If two variables share a cache line, cores keep taking the line from each other even though the data is separate. Pad or align them apart.",
+      "replies": [
+        {
+          "grade": "honest",
+          "text": "They're different variables, so it isn't a race. My guess is they share a cache line. I'd pad them apart and measure.",
+          "reaction": "\"Measure. Thank you.\" You suspect others have not said measure."
+        },
+        {
+          "grade": "blown",
+          "text": "You need a lock around both counters.",
+          "reaction": "\"Now it's correct, which it already was, and slower.\""
+        },
+        {
+          "grade": "vague",
+          "text": "Multithreading is notoriously tricky. You have to think really carefully about synchronization, contention and overhead.",
+          "reaction": "\"That's why we're asking about it.\""
+        }
+      ]
+    },
+    {
+      "speaker": "hugh",
+      "line": "Make me a market on the number of piano tuners in Chicago.",
+      "concept": "bid-ask",
+      "note": "A market is a bid and an ask around your estimate. The less sure you are, the wider it should be.",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "That's a classic Fermi problem.",
+          "reaction": "\"Correct. And your market?\""
+        },
+        {
+          "grade": "solid",
+          "text": "Around 3 million people, maybe one tuner per 20,000, so 150. I'm not confident, so 100 at 200.",
+          "reaction": "\"Sold at 100.\" You laugh. Hugh does not. You get the next round anyway."
+        },
+        {
+          "grade": "blown",
+          "text": "Exactly 150. I'd buy or sell at 150.",
+          "reaction": "\"So no spread, on a guess.\" Hugh trades against you for the rest of the call."
+        }
+      ]
+    }
+  ]
+}

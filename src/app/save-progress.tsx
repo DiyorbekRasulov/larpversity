@@ -1,19 +1,12 @@
-import { router } from "expo-router";
-import { useEffect, useRef, useState } from "react";
-import {
-  AppState,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-} from "react-native";
+import { router } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { AppState, Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
 
-import { Button } from "@/components/button";
-import { colors } from "@/constants/theme";
-import { useAuth } from "@/lib/auth";
-import { goBack } from "@/lib/nav";
+import { Button } from '@/components/button';
+import { Text, TextInput } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
+import { useAuth } from '@/lib/auth';
+import { goBack } from '@/lib/nav';
 import {
   checkConfirmed,
   linkEmail,
@@ -22,8 +15,8 @@ import {
   setPassword,
   upgradeStep,
   type UpgradeStep,
-} from "@/lib/upgrade";
-import { validateEmail, validatePassword } from "@/lib/validate";
+} from '@/lib/upgrade';
+import { validateEmail, validatePassword } from '@/lib/validate';
 
 const RESEND_COOLDOWN_MS = 60_000;
 
@@ -47,12 +40,10 @@ export default function SaveProgress() {
     step: UpgradeStep;
     basis: UpgradeStep;
   } | null>(null);
-  const step =
-    override && override.basis === fromSession ? override.step : fromSession;
-  const setOverride = (next: UpgradeStep) =>
-    setOverrideState({ step: next, basis: fromSession });
-  const [email, setEmail] = useState("");
-  const [password, setPasswordText] = useState("");
+  const step = override && override.basis === fromSession ? override.step : fromSession;
+  const setOverride = (next: UpgradeStep) => setOverrideState({ step: next, basis: fromSession });
+  const [email, setEmail] = useState('');
+  const [password, setPasswordText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(linkErrorFromUrl);
   const [note, setNote] = useState<string | null>(null);
@@ -65,16 +56,13 @@ export default function SaveProgress() {
   useEffect(() => {
     if (!session?.user.is_anonymous || !session.user.new_email) return;
     checkConfirmed().catch(() => {});
-    const sub = AppState.addEventListener("change", (state) => {
-      if (state === "active") checkConfirmed().catch(() => {});
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') checkConfirmed().catch(() => {});
     });
     return () => sub.remove();
   }, [session?.user.is_anonymous, session?.user.new_email]);
 
-  async function run(
-    action: () => Promise<UpgradeStep>,
-    stillWaiting?: string,
-  ) {
+  async function run(action: () => Promise<UpgradeStep>, stillWaiting?: string) {
     if (inFlight.current) return;
     inFlight.current = true;
     setBusy(true);
@@ -99,8 +87,8 @@ export default function SaveProgress() {
     setTimeout(() => setResendLocked(false), RESEND_COOLDOWN_MS);
     run(async () => {
       await resendLink(pending);
-      setNote("Sent again. You can resend once a minute.");
-      return "confirm";
+      setNote('Sent again. You can resend once a minute.');
+      return 'confirm';
     });
   }
 
@@ -117,29 +105,17 @@ export default function SaveProgress() {
   }
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled"
-    >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Back"
-        onPress={goBack}
-        style={styles.back}
-      >
+    <ScrollView style={styles.screen} contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+      <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={goBack} style={styles.back}>
         <Text style={styles.muted}>‹ Back</Text>
       </Pressable>
       <Text style={styles.title}>Save your progress</Text>
       <Text style={styles.subtitle}>
-        Turn this guest account into a real one. Your XP, streak and finished
-        lessons stay exactly as they are.
+        Turn this guest account into a real one. Your XP, streak and finished lessons stay exactly as they are.
       </Text>
-      {step !== "done" && (
-        <Text style={styles.stepLabel}>Step {STEP_NUMBER[step]} of 3</Text>
-      )}
+      {step !== 'done' && <Text style={styles.stepLabel}>Step {STEP_NUMBER[step]} of 3</Text>}
 
-      {step === "email" && (
+      {step === 'email' && (
         <>
           <Text style={styles.label}>Your email</Text>
           <TextInput
@@ -154,31 +130,21 @@ export default function SaveProgress() {
             onSubmitEditing={submitEmail}
             accessibilityLabel="Email"
           />
-          <Button
-            label="Send confirmation link"
-            onPress={submitEmail}
-            busy={busy}
-          />
+          <Button label="Send confirmation link" onPress={submitEmail} busy={busy} />
         </>
       )}
 
-      {step === "confirm" && (
+      {step === 'confirm' && (
         <>
           <Text style={styles.body}>
-            We emailed a confirmation link to{" "}
-            <Text style={styles.strong}>{user?.new_email}</Text>.{" "}
-            {Platform.OS === "web"
-              ? " Open it in this browser and you will land back here."
-              : " Open the link, then come back to the app and tap the button below."}
+            We emailed a confirmation link to <Text style={styles.strong}>{user?.new_email}</Text>.{' '}
+            {Platform.OS === 'web'
+              ? ' Open it in this browser and you will land back here.'
+              : ' Open the link, then come back to the app and tap the button below.'}
           </Text>
           <Button
             label="I've confirmed my email"
-            onPress={() =>
-              run(
-                checkConfirmed,
-                "Not confirmed yet. Check your inbox and spam folder, then try again.",
-              )
-            }
+            onPress={() => run(checkConfirmed, 'Not confirmed yet. Check your inbox and spam folder, then try again.')}
             busy={busy}
           />
           <Button
@@ -187,21 +153,17 @@ export default function SaveProgress() {
             onPress={resend}
             disabled={busy || resendLocked || !user?.new_email}
           />
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setOverride("email")}
-            style={styles.linkButton}
-          >
+          <Pressable accessibilityRole="button" onPress={() => setOverride('email')} style={styles.linkButton}>
             <Text style={styles.link}>Use a different email</Text>
           </Pressable>
         </>
       )}
 
-      {step === "password" && (
+      {step === 'password' && (
         <>
           <Text style={styles.body}>
-            Email confirmed: <Text style={styles.strong}>{user?.email}</Text>.
-            Last step: pick a password so you can sign in on any device.
+            Email confirmed: <Text style={styles.strong}>{user?.email}</Text>. Last step: pick a password so you can
+            sign in on any device.
           </Text>
           <Text style={styles.label}>Password (at least 8 characters)</Text>
           <TextInput
@@ -213,36 +175,24 @@ export default function SaveProgress() {
             onSubmitEditing={submitPassword}
             accessibilityLabel="New password"
           />
-          <Button
-            label="Save my account"
-            onPress={submitPassword}
-            busy={busy}
-          />
+          <Button label="Save my account" onPress={submitPassword} busy={busy} />
         </>
       )}
 
-      {step === "done" && (
+      {step === 'done' && (
         <>
-          <Text style={styles.done}>🎉 You&apos;re all set</Text>
+          <Text style={styles.done}>You&apos;re all set</Text>
           <Text style={styles.body}>
-            Signed in as <Text style={styles.strong}>{user?.email}</Text>. Sign
-            in with that email and password on any device to pick up where you
-            left off.
+            Signed in as <Text style={styles.strong}>{user?.email}</Text>. Sign in with that email and password on any
+            device to pick up where you left off.
           </Text>
-          <Button
-            label="Back to learning"
-            onPress={() => router.replace("/")}
-          />
+          <Button label="Back to learning" onPress={() => router.replace('/')} />
         </>
       )}
 
       {note && <Text style={styles.note}>{note}</Text>}
       {error && (
-        <Text
-          style={styles.error}
-          accessibilityLiveRegion="polite"
-          role="alert"
-        >
+        <Text style={styles.error} accessibilityLiveRegion="polite" role="alert">
           {error}
         </Text>
       )}
@@ -258,12 +208,12 @@ const styles = StyleSheet.create({
   container: {
     padding: 24,
     paddingTop: 48,
-    width: "100%",
+    width: '100%',
     maxWidth: 480,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   back: {
-    alignSelf: "flex-start",
+    alignSelf: 'flex-start',
     paddingVertical: 6,
     marginBottom: 12,
   },
@@ -272,8 +222,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 30,
-    fontWeight: "800",
-    color: colors.primary,
+    fontFamily: fonts.hand,
+    color: colors.text,
   },
   subtitle: {
     marginTop: 8,
@@ -283,21 +233,21 @@ const styles = StyleSheet.create({
   },
   stepLabel: {
     marginTop: 20,
-    fontSize: 12,
-    fontWeight: "700",
-    letterSpacing: 1,
-    textTransform: "uppercase",
+    fontSize: 14,
+    fontFamily: fonts.bold,
     color: colors.primary,
   },
   label: {
     marginTop: 16,
     marginBottom: 8,
-    fontWeight: "700",
+    fontFamily: fonts.bold,
     color: colors.text,
   },
   input: {
     padding: 14,
-    borderRadius: 10,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: colors.muted,
     backgroundColor: colors.surface,
     color: colors.text,
     fontSize: 16,
@@ -309,22 +259,22 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   strong: {
-    fontWeight: "700",
+    fontFamily: fonts.bold,
     color: colors.text,
   },
   done: {
     marginTop: 24,
     fontSize: 24,
-    fontWeight: "800",
+    fontFamily: fonts.hand,
     color: colors.text,
   },
   linkButton: {
-    alignSelf: "center",
+    alignSelf: 'center',
     padding: 12,
   },
   link: {
     color: colors.muted,
-    textDecorationLine: "underline",
+    textDecorationLine: 'underline',
   },
   note: {
     marginTop: 12,

@@ -1,6 +1,7 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 
 type Props = {
   label: string;
@@ -19,16 +20,17 @@ export function Button({ label, onPress, variant = 'primary', busy = false, disa
       accessibilityState={{ disabled: disabled || busy, busy }}
       disabled={disabled || busy}
       onPress={onPress}
-      style={StyleSheet.flatten([
+      style={({ pressed }) => [
         styles.button,
         primary ? styles.primary : styles.secondary,
+        pressed && styles.pressed,
         (disabled || busy) && styles.disabled,
-      ])}
+      ]}
     >
       {busy ? (
-        <ActivityIndicator color={primary ? colors.background : colors.text} />
+        <ActivityIndicator color={primary ? colors.onPrimary : colors.text} />
       ) : (
-        <Text style={primary ? styles.primaryText : styles.secondaryText}>{label}</Text>
+        <Text style={[styles.text, primary && styles.primaryText]}>{label}</Text>
       )}
     </Pressable>
   );
@@ -37,27 +39,34 @@ export function Button({ label, onPress, variant = 'primary', busy = false, disa
 const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
-    padding: 14,
+    paddingVertical: 13,
+    paddingHorizontal: 18,
     marginTop: 8,
-    borderRadius: 10,
+    borderRadius: 6,
+    borderWidth: 1.5,
   },
   primary: {
     backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   secondary: {
     backgroundColor: colors.surface,
+    borderColor: colors.text,
+  },
+  pressed: {
+    transform: [{ translateY: 1 }],
+    opacity: 0.85,
   },
   disabled: {
-    opacity: 0.6,
+    opacity: 0.5,
+  },
+  text: {
+    color: colors.text,
+    fontFamily: fonts.bold,
+    fontSize: 16,
+    textAlign: 'center',
   },
   primaryText: {
-    color: colors.background,
-    fontWeight: '700',
-    fontSize: 16,
-  },
-  secondaryText: {
-    color: colors.text,
-    fontWeight: '600',
-    fontSize: 16,
+    color: colors.onPrimary,
   },
 });

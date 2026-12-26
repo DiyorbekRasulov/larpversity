@@ -117,15 +117,15 @@ test('a wrong answer teaches the concept card; a right one offers it', async () 
   await render(<Practice />);
 
   await fireEvent.press(await screen.findByText('O(n)'));
-  expect(await screen.findByText('🎭 Say it like this')).toBeTruthy();
+  expect(await screen.findByText('Say it like this')).toBeTruthy();
   expect(screen.getByText('Binary search')).toBeTruthy();
 
   await fireEvent.press(screen.getByText('Next'));
   await fireEvent.press(await screen.findByText('O(log n)'));
-  expect(await screen.findByText('📖 Show the Binary search card')).toBeTruthy();
-  expect(screen.queryByText('🎭 Say it like this')).toBeNull();
-  await fireEvent.press(screen.getByText('📖 Show the Binary search card'));
-  expect(screen.getByText('🎭 Say it like this')).toBeTruthy();
+  expect(await screen.findByText('Show the Binary search card')).toBeTruthy();
+  expect(screen.queryByText('Say it like this')).toBeNull();
+  await fireEvent.press(screen.getByText('Show the Binary search card'));
+  expect(screen.getByText('Say it like this')).toBeTruthy();
 });
 
 test('ordering: tap items into place, remove one, then check sends the whole order', async () => {

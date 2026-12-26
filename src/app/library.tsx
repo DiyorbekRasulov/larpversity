@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ConceptCard } from '@/components/concept-card';
-import { colors } from '@/constants/theme';
+import { Text, TextInput } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { CONCEPT_TRACKS, CONCEPTS, searchConcepts, type Concept } from '@/lib/concepts';
 import { goBack } from '@/lib/nav';
 import { loadCompletions, PATH_NODES } from '@/lib/path';
-
 
 // Every concept card, searchable. Cards from lessons you've finished get a check.
 export default function Library() {
@@ -79,7 +79,8 @@ export default function Library() {
             </Pressable>
             <Text style={styles.title}>Library</Text>
             <Text style={styles.subtitle}>
-              {CONCEPTS.length} cards · {learned.size} learned on the path. Tap a card for the example and the line to say.
+              {CONCEPTS.length} cards · {learned.size} learned on the path. Tap a card for the example and the line to
+              say.
             </Text>
             <TextInput
               style={styles.search}
@@ -102,9 +103,7 @@ export default function Library() {
                     onPress={() => setTrack(id)}
                     style={StyleSheet.flatten([styles.chip, selected && styles.chipOn])}
                   >
-                    <Text style={StyleSheet.flatten([styles.chipText, selected && styles.chipTextOn])}>
-                      {name}
-                    </Text>
+                    <Text style={StyleSheet.flatten([styles.chipText, selected && styles.chipTextOn])}>{name}</Text>
                   </Pressable>
                 );
               })}
@@ -139,8 +138,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
-    fontWeight: '800',
-    color: colors.primary,
+    fontFamily: fonts.hand,
+    color: colors.text,
   },
   subtitle: {
     marginTop: 6,
@@ -150,7 +149,9 @@ const styles = StyleSheet.create({
   search: {
     marginTop: 16,
     padding: 14,
-    borderRadius: 10,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: colors.muted,
     backgroundColor: colors.surface,
     color: colors.text,
     fontSize: 16,
@@ -172,23 +173,25 @@ const styles = StyleSheet.create({
   },
   chipText: {
     color: colors.muted,
-    fontWeight: '600',
+    fontFamily: fonts.bold,
   },
   chipTextOn: {
-    color: colors.background,
+    color: colors.onPrimary,
   },
   item: {
     marginBottom: 10,
   },
   row: {
     padding: 14,
-    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 6,
     backgroundColor: colors.surface,
   },
   rowTerm: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
   rowDefinition: {
     marginTop: 4,

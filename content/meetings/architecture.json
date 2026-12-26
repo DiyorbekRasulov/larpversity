@@ -1,0 +1,140 @@
+{
+  "id": "architecture",
+  "title": "The architecture meeting",
+  "when": "Mon 13:00, 60 min",
+  "setup": "Someone read a blog post over the weekend. There is already a diagram, and it has 34 boxes.",
+  "people": [
+    {
+      "id": "greg",
+      "name": "Greg",
+      "role": "Principal engineer"
+    },
+    {
+      "id": "ines",
+      "name": "Inès",
+      "role": "Database engineer"
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "role": "Tech lead"
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "greg",
+      "line": "I propose we split the monolith into 30 microservices. Any concerns?",
+      "concept": "conways-law",
+      "note": "Services mostly solve a people problem: teams that need to ship apart. Six engineers running thirty services is mostly operations.",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "Love the vision. Very cloud native.",
+          "reaction": "Greg adds you to the working group."
+        },
+        {
+          "grade": "blown",
+          "text": "Only 30? Netflix has hundreds.",
+          "reaction": "Netflix also has several thousand engineers. You have six and Greg."
+        },
+        {
+          "grade": "solid",
+          "text": "There are six of us, so that's five services each. Which part actually needs to deploy on its own?",
+          "reaction": "Priya looks at you the way people look at rain after a drought."
+        }
+      ]
+    },
+    {
+      "speaker": "greg",
+      "line": "Well, we can also move everything to NoSQL. SQL doesn't scale.",
+      "concept": "sql-nosql",
+      "note": "Relational databases scale a long way with indexes, replicas and partitioning. Pick a store by how you access the data.",
+      "replies": [
+        {
+          "grade": "solid",
+          "text": "Our orders need joins and transactions, and we have 40 GB of data. What limit are we hitting?",
+          "reaction": "\"We're at 9% CPU,\" Inès says to no one in particular."
+        },
+        {
+          "grade": "blown",
+          "text": "Agreed. SQL is pretty much legacy at this point, and document stores are just faster for every kind of workload.",
+          "reaction": "Inès, who runs the SQL, mutes to say something."
+        },
+        {
+          "grade": "vague",
+          "text": "We should pick the right tool for the job.",
+          "reaction": "Everyone nods. Everyone means a different tool."
+        }
+      ]
+    },
+    {
+      "speaker": "ines",
+      "line": "If we do split them, an order touches payments and stock. How do we keep both right?",
+      "concept": "two-phase-commit",
+      "note": "Two-phase commit can span services, but it holds locks and stalls if the coordinator dies. A saga runs local steps and undoes the earlier ones if a later one fails.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "Each service has its own transaction, so between them we're already covered.",
+          "reaction": "\"One charges for the lamp, the other finds out we have no lamps,\" says Inès."
+        },
+        {
+          "grade": "honest",
+          "text": "We'd lose the transaction we have today. I've only read about sagas, but I think each step needs an undo, like a refund.",
+          "reaction": "\"That's it. And it's a lot of work,\" she says, looking at Greg."
+        },
+        {
+          "grade": "vague",
+          "text": "Have the order service check stock first, and only charge the card if there's something left to sell.",
+          "reaction": "\"And when two people check the last lamp at the same moment?\""
+        }
+      ]
+    },
+    {
+      "speaker": "greg",
+      "line": "CAP says we only get two of three anyway, so why not pick speed?",
+      "concept": "cap",
+      "note": "CAP is about what you do during a network partition: refuse some requests to stay consistent, or answer with data that may be stale. Speed is not one of the three.",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "Right, it's all about trade-offs with CAP.",
+          "reaction": "Technically nobody can disagree with this, which is how you know it said nothing."
+        },
+        {
+          "grade": "blown",
+          "text": "Exactly. Consistency, availability, performance: pick two. For a store like ours, performance has to be one of them.",
+          "reaction": "The P has just been reassigned. Inès puts her head on the desk."
+        },
+        {
+          "grade": "solid",
+          "text": "The P is for partitions, not performance. When the network splits, do we want to refuse orders or risk wrong stock?",
+          "reaction": "Greg opens the blog post again to check. You were right."
+        }
+      ]
+    },
+    {
+      "speaker": "priya",
+      "line": "We have five minutes. What do we actually do?",
+      "concept": "yagni",
+      "note": "YAGNI: you aren't gonna need it. Take the smallest step that tells you something, and write down what would change your mind.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "Start all 30. We can figure it out as we go.",
+          "reaction": "The diagram gets a 35th box. It says \"???\"."
+        },
+        {
+          "grade": "solid",
+          "text": "Keep the monolith and pull out image processing, since it spikes. If that goes well, we talk about the next one.",
+          "reaction": "\"One service. Three weeks. Done.\" Priya ends the call four minutes early. You are a legend."
+        },
+        {
+          "grade": "vague",
+          "text": "Let's schedule a follow-up to align on next steps.",
+          "reaction": "It is on your calendar now. It repeats weekly."
+        }
+      ]
+    }
+  ]
+}

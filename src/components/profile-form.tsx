@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
+import { Pressable, ScrollView, StyleSheet } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors } from '@/constants/theme';
+import { Text, TextInput } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
@@ -135,8 +136,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 30,
-    fontWeight: '800',
-    color: colors.primary,
+    fontFamily: fonts.hand,
+    color: colors.text,
   },
   subtitle: {
     marginTop: 8,
@@ -147,12 +148,14 @@ const styles = StyleSheet.create({
     marginTop: 28,
     marginBottom: 10,
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
     color: colors.text,
   },
   input: {
     padding: 14,
-    borderRadius: 10,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: colors.muted,
     backgroundColor: colors.surface,
     color: colors.text,
     fontSize: 16,
@@ -160,9 +163,9 @@ const styles = StyleSheet.create({
   option: {
     padding: 14,
     marginBottom: 10,
-    borderRadius: 10,
+    borderRadius: 6,
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: colors.muted,
     backgroundColor: colors.surface,
   },
   optionSelected: {
@@ -170,7 +173,7 @@ const styles = StyleSheet.create({
   },
   optionTitle: {
     color: colors.text,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
     fontSize: 16,
   },
   optionDetail: {

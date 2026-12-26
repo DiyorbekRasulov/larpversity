@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { ConceptCard } from '@/components/concept-card';
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import type { Concept } from '@/lib/concepts';
 import { goBack } from '@/lib/nav';
 
@@ -88,7 +89,7 @@ const styles = StyleSheet.create({
   },
   kicker: {
     color: colors.primary,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
     marginBottom: 10,
   },
   dots: {

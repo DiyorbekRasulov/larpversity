@@ -1,0 +1,134 @@
+{
+  "id": "system-design",
+  "title": "The system design round",
+  "when": "Thu 11:00, 45 min",
+  "setup": "There is a whiteboard, two markers and one of them is dry. The interviewer has asked this question 140 times.",
+  "people": [
+    {
+      "id": "elena",
+      "name": "Elena",
+      "role": "Interviewer"
+    },
+    {
+      "id": "tom",
+      "name": "Tom",
+      "role": "Shadowing"
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "elena",
+      "line": "Design a URL shortener. Go ahead.",
+      "note": "Start with requirements and rough numbers. They decide the design, and they show you know that.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "OK, so I'd start with Kubernetes.",
+          "reaction": "\"Before we know what it does?\" says Elena."
+        },
+        {
+          "grade": "solid",
+          "text": "First, some numbers. How many links a day, how many clicks per link, and do links expire?",
+          "reaction": "\"Say 10 million links a day, 100 clicks each, no expiry.\" She puts her pen down and listens."
+        },
+        {
+          "grade": "vague",
+          "text": "Great question. The key here is going to be scalability.",
+          "reaction": "\"It usually is,\" says Elena."
+        }
+      ]
+    },
+    {
+      "speaker": "elena",
+      "line": "How do you turn a long URL into a short code?",
+      "concept": "base62",
+      "note": "Seven base62 characters give 62⁷, about 3.5 trillion codes. A unique counter in base62 never collides, though codes become guessable. Hashing, cutting to seven characters and checking for collisions works too.",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "I'd hash it with an industry-standard algorithm.",
+          "reaction": "\"Which gives you 64 characters. And then?\""
+        },
+        {
+          "grade": "blown",
+          "text": "I'd encrypt the URL, so it's short and secure.",
+          "reaction": "Tom, who is only shadowing, winces for everyone."
+        },
+        {
+          "grade": "solid",
+          "text": "Give each link a unique number and write it in base62. Seven characters covers about 3.5 trillion links.",
+          "reaction": "\"And why not just hash it?\" You mention collisions. She nods."
+        }
+      ]
+    },
+    {
+      "speaker": "elena",
+      "line": "So that's a hundred reads for every write. What do you change?",
+      "concept": "caching",
+      "note": "Links almost never change, so they cache extremely well. Read-heavy and rarely updated is the ideal case.",
+      "replies": [
+        {
+          "grade": "solid",
+          "text": "Cache the popular codes in memory. A link never changes, so there's almost nothing to invalidate.",
+          "reaction": "\"Almost nothing?\" Deleted links, you say. \"Good.\""
+        },
+        {
+          "grade": "vague",
+          "text": "I'd leverage a multi-layer caching strategy, so that the system stays performant and resilient under load.",
+          "reaction": "\"Name a layer,\" says Elena."
+        },
+        {
+          "grade": "blown",
+          "text": "I'd add more write replicas.",
+          "reaction": "She looks at the word \"reads\" on the board. You look at it too."
+        }
+      ]
+    },
+    {
+      "speaker": "elena",
+      "line": "One database can't hold it all. How do you split it?",
+      "concept": "consistent-hashing",
+      "note": "With hash mod N, changing N moves almost every key. Consistent hashing moves only about 1/N of them.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "Alphabetically. A to M on one, N to Z on the other.",
+          "reaction": "\"And what do we do when A gets popular?\""
+        },
+        {
+          "grade": "vague",
+          "text": "Take the link number modulo the number of servers. It's simple, and it spreads the links out evenly.",
+          "reaction": "\"Fine for four servers. Now add a fifth.\" Nearly every link has to move house."
+        },
+        {
+          "grade": "solid",
+          "text": "Shard by short code, with consistent hashing so adding a server only moves a small share of the keys.",
+          "reaction": "Tom writes this down. You have taught Tom something."
+        }
+      ]
+    },
+    {
+      "speaker": "tom",
+      "line": "Sorry, can I ask one? What happens if the cache dies?",
+      "concept": "thundering-herd",
+      "note": "When a cache vanishes, every read lands on the database at once. Combine duplicate requests, limit the rate and warm the cache back up.",
+      "replies": [
+        {
+          "grade": "honest",
+          "text": "All those reads hit the database, and I'm not sure it survives. I'd merge duplicate lookups and rate limit while it warms up.",
+          "reaction": "Elena underlines something twice. \"That's time. Good session.\""
+        },
+        {
+          "grade": "blown",
+          "text": "Caches don't really die, they're in memory.",
+          "reaction": "\"That is precisely how they die,\" says Elena."
+        },
+        {
+          "grade": "vague",
+          "text": "We'd have monitoring and alerting around that, with dashboards and a runbook, so the right people get visibility straight away.",
+          "reaction": "\"So you'd know,\" says Tom. \"And then?\""
+        }
+      ]
+    }
+  ]
+}

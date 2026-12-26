@@ -1,0 +1,138 @@
+{
+  "id": "standup",
+  "title": "The standup",
+  "when": "Tue 9:30, 15 min",
+  "setup": "You joined on Monday. There are eight people on the call, your camera is on, and you go third.",
+  "people": [
+    {
+      "id": "priya",
+      "name": "Priya",
+      "role": "Tech lead"
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus",
+      "role": "Backend"
+    },
+    {
+      "id": "wen",
+      "name": "Wen",
+      "role": "Product"
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "priya",
+      "line": "You're up. What did you get to yesterday?",
+      "note": "A good standup update says what changed, what is next and what is in the way. Nobody wants the whole story.",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "Mostly ramping up. Lots of alignment, lots of context gathering, and I had some really valuable conversations around the login space.",
+          "reaction": "\"Context on what?\" says Priya. \"Actually, tell me after.\""
+        },
+        {
+          "grade": "solid",
+          "text": "Got the repo running and opened a small PR that fixes the setup docs. Reviewing the login ticket today.",
+          "reaction": "\"Nice, I'll review it after this.\" Priya moves on. That is the best thing that can happen in a standup."
+        },
+        {
+          "grade": "blown",
+          "text": "I pushed a few things straight to main to get going.",
+          "reaction": "Marcus unmutes. \"You what?\""
+        }
+      ]
+    },
+    {
+      "speaker": "marcus",
+      "line": "Before you touch login: the retry endpoint is idempotent, right?",
+      "concept": "idempotent",
+      "note": "Idempotent means doing it twice has the same effect as doing it once. It matters for retries because the client may not know the first try worked.",
+      "replies": [
+        {
+          "grade": "honest",
+          "text": "I haven't checked. If a retry can create a second session, that's a no. I'll test it and post what I find.",
+          "reaction": "\"Good, that's the exact case that bit us last time.\""
+        },
+        {
+          "grade": "blown",
+          "text": "Yes, it always returns 200.",
+          "reaction": "\"That's a status code,\" Marcus says, kindly, which is worse."
+        },
+        {
+          "grade": "vague",
+          "text": "It should be. Idempotency is definitely a priority for us.",
+          "reaction": "\"So... is it?\" Marcus asks."
+        }
+      ]
+    },
+    {
+      "speaker": "wen",
+      "line": "Can this ship Thursday? I sort of told the customer Thursday.",
+      "concept": "mvp",
+      "note": "When a date is fixed, the honest lever is scope. Offer the smaller thing you can really finish.",
+      "replies": [
+        {
+          "grade": "blown",
+          "text": "Sure. How hard can a login page be?",
+          "reaction": "Three engineers look at their second monitors at the same time."
+        },
+        {
+          "grade": "vague",
+          "text": "I'd love to get there. Let's circle back once we have a bit more visibility on the timeline and the dependencies.",
+          "reaction": "Wen writes down \"Thursday\"."
+        },
+        {
+          "grade": "solid",
+          "text": "Email login by Thursday, if Marcus can review it Wednesday. Google sign-in would be the week after. Can the customer start with email?",
+          "reaction": "\"They can live with that. Thank you for not just saying yes.\""
+        }
+      ]
+    },
+    {
+      "speaker": "priya",
+      "line": "Marcus wants to rename everything in the auth module while you're in there. Thoughts?",
+      "concept": "refactor",
+      "note": "A refactor changes structure and not behavior. Mixing it with a behavior change makes both harder to review and to roll back.",
+      "replies": [
+        {
+          "grade": "solid",
+          "text": "I'd do it as its own PR first, with no behavior change, so the login diff stays readable.",
+          "reaction": "Marcus nods. \"Fine. Separate PR.\""
+        },
+        {
+          "grade": "vague",
+          "text": "Sure. I'm in there anyway, so I'll do the rename and the login change together in one PR and save us a review.",
+          "reaction": "\"So I get to hunt for the login change inside 40 renamed files,\" says Priya."
+        },
+        {
+          "grade": "blown",
+          "text": "Let's rewrite it from scratch. It'll be faster.",
+          "reaction": "Someone laughs, then realizes you were not joking."
+        }
+      ]
+    },
+    {
+      "speaker": "priya",
+      "line": "Last thing. Any blockers?",
+      "note": "A useful blocker names the exact thing you need and who can give it to you.",
+      "replies": [
+        {
+          "grade": "vague",
+          "text": "No blockers! All good on my end!",
+          "reaction": "You have been unable to run the tests since Monday. You will be unable to run them tomorrow."
+        },
+        {
+          "grade": "blown",
+          "text": "Honestly, the whole codebase.",
+          "reaction": "Marcus wrote most of it. Marcus is on this call."
+        },
+        {
+          "grade": "solid",
+          "text": "One: my tests fail in CI but pass on my laptop. Marcus, could I borrow you for ten minutes after this?",
+          "reaction": "\"It's the env file. It's always the env file. Stay on.\""
+        }
+      ]
+    }
+  ]
+}

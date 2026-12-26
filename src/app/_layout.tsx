@@ -1,11 +1,12 @@
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
-import Head from 'expo-router/head';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Centered, Loading } from '@/components/centered';
-import { colors } from '@/constants/theme';
+import { Text } from '@/components/text';
+import { colors, fonts } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { ProfileProvider, useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
@@ -41,7 +42,7 @@ function RootNavigator() {
         contentStyle: { backgroundColor: colors.background },
       }}
     >
-      <Stack.Protected guard={signedIn && onboarded}>
+      <Stack.Protected guard={signedIn && onboarded} redirectTo={signedIn ? 'onboarding' : '(auth)/sign-in'}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="practice/[track]" />
         <Stack.Screen name="lesson/[node]/[index]" />
@@ -55,28 +56,26 @@ function RootNavigator() {
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="(auth)/sign-in" />
       </Stack.Protected>
+      {/* Open to everyone, so a shared link works without an account. */}
+      <Stack.Screen name="meeting/[id]" />
     </Stack>
   );
 }
 
-const TITLE = 'Larpversity: learn to talk like an engineer';
-const DESCRIPTION =
-  'A Duolingo-style app for computer science, from your first variable to the pointer and system design questions asked in big tech and quant interviews.';
-
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    [fonts.body]: require('../../assets/fonts/AtkinsonHyperlegibleNext400Regular.ttf'),
+    [fonts.bold]: require('../../assets/fonts/AtkinsonHyperlegibleNext700Bold.ttf'),
+    [fonts.hand]: require('../../assets/fonts/ShantellSans700Bold.ttf'),
+    [fonts.mono]: require('../../assets/fonts/SplineSansMono500Medium.ttf'),
+  });
+  // Browsers swap the fonts in as they arrive. Phones need them first.
+  if (Platform.OS !== 'web' && !fontsLoaded && !fontError) return null;
+
   return (
     <AuthProvider>
-      {/* Page title and link previews for the web build. */}
-      <Head>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta name="theme-color" content="#0F172A" />
-      </Head>
       <ProfileProvider>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <RootNavigator />
       </ProfileProvider>
     </AuthProvider>
@@ -86,7 +85,7 @@ export default function RootLayout() {
 const styles = StyleSheet.create({
   title: {
     fontSize: 22,
-    fontWeight: '800',
+    fontFamily: fonts.hand,
     color: colors.text,
     textAlign: 'center',
   },
