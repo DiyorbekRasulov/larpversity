@@ -11,6 +11,7 @@ import { matchingColumns } from '@/lib/arrange';
 import { conceptForQuestion } from '@/lib/concepts';
 import { goBack } from '@/lib/nav';
 import { SINGLE_CHOICE_KINDS } from '@/lib/types';
+import { comesBack } from '@/lib/review';
 import type { LessonRunner } from '@/lib/use-lesson-runner';
 
 const KIND_HINTS: Partial<Record<string, string>> = {
@@ -45,7 +46,9 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
       </View>
 
       {KIND_HINTS[question.kind] && <Text style={styles.hint}>{KIND_HINTS[question.kind]}</Text>}
-      <Text style={styles.prompt}>{question.prompt}</Text>
+      <Text style={styles.prompt} testID="prompt">
+        {question.prompt}
+      </Text>
 
       {question.code && (
         <View style={styles.codeBlock}>
@@ -141,6 +144,9 @@ export function QuestionView({ runner, label }: { runner: LessonRunner; label?: 
                 : `Not quite. Answer: ${result.correct_answer}`}
           </Text>
           <Text style={styles.explanation}>{result.explanation}</Text>
+          {result.review_in_days !== undefined && (
+            <Text style={styles.comesBack}>{comesBack(result.review_in_days)}</Text>
+          )}
           {/* Next stays above the card so it never lands below the fold. */}
           <Button label={runner.isLast ? 'Finish' : 'Next'} onPress={next} />
           {showCard && concept ? (
@@ -237,6 +243,11 @@ const styles = StyleSheet.create({
   },
   wrong: {
     color: colors.danger,
+  },
+  comesBack: {
+    marginBottom: 4,
+    fontFamily: fonts.bold,
+    color: colors.muted,
   },
   explanation: {
     color: colors.muted,

@@ -9,10 +9,13 @@ export const WEEKLY_SIZE = 10;
 
 // Special lesson ids that are not tracks.
 export const MIXED = 'mixed';
+// Your latest mistakes, right now.
 export const REVIEW = 'review';
+// Whatever the spaced review schedule says is due today.
+export const DUE = 'due';
 export const DAILY = 'daily';
 export const WEEKLY = 'weekly';
-export const SPECIAL_LESSONS = [MIXED, REVIEW, DAILY, WEEKLY];
+export const SPECIAL_LESSONS = [MIXED, REVIEW, DUE, DAILY, WEEKLY];
 
 // FNV-1a: a tiny, stable string hash.
 function hash(text: string) {
@@ -71,6 +74,15 @@ export async function loadQuestionsByIds(ids: string[], { allowMissing = false }
 export async function loadLesson(lessonId: string, localDate: string): Promise<Question[]> {
   if (lessonId === DAILY) return loadQuestionsByIds(dailyQuestionIds(localDate), { allowMissing: true });
   if (lessonId === WEEKLY) return loadQuestionsByIds(weeklyQuestionIds(localDate), { allowMissing: true });
+  if (lessonId === DUE) {
+    const { data, error } = await supabase.rpc('due_lesson', {
+      p_local_date: localDate,
+      p_limit: LESSON_SIZE,
+      p_kinds: QUESTION_KINDS,
+    });
+    if (error) throw new Error(error.message);
+    return data as Question[];
+  }
   const { data, error } =
     lessonId === REVIEW
       ? await supabase.rpc('review_lesson', { p_limit: LESSON_SIZE, p_kinds: QUESTION_KINDS })
