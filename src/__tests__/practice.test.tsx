@@ -4,6 +4,7 @@ import Practice, { generateStaticParams } from '@/app/practice/[track]';
 
 const mockLoadLesson = jest.fn();
 const mockRecordAttempt = jest.fn();
+const mockLoadStats = jest.fn();
 let mockTrack = 'algorithms';
 
 jest.mock('expo-router', () => ({
@@ -21,6 +22,7 @@ jest.mock('@/lib/lessons', () => ({
   ...jest.requireActual('@/lib/lessons'),
   loadLesson: (...args: unknown[]) => mockLoadLesson(...args),
   recordAttempt: (...args: unknown[]) => mockRecordAttempt(...args),
+  loadStats: () => mockLoadStats(),
 }));
 
 const question = {
@@ -41,6 +43,7 @@ const right = {
   new_xp: 10,
   new_streak_days: 1,
   xp_today: 10,
+  review_in_days: 3,
 };
 
 beforeEach(() => {
@@ -63,6 +66,7 @@ test('sends the answer to the server and shows its verdict and XP', async () => 
   expect(mockRecordAttempt).toHaveBeenCalledWith('q1', 'O(log n)', expect.any(String));
   expect(await screen.findByText('Correct! +10 XP')).toBeTruthy();
   expect(screen.getByText('Each step halves the range.')).toBeTruthy();
+  expect(screen.getByText('Back in 3 days')).toBeTruthy();
 
   await fireEvent.press(screen.getByText('Finish'));
   expect(screen.getByText('1 / 1 correct · +10 XP')).toBeTruthy();
@@ -98,6 +102,23 @@ test('review mode with no mistakes says so', async () => {
   expect(await screen.findByText('No mistakes to review')).toBeTruthy();
 });
 
+test('spaced review: misses come back tomorrow, and an empty queue says so', async () => {
+  mockTrack = 'due';
+  mockLoadLesson.mockResolvedValue([question]);
+  mockRecordAttempt.mockResolvedValue({ ...right, is_correct: false, xp_gained: 0, review_in_days: 1 });
+  mockLoadStats.mockResolvedValue({ review: { due: 5 } });
+  await render(<Practice />);
+  await fireEvent.press(await screen.findByText('O(n)'));
+  expect(await screen.findByText('Back tomorrow')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Finish'));
+  expect(screen.getByText('Review done')).toBeTruthy();
+  expect(screen.getByText('The one you missed is back tomorrow.')).toBeTruthy();
+  // More than one session's worth was due.
+  mockLoadLesson.mockResolvedValue([]);
+  await fireEvent.press(await screen.findByText('Keep reviewing (5 left)'));
+  expect(await screen.findByText('Nothing is due')).toBeTruthy();
+});
+
 test('a failed load offers a way back', async () => {
   mockLoadLesson.mockRejectedValue(new Error('Paused project'));
   await render(<Practice />);
@@ -111,9 +132,7 @@ test('a wrong answer teaches the concept card; a right one offers it', async () 
   const { slugToUuid } = require('../../scripts/content-utils');
   const real = { ...question, id: slugToUuid('algo-binary-search') };
   mockLoadLesson.mockResolvedValue([real, { ...real }]);
-  mockRecordAttempt
-    .mockResolvedValueOnce({ ...right, is_correct: false, xp_gained: 0 })
-    .mockResolvedValueOnce(right);
+  mockRecordAttempt.mockResolvedValueOnce({ ...right, is_correct: false, xp_gained: 0 }).mockResolvedValueOnce(right);
   await render(<Practice />);
 
   await fireEvent.press(await screen.findByText('O(n)'));
@@ -129,7 +148,13 @@ test('a wrong answer teaches the concept card; a right one offers it', async () 
 });
 
 test('ordering: tap items into place, remove one, then check sends the whole order', async () => {
-  const ordering = { ...question, id: 'q-order', kind: 'ordering', prompt: 'Order the handshake', choices: ['ACK', 'SYN', 'SYN-ACK'] };
+  const ordering = {
+    ...question,
+    id: 'q-order',
+    kind: 'ordering',
+    prompt: 'Order the handshake',
+    choices: ['ACK', 'SYN', 'SYN-ACK'],
+  };
   mockLoadLesson.mockResolvedValue([ordering]);
   mockRecordAttempt.mockResolvedValue({ ...right, correct_answer: 'SYN | SYN-ACK | ACK' });
   await render(<Practice />);

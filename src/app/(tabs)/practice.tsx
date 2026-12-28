@@ -6,10 +6,11 @@ import { Button } from '@/components/button';
 import { ProgressBar } from '@/components/progress-bar';
 import { Text } from '@/components/text';
 import { colors, fonts } from '@/constants/theme';
-import { DAILY, DAILY_SIZE, loadStats, MIXED, REVIEW, WEEKLY, WEEKLY_SIZE } from '@/lib/lessons';
+import { DAILY, DAILY_SIZE, DUE, loadStats, MIXED, REVIEW, WEEKLY, WEEKLY_SIZE } from '@/lib/lessons';
 import { loadDoneSets } from '@/lib/practice-done';
 import { useProfile } from '@/lib/profile';
 import { localDateString } from '@/lib/progress';
+import { nothingDue } from '@/lib/review';
 import type { Stats } from '@/lib/types';
 
 export default function PracticeScreen() {
@@ -37,7 +38,9 @@ export default function PracticeScreen() {
     refresh();
   }, [isFocused, load, refresh]);
 
-  const hasAnswered = !!stats?.tracks.some((t) => t.answered > 0);
+  const review = stats?.review;
+  // Until the spaced review migration has run, offer plain mistakes instead.
+  const mistakesOnly = !!stats && !review && stats.tracks.some((t) => t.answered > 0);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
@@ -47,6 +50,19 @@ export default function PracticeScreen() {
       </Text>
 
       <View style={styles.list}>
+        {review && (
+          <PracticeRow
+            track={DUE}
+            title="Review"
+            body={
+              review.due > 0
+                ? 'Things you learned that are about to slip'
+                : nothingDue(review.next_due_on, localDateString())
+            }
+            status={review.due > 0 ? `${review.due} due` : undefined}
+          />
+        )}
+        {mistakesOnly && <PracticeRow track={REVIEW} title="Review mistakes" body="The ones you got wrong, again" />}
         <PracticeRow
           track={DAILY}
           title="Daily challenge"
@@ -60,7 +76,6 @@ export default function PracticeScreen() {
           status={done.weekly ? 'Done this week' : undefined}
         />
         <PracticeRow track={MIXED} title="Mixed interview" body="10 questions from every track and level" />
-        {hasAnswered && <PracticeRow track={REVIEW} title="Review mistakes" body="The ones you got wrong, again" />}
         <Link href="/library" asChild>
           <Pressable accessibilityRole="link" style={styles.row}>
             <View style={styles.rowBody}>

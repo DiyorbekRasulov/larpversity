@@ -10,6 +10,7 @@ jest.mock('expo-router', () => ({
 
 const mockStats = {
   xp_today: 25,
+  review: { due: 4, next_due_on: null as string | null, steps: [1, 3, 0, 0, 0, 0] },
   tracks: [
     {
       id: 'algorithms',
@@ -50,7 +51,7 @@ test('shows stats, special modes and track progress', async () => {
   expect(screen.getByText(/25 XP so far today/)).toBeTruthy();
   expect(screen.getByText('3/12')).toBeTruthy();
   expect(screen.getByText('Mixed interview')).toBeTruthy();
-  expect(screen.getByText('Review mistakes')).toBeTruthy();
+  expect(screen.getByText('4 due')).toBeTruthy();
   expect(screen.getByText('Daily challenge')).toBeTruthy();
   expect(screen.getByText('Weekly interview set')).toBeTruthy();
 });

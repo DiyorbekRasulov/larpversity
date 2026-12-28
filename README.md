@@ -19,7 +19,8 @@ One TypeScript codebase for the web, iOS and Android.
 - **Meetings:** six scenes with five moments each, open to anyone with the link
 - **Learn:** a tree of 26 topics and 53 lessons. Each lesson teaches its cards first, then tests them
 - **Library:** 167 cards with a definition, an example and a line to say out loud
-- **Practice:** 208 questions in seven formats across 17 tracks, a daily and a weekly set, and review of what you got wrong
+- **Practice:** 208 questions in seven formats across 17 tracks, a daily and a weekly set
+- **Spaced review:** every question you answer comes back after 3, 7, 16, 35, then 90 days, and the ones you miss come back tomorrow
 - **Accounts:** start as a guest and save your progress to a real account later without losing XP or streaks
 
 ## How it's built
@@ -27,6 +28,7 @@ One TypeScript codebase for the web, iOS and Android.
 - **Meetings run entirely in the browser.** They are JSON files bundled with the app, so a shared link opens without a login or a request to the database. They don't pay XP, because XP only comes from answers the server has checked.
 - **Answers never reach the browser.** The questions API only exposes prompts and choices. A Postgres function (`record_attempt`) grades each answer, reveals the explanation, and awards XP inside one locked transaction, so XP can't be faked or double-counted.
 - **One request per screen.** Practice lessons come from `next_lesson` / `review_lesson`, and the practice and profile screens from `my_stats`, instead of downloading tables to the client.
+- **Spaced review lives in the database.** `record_attempt` moves each question along its schedule in the same transaction that grades it. Answering early doesn't count, so replaying a lesson can't push a question months away.
 - **Matching and ordering are graded like everything else.** The arrangement is sent as one string (`a | b | c`) and compared on the server, so answers stay hidden. The seed stores the options in a scrambled order that is checked not to give the answer away, and older app versions that can't show the new formats never receive them.
 - **Daily and weekly sets need no backend.** The app picks them from bundled question pools by date with a stable hash, so everyone gets the same set and new questions don't reshuffle today's.
 - **Cards cost nothing to serve.** Concept cards are bundled with the app (about 30 KB gzipped), so lessons, the library and Larp of the day need no extra requests or tables.
@@ -38,7 +40,8 @@ One TypeScript codebase for the web, iOS and Android.
 - [Expo](https://expo.dev) and React Native with Expo Router (web, iOS, Android)
 - [Supabase](https://supabase.com) for auth and Postgres
 - Jest and React Native Testing Library
-- GitHub Actions for lint, type checks, tests and a web build on every push
+- Playwright for one full session in a real browser (`npm run test:browser`), against a stand-in for Supabase
+- GitHub Actions for lint, type checks, tests, the browser test and the SQL tests on every pull request
 
 ## Getting started
 
@@ -73,6 +76,7 @@ All tables use Postgres row level security. Learners can read and edit only thei
 | `tracks` | Subject areas such as Systems and Memory |
 | `questions` | The question bank, tagged by track, difficulty, format and interview style |
 | `attempts` | Every answer a learner submits |
+| `reviews` | Where each question is on a learner's review schedule |
 | `path_lessons` | Which questions make up each tree lesson (server only) |
 | `lesson_completions` | Which tree lessons each learner has finished |
 

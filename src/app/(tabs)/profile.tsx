@@ -5,6 +5,7 @@ import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/button';
 import { NameBadge } from '@/components/name-badge';
 import { ProgressBar } from '@/components/progress-bar';
+import { ReviewSteps } from '@/components/review-steps';
 import { Text } from '@/components/text';
 import { colors, fonts } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
@@ -96,6 +97,17 @@ export default function ProfileScreen() {
         <Stat value={answered} label="answered" />
         <Stat value={percent(correct, answered)} label="accuracy" />
       </View>
+
+      {stats?.review?.steps.some((n) => n > 0) && (
+        <>
+          <Text style={styles.section}>What&apos;s sticking</Text>
+          <Text style={styles.muted}>
+            How long each question waits before you see it again. Get it right when it&apos;s due and it moves down a
+            row. Miss it and it goes back to the top.
+          </Text>
+          <ReviewSteps steps={stats.review.steps} />
+        </>
+      )}
 
       <Text style={styles.section}>By track</Text>
       {error && <Text style={styles.error}>Couldn&apos;t load stats: {error}</Text>}

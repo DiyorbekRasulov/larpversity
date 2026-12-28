@@ -35,6 +35,9 @@ export type AttemptResult = {
   new_xp: number;
   new_streak_days: number;
   xp_today: number;
+  // Days until this question comes back for review. Missing until the spaced
+  // review migration has run.
+  review_in_days?: number;
 };
 
 export type TrackStats = {
@@ -48,8 +51,17 @@ export type TrackStats = {
   correct: number;
 };
 
+// The spaced review schedule. `steps` counts questions on each step, from
+// just missed to the longest gap.
+export type ReviewStats = {
+  due: number;
+  next_due_on: string | null;
+  steps: number[];
+};
+
 export type Stats = {
   xp_today: number;
+  review?: ReviewStats;
   tracks: TrackStats[];
 };
 

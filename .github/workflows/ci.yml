@@ -9,8 +9,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      # Placeholder values so the web build can run. Real values live in .env.local.
-      EXPO_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      # Placeholder values for the web build. Real values live in .env.local.
+      # The browser test runs a stand-in for Supabase on this port.
+      EXPO_PUBLIC_SUPABASE_URL: http://localhost:54321
       EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_placeholder
     steps:
       - uses: actions/checkout@v4
@@ -23,3 +24,22 @@ jobs:
       - run: npm run typecheck
       - run: npm test -- --ci
       - run: npm run build:web
+      # Uses the Chrome that comes with the runner.
+      - run: npm run test:browser
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash supabase/tests/run.sh

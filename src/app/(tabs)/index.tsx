@@ -1,4 +1,4 @@
-import { router, useIsFocused } from 'expo-router';
+import { Link, router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 
@@ -7,6 +7,7 @@ import { LarpOfTheDay } from '@/components/larp-of-the-day';
 import { LearningTree, ROW_HEIGHT } from '@/components/learning-tree';
 import { Text } from '@/components/text';
 import { colors, fonts } from '@/constants/theme';
+import { DUE, loadStats } from '@/lib/lessons';
 import {
   currentNode,
   loadCompletions,
@@ -16,7 +17,8 @@ import {
   type NodeProgress,
 } from '@/lib/path';
 import { useProfile } from '@/lib/profile';
-import { currentStreak, rankForXp } from '@/lib/progress';
+import { currentStreak, localDateString, rankForXp } from '@/lib/progress';
+import { dueLabel } from '@/lib/review';
 
 // From this width the sticky note sits beside the tree instead of above it.
 const WIDE = 900;
@@ -30,6 +32,7 @@ export default function LearnScreen() {
   const isFocused = useIsFocused();
   const wide = useWindowDimensions().width >= WIDE;
   const [completions, setCompletions] = useState<Completion[] | null>(null);
+  const [due, setDue] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -42,6 +45,10 @@ export default function LearnScreen() {
         setError(null);
       })
       .catch((e: Error) => setError(e.message));
+    // The tree is still useful without the review count, so a failure stays quiet.
+    loadStats(localDateString())
+      .then((s) => setDue(s.review?.due ?? 0))
+      .catch(() => {});
   }, []);
 
   // Refresh whenever you come back from a lesson.
@@ -88,6 +95,11 @@ export default function LearnScreen() {
         {xp} XP, {rankForXp(xp).title}
       </Text>
       <LarpOfTheDay />
+      {due > 0 && (
+        <Link href={{ pathname: '/practice/[track]', params: { track: DUE } }} style={styles.due}>
+          {dueLabel(due)}
+        </Link>
+      )}
       {error && (
         <View style={styles.errorBox}>
           <Text style={styles.error}>Couldn&apos;t load your progress: {error}</Text>
@@ -213,6 +225,14 @@ const styles = StyleSheet.create({
   },
   main: {
     flex: 1,
+  },
+  due: {
+    alignSelf: 'flex-start',
+    paddingVertical: 8,
+    fontFamily: fonts.bold,
+    fontSize: 16,
+    color: colors.primary,
+    textDecorationLine: 'underline',
   },
   errorBox: {
     marginVertical: 8,
